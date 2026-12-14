@@ -142,15 +142,21 @@ function paintWalkers(s: CSSStyleDeclaration, p: number, stage: Stage) {
 }
 
 function paintBirds(s: CSSStyleDeclaration, p: number) {
-  // a flock crosses the morning sky and heads back at dusk
-  const out = clamp01((p - 0.26) / 0.22);
-  const home = clamp01((p - 0.64) / 0.16);
-  const flying = p > 0.26 && p < 0.48 ? out : p > 0.64 && p < 0.8 ? 1 - home : -1;
-  s.setProperty("--birds-o", flying < 0 ? "0" : "1");
-  if (flying < 0) return;
-  s.setProperty("--birds-dir", p < 0.5 ? "1" : "-1");
-  s.setProperty("--birds-x", `${(-12 + 124 * flying).toFixed(2)}%`);
-  s.setProperty("--birds-y", `${(9 + 2 * Math.sin(flying * 6)).toFixed(2)}%`);
+  // a flock crosses the morning sky once, left to right
+  const t = (p - 0.24) / 0.3;
+  const flying = t > 0 && t < 1;
+  s.setProperty("--birds-o", flying ? "1" : "0");
+  if (!flying) return;
+  s.setProperty("--birds-x", `${(-15 + 130 * t).toFixed(2)}%`);
+  s.setProperty("--birds-y", `${(9 + 2 * Math.sin(t * 6)).toFixed(2)}%`);
+  BIRDS.forEach(([, , , beats, offset], i) => {
+    // wingbeats follow the distance flown, with a glide every few beats
+    const phase = (t * beats + offset) * 2 * Math.PI;
+    const gliding = (Math.floor(phase / (2 * Math.PI)) + i) % 5 === 4;
+    // 1 is wings raised, 0 edge-on to us, below 0 the downstroke
+    s.setProperty(`--b${i}-wing`, (gliding ? 0.5 : 0.35 + 0.65 * Math.sin(phase)).toFixed(3));
+    s.setProperty(`--b${i}-lift`, `${(gliding ? 0 : -4 * (1 - Math.cos(phase))).toFixed(2)}%`);
+  });
 }
 
 function paint(el: HTMLElement, p: number, stage: Stage) {
@@ -186,25 +192,33 @@ function paint(el: HTMLElement, p: number, stage: Stage) {
   paintBirds(s, p);
 }
 
-// [x, y, size, wingbeat cycle in s, phase in s]
+// [x, y, size, wingbeats while crossing the sky, phase]
 const BIRDS: [number, number, number, number, number][] = [
-  [0.5, 0, 1, 2.9, 0],
-  [-2.5, 1.4, 0.9, 3.3, -1.1],
-  [-2.1, -1.6, 0.95, 3.1, -2.2],
-  [-4.6, 2.5, 0.8, 3.6, -0.6],
-  [-4.4, -0.3, 0.85, 2.7, -1.7],
-  [-6.6, 1.2, 0.72, 3.4, -2.6],
+  [0.5, 0, 1, 15, 0],
+  [-2.5, 1.4, 0.9, 16.5, 0.35],
+  [-2.1, -1.6, 0.95, 15.5, 0.7],
+  [-4.6, 2.5, 0.8, 17.5, 0.2],
+  [-4.4, -0.3, 0.85, 14.5, 0.55],
+  [-6.6, 1.2, 0.72, 17, 0.85],
 ];
 
-function Wing() {
+// seen from the side, heading right; the wing hangs from the shoulder at 0,0
+const BIRD_BODY =
+  "M5.8 -0.2L4.7 -0.6C4.4 -1.4 3.4 -1.6 2.8 -1.1C1.8 -0.6 0 -0.5 -1.6 -0.3C-3 -0.2 -4.2 0 -5.2 -0.3L-6.6 -0.9L-6 0.3L-6.6 1.1L-5 0.6C-3.6 0.9 -1.6 1 0.2 0.9C1.8 0.8 3.2 0.5 4 0L4.8 0.1Z";
+const BIRD_WING = "M-1.6 0.3C-2 -3 -3.4 -6.6 -6.4 -10.4C-2.8 -8.8 0.4 -5 2 0.3Z";
+
+function Bird({ n }: { n: number }) {
+  const wing = { scale: `1 var(--b${n}-wing, 1)` };
   return (
-    <g className="animate-wing-arm motion-reduce:animate-none" style={{ translate: "0.5px 0" }}>
-      <path d="M0 -0.9C2 -1.2 4 -0.8 5.2 -0.4L5.2 0.4C3.8 1 1.8 1.5 0 1.2Z" />
-      <g className="animate-wing-hand motion-reduce:animate-none" style={{ translate: "5.1px 0" }}>
-        <circle r="0.42" />
-        <path d="M0 -0.4C2.2 -0.5 4.6 -0.2 7 0.5C4.6 1 2.2 0.9 0 0.4Z" />
+    <>
+      <g style={{ translate: "1.2px -0.5px" }}>
+        <path d={BIRD_WING} style={wing} className="opacity-70" />
       </g>
-    </g>
+      <path d={BIRD_BODY} />
+      <g style={{ translate: "0.4px -0.3px" }}>
+        <path d={BIRD_WING} style={wing} />
+      </g>
+    </>
   );
 }
 
@@ -334,7 +348,7 @@ export function QuoteDay() {
     <section
       ref={ref}
       // starting values live in classes, not the style prop: paint() owns the inline style and a re-render must not reset it
-      className="relative h-svh [--accent:#dcc48f] [--earth:#05091d] [--fg:#f4efe6] [--horizon:#18234a] [--middle:#0d1636] [--night:1] [--spin:-20deg] [--sun-o:0] [--sun-x:6%] [--sun-y:90%] [--sun:#ff9a5c] [--zenith:#060b20] [--zoom:0.94] [--birds-o:0] [--birds-x:-20%] [--birds-y:24%] [--birds-dir:1] [--w0-x:-50vw] [--w1-x:-50vw] [--w0-y:0px] [--w1-y:0px] [--bow:0deg] motion-safe:h-[320svh]"
+      className="relative h-svh [--accent:#dcc48f] [--earth:#05091d] [--fg:#f4efe6] [--horizon:#18234a] [--middle:#0d1636] [--night:1] [--spin:-20deg] [--sun-o:0] [--sun-x:6%] [--sun-y:90%] [--sun:#ff9a5c] [--zenith:#060b20] [--zoom:0.94] [--birds-o:0] [--birds-x:-20%] [--birds-y:24%] [--w0-x:-50vw] [--w1-x:-50vw] [--w0-y:0px] [--w1-y:0px] [--bow:0deg] motion-safe:h-[320svh]"
     >
       <div
         ref={stageRef}
@@ -358,29 +372,20 @@ export function QuoteDay() {
             <rect x="-7.5" y="9" width="15" height="3" />
             <path d="M-11 88V67a11 11 0 0 1 22 0V88Z" className="fill-gilt-light opacity-(--night)" />
           </svg>
-          <div className="absolute top-(--birds-y) left-(--birds-x) aspect-[2/1] w-[clamp(8rem,13vw,13rem)] scale-x-(--birds-dir) opacity-(--birds-o)">
-            {BIRDS.map(([x, y, size, beat, delay], i) => (
+          <div className="absolute top-(--birds-y) left-(--birds-x) aspect-[2/1] w-[clamp(8rem,13vw,13rem)] opacity-(--birds-o)">
+            {BIRDS.map(([x, y, size], i) => (
               <svg
                 key={i}
-                viewBox="-13 -8 26 14"
-                className="absolute animate-bird-drift overflow-visible fill-(--earth) motion-reduce:animate-none"
-                style={
-                  {
-                    left: `${40 + x * 12}%`,
-                    top: `${y * 10}%`,
-                    width: `${26 * size}%`,
-                    "--beat": `${beat}s`,
-                    "--delay": `${delay}s`,
-                    "--drift": `${beat * 1.4}s`,
-                  } as React.CSSProperties
-                }
+                viewBox="-9 -11 18 13"
+                className="absolute overflow-visible fill-(--earth)"
+                style={{
+                  left: `${40 + x * 12}%`,
+                  top: `${y * 10}%`,
+                  width: `${20 * size}%`,
+                  translate: `0 var(--b${i}-lift, 0)`,
+                }}
               >
-                <ellipse cy="0.6" rx="1" ry="1.7" />
-                <circle cy="-0.9" r="0.85" />
-                <Wing />
-                <g style={{ scale: "-1 1" }}>
-                  <Wing />
-                </g>
+                <Bird n={i} />
               </svg>
             ))}
           </div>
