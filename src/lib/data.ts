@@ -232,7 +232,7 @@ export const posts: Post[] = [
     excerpt:
       "Drożdżowe pani Haliny, korepetycje i wizyty złotej rączki: w miesiąc talenty parafian dały prawie jedną czwartą zebranej kwoty.",
     body: [
-      "Kiedy ogłaszaliśmy giełdę talentów, nie wiedzieliśmy, czy ktoś się zgłosi. Dziś w katalogu jest dziewięć ofert, a talenty przyniosły na kapliczkę 4 290 zł.",
+      "Kiedy ogłaszaliśmy giełdę talentów, nie wiedzieliśmy, czy ktoś się zgłosi. Dziś w katalogu jest dziewięć ofert, a talenty przyniosły na kapliczkę 4\u00a0290\u00a0zł.",
       "Pani Halina upiekła już kilkanaście blach drożdżowego, pan Zbigniew odwiedził z narzędziami ośmiu sąsiadów, a Koło Różańcowe przygotowało pierwsze różańce z medalikiem Matki Bożej Gietrzwałdzkiej.",
       "Dziękujemy wszystkim, którzy dzielą się czasem i umiejętnościami. Jeśli masz pomysł na własny talent, zgłoś go przez stronę.",
     ],
@@ -263,7 +263,7 @@ export const posts: Post[] = [
       "Ogłosiliśmy zbiórkę na przydrożną kapliczkę z kopią obrazu Matki Bożej. Można wpłacić datek albo podzielić się talentem.",
     body: [
       "W niedzielę 8 listopada ogłosiliśmy zbiórkę na przydrożną kapliczkę Matki Bożej Gietrzwałdzkiej na Morasku.",
-      "Chcemy, żeby kapliczka stanęła na jubileusz 150-lecia objawień, który przypada latem 2027 roku. Potrzebujemy około 45 000 zł: na kopię obrazu, samą kapliczkę, oświetlenie i zieleń wokół.",
+      "Chcemy, żeby kapliczka stanęła na jubileusz 150-lecia objawień, który przypada latem 2027 roku. Potrzebujemy około 45\u00a0000\u00a0zł: na kopię obrazu, samą kapliczkę, oświetlenie i zieleń wokół.",
       "Pomóc można na dwa sposoby: wpłacić datek albo zaoferować swój talent innym parafianom.",
     ],
     image: "/images/bazylika-nawa.webp",
@@ -311,6 +311,8 @@ export const formatPLN = (value: number) =>
     style: "currency",
     currency: "PLN",
     maximumFractionDigits: 0,
+    // pl-PL skips grouping for four-digit amounts by default
+    useGrouping: "always",
   }).format(value);
 
 export const formatDate = (iso: string) =>
