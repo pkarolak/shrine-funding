@@ -99,17 +99,46 @@ function walk(p: number, stop: number, stage: Stage): [number, number] {
   return [stop + (end - stop) * t * t, p < 0.77 ? 2 * t : 0];
 }
 
+const THIGH = 42;
+const SHIN = 40;
+const WALKER_SCALE = [1, 0.93];
+
+// hip and knee angles for one leg at gait phase f; positive rotation swings a limb backwards
+function leg(f: number, amp: number): [number, number] {
+  return [-24 * Math.sin(f) * amp, (4 + 52 * Math.max(0, Math.cos(f)) ** 1.5) * amp];
+}
+
+const footDepth = ([hip, knee]: [number, number]) => {
+  const rad = Math.PI / 180;
+  return THIGH * Math.cos(hip * rad) + SHIN * Math.cos((hip + knee) * rad);
+};
+
 function paintWalkers(s: CSSStyleDeclaration, p: number, stage: Stage) {
   const shrine = Math.min(272, Math.max(144, stage.height * 0.26));
   const front = stage.width * 0.7 - shrine * 0.17 - stage.walker * 0.2;
+  const praying = smooth(0.55, 0.58, p) * (1 - smooth(0.6, 0.63, p));
   [front, front - stage.walker * 0.42].forEach((stop, i) => {
     const [x, speed] = walk(p, stop, stage);
-    const stride = Math.sin((x / (stage.walker * 0.4)) * Math.PI + i * 1.3) * 26 * Math.min(1, speed);
+    const amp = Math.min(1, speed);
+    const f = (x / (stage.walker * 0.85)) * 2 * Math.PI + i * 1.3;
+    const near = leg(f, amp);
+    const far = leg(f + Math.PI, amp);
+    // the planted foot stays on the ground, so the body dips as the legs spread
+    const dip = (THIGH + SHIN - Math.max(footDepth(near), footDepth(far))) * ((stage.walker * WALKER_SCALE[i]) / 172);
+    const arm = 20 * Math.sin(f) * amp;
+    const v = (name: string, deg: number) => s.setProperty(`--w${i}-${name}`, `${deg.toFixed(1)}deg`);
     s.setProperty(`--w${i}-x`, `${x.toFixed(1)}px`);
-    s.setProperty(`--w${i}-y`, `${groundAt(x, stage).toFixed(1)}px`);
-    s.setProperty(`--w${i}-leg`, `${stride.toFixed(1)}deg`);
+    s.setProperty(`--w${i}-y`, `${(groundAt(x, stage) - dip).toFixed(1)}px`);
+    v("hn", near[0]);
+    v("kn", near[1]);
+    v("hf", far[0]);
+    v("kf", far[1]);
+    v("sn", arm - 14 * praying);
+    v("sf", -arm - 10 * praying);
+    v("en", -8 - 10 * amp - 120 * praying);
+    v("ef", -8 - 10 * amp - 124 * praying);
   });
-  s.setProperty("--bow", `${(18 * smooth(0.55, 0.58, p) * (1 - smooth(0.6, 0.63, p))).toFixed(1)}deg`);
+  s.setProperty("--bow", `${(20 * praying).toFixed(1)}deg`);
 }
 
 function paintBirds(s: CSSStyleDeclaration, p: number) {
@@ -168,20 +197,86 @@ const BIRDS: [number, number, "a" | "b"][] = [
   [-3.6, -0.2, "a"],
 ];
 
-function Walker({ n, coat }: { n: 0 | 1; coat: string }) {
-  const leg = `var(--w${n}-leg)`;
+// a limb hanging down from its joint at 0 0, tapering from w1 to w2 over its length
+const limb = (length: number, w1: number, w2: number) =>
+  `M${-w1 / 2} 0L${-w2 / 2} ${length}A${w2 / 2} ${w2 / 2} 0 0 0 ${w2 / 2} ${length}L${w1 / 2} 0A${w1 / 2} ${w1 / 2} 0 0 0 ${-w1 / 2} 0Z`;
+
+type Figure = {
+  body: string;
+  head: string;
+  bun?: [number, number, number];
+  thigh: [number, number];
+  shin: [number, number];
+  shoe: string;
+  arm: [number, number];
+  forearm: [number, number];
+};
+
+const FIGURES: Figure[] = [
+  {
+    // a man in a short jacket
+    body: "M26.5 25.5C24 28 22 32 22 37.5C22 50 23.6 62 23.6 72C23.6 80 22.6 86 22.8 92.5C28 94 33.5 94 38.9 92.5C39.1 80 40.1 70 40.4 60C40.8 50 41.4 41 40.2 36C39.2 31.5 37 27.8 34.6 25.5Z",
+    head: "M-5.5 -11C-5.5 -16.5 -1.5 -19.5 2.5 -19.5C6.5 -19.5 8.5 -16.5 8.5 -13C8.5 -11.8 8.2 -10.8 8.6 -10L10 -7.6C10.2 -7.2 9.9 -6.8 9.4 -6.8L8.6 -6.7C8.7 -5.5 8.4 -4 7.6 -3.4C6.6 -2.8 5.2 -2.8 4 -3L4.2 3H-3.8L-3.8 -4C-4.8 -5.6 -5.5 -8 -5.5 -11Z",
+    thigh: [13, 8.5],
+    shin: [8.2, 5],
+    shoe: "M-4.2 -2.5C-4.4 2.6 -3.6 5 -0.6 5H11.2C13.4 5 14 2.8 12.5 1.3C10.6 -0.6 6 -1.2 2.8 -3Z",
+    arm: [8.6, 6.4],
+    forearm: [6.2, 4.4],
+  },
+  {
+    // a woman in a long flared coat, hair in a bun
+    body: "M27 26C25 28.5 23.6 32.5 23.6 37C23.6 46 24.6 54 24.6 61.5C21 82 17 108 15.5 129C25.5 131 35.5 131 45.5 129C44 108 40.6 82 37.6 61.5C38.6 55 39.8 47 39.4 40C39 33.5 36.8 28.8 34 26Z",
+    head: "M-5 -11C-5 -16 -1.5 -19 2.5 -19C6.2 -19 8.2 -16.3 8.2 -13C8.2 -11.8 8 -10.9 8.3 -10.2L9.5 -8C9.7 -7.6 9.4 -7.2 9 -7.2L8.3 -7.1C8.3 -5.8 8 -4.4 7.2 -3.8C6.3 -3.2 5 -3.1 3.8 -3.3L4 3H-3.4L-3.4 -4.2C-4.3 -5.8 -5 -8 -5 -11Z",
+    bun: [-4, -12.4, 4.2],
+    thigh: [11, 7.4],
+    shin: [6.8, 4.2],
+    shoe: "M-3.2 -2.5C-3.4 2 -2.8 4.2 -0.4 4.2H8.6C10.4 4.2 10.8 2.6 9.6 1.4C8 -0.2 4.6 -0.8 2.2 -2.6Z",
+    arm: [7.8, 5.8],
+    forearm: [5.6, 4],
+  },
+];
+
+function Leg({ n, side, figure }: { n: 0 | 1; side: "n" | "f"; figure: Figure }) {
+  return (
+    <g style={{ translate: "30px 88px", rotate: `var(--w${n}-h${side})` }}>
+      <path d={limb(THIGH, ...figure.thigh)} />
+      <g style={{ translate: `0 ${THIGH}px`, rotate: `var(--w${n}-k${side})` }}>
+        <path d={limb(SHIN, ...figure.shin)} />
+        <path d={figure.shoe} transform={`translate(0 ${SHIN})`} />
+      </g>
+    </g>
+  );
+}
+
+function Arm({ n, side, figure }: { n: 0 | 1; side: "n" | "f"; figure: Figure }) {
+  return (
+    <g style={{ translate: "30.5px 34px", rotate: `var(--w${n}-s${side})` }}>
+      <path d={limb(29, ...figure.arm)} />
+      <g style={{ translate: "0 29px", rotate: `var(--w${n}-e${side})` }}>
+        <path d={limb(25, ...figure.forearm)} />
+        <ellipse cx="0.6" cy="27" rx={figure.forearm[1] * 0.68} ry={figure.forearm[1]} />
+      </g>
+    </g>
+  );
+}
+
+function Walker({ n }: { n: 0 | 1 }) {
+  const figure = FIGURES[n];
   return (
     <svg
-      viewBox="0 0 44 100"
-      className="absolute bottom-[calc(var(--y)-0.15rem)] left-(--x) h-[calc(clamp(9rem,26svh,17rem)*0.5)] -translate-x-1/2 overflow-visible fill-(--earth)"
-      style={{ "--x": `var(--w${n}-x)`, "--y": `var(--w${n}-y)` } as React.CSSProperties}
+      viewBox="0 0 60 172"
+      className="absolute bottom-[calc(var(--y)-0.1rem)] left-(--x) h-[calc(clamp(9rem,26svh,17rem)*0.5*var(--scale))] -translate-x-1/2 overflow-visible fill-(--earth)"
+      style={{ "--x": `var(--w${n}-x)`, "--y": `var(--w${n}-y)`, "--scale": WALKER_SCALE[n] } as React.CSSProperties}
     >
-      <rect x="19.5" y="22" width="5" height="30" rx="2.5" className="origin-[22px_24px]" style={{ rotate: `calc(${leg} * 0.8)` }} />
-      <rect x="18.5" y="54" width="6.5" height="44" rx="3" className="origin-[22px_58px]" style={{ rotate: leg }} />
-      <rect x="18.5" y="54" width="6.5" height="44" rx="3" className="origin-[22px_58px]" style={{ rotate: `calc(${leg} * -1)` }} />
-      <path d={coat} />
-      <circle cx="23" cy="10" r="7" className="origin-[22px_19px] rotate-(--bow)" />
-      <rect x="19.5" y="22" width="5" height="30" rx="2.5" className="origin-[22px_24px]" style={{ rotate: `calc(${leg} * -0.8)` }} />
+      <Arm n={n} side="f" figure={figure} />
+      <Leg n={n} side="f" figure={figure} />
+      <Leg n={n} side="n" figure={figure} />
+      <path d={figure.body} />
+      <g style={{ translate: "29.5px 26px", rotate: "var(--bow)" }}>
+        <path d={figure.head} />
+        {figure.bun && <circle cx={figure.bun[0]} cy={figure.bun[1]} r={figure.bun[2]} />}
+      </g>
+      <Arm n={n} side="n" figure={figure} />
     </svg>
   );
 }
@@ -227,7 +322,7 @@ export function QuoteDay() {
     <section
       ref={ref}
       // starting values live in classes, not the style prop: paint() owns the inline style and a re-render must not reset it
-      className="relative h-svh [--accent:#dcc48f] [--earth:#05091d] [--fg:#f4efe6] [--horizon:#18234a] [--middle:#0d1636] [--night:1] [--spin:-20deg] [--sun-o:0] [--sun-x:6%] [--sun-y:90%] [--sun:#ff9a5c] [--zenith:#060b20] [--zoom:0.94] [--birds-o:0] [--birds-x:-20%] [--birds-y:24%] [--birds-dir:1] [--flap-a:1] [--flap-b:1] [--w0-x:-50vw] [--w1-x:-50vw] [--w0-y:0px] [--w1-y:0px] [--w0-leg:0deg] [--w1-leg:0deg] [--bow:0deg] motion-safe:h-[320svh]"
+      className="relative h-svh [--accent:#dcc48f] [--earth:#05091d] [--fg:#f4efe6] [--horizon:#18234a] [--middle:#0d1636] [--night:1] [--spin:-20deg] [--sun-o:0] [--sun-x:6%] [--sun-y:90%] [--sun:#ff9a5c] [--zenith:#060b20] [--zoom:0.94] [--birds-o:0] [--birds-x:-20%] [--birds-y:24%] [--birds-dir:1] [--flap-a:1] [--flap-b:1] [--w0-x:-50vw] [--w1-x:-50vw] [--w0-y:0px] [--w1-y:0px] [--bow:0deg] motion-safe:h-[320svh]"
     >
       <div
         ref={stageRef}
@@ -263,8 +358,8 @@ export function QuoteDay() {
               </svg>
             ))}
           </div>
-          <Walker n={1} coat="M15 20Q22 16 29 20L33 74Q22 77 11 74Z" />
-          <Walker n={0} coat="M15 20Q22 16 29 20L31 62Q22 65 13 62Z" />
+          <Walker n={1} />
+          <Walker n={0} />
           <svg
             viewBox="0 0 1440 240"
             preserveAspectRatio="xMidYMax slice"
