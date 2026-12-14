@@ -39,22 +39,16 @@ const ways = [
     word: "Wpłać",
     image: "/images/swiece-wotywne.webp",
     text: "Przelew albo kod QR w aplikacji banku. Zajmuje minutę, a każda kwota przybliża nas do celu.",
-    href: "/wplac",
-    action: "Przejdź do wpłaty",
+    actions: [{ href: "/wplac", label: "Przejdź do wpłaty" }],
   },
   {
-    word: "Skorzystaj",
+    word: "Giełda talentów",
     image: "/images/bazylika-nawa.webp",
-    text: "Zamów u parafianina koszenie trawnika, korepetycje albo ciasto. Datek za usługę trafia w całości na kapliczkę.",
-    href: "/talenty",
-    action: "Przeglądaj talenty",
-  },
-  {
-    word: "Zaoferuj",
-    image: "/images/bazylika-oltarz-swiece.webp",
-    text: "Umiesz coś, co przyda się sąsiadom? Dodaj swój talent do giełdy, a ci, którzy z niego skorzystają, wpłacą datek.",
-    href: "/talenty/dodaj",
-    action: "Dodaj swój talent",
+    text: "Zamów u parafianina koszenie trawnika, korepetycje albo ciasto i zapłać za usługę datkiem na kapliczkę. A jeśli sam umiesz coś, co przyda się sąsiadom, dodaj swój talent do giełdy.",
+    actions: [
+      { href: "/talenty", label: "Przeglądaj talenty" },
+      { href: "/talenty/dodaj", label: "Dodaj swój talent" },
+    ],
   },
 ];
 
@@ -218,11 +212,15 @@ export default function HomePage() {
                     <Image src={w.image} alt="" fill sizes="96px" className="object-cover" />
                   </div>
                   <div>
-                    <p className="script text-[3.25rem] leading-none whitespace-nowrap text-clay sm:text-[3.75rem]">{w.word}</p>
+                    <p className="script text-[3.25rem] leading-none text-balance text-clay sm:text-[3.75rem]">{w.word}</p>
                     <p className="mt-2 max-w-md text-ink-soft">{w.text}</p>
-                    <Cta href={w.href} variant="outline" className="mt-5 h-11">
-                      {w.action}
-                    </Cta>
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      {w.actions.map((a) => (
+                        <Cta key={a.href} href={a.href} variant="outline" className="h-11">
+                          {a.label}
+                        </Cta>
+                      ))}
+                    </div>
                   </div>
                 </li>
               ))}
