@@ -1,13 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
+
 import { Etching, Star } from "@/components/brand";
 import { CampaignProgress } from "@/components/campaign-progress";
 import { Cta } from "@/components/cta";
+import { Milestones } from "@/components/milestones";
 import { ProgressSignup } from "@/components/newsletter-form";
 import { PinnedChapters, type Chapter } from "@/components/pinned-chapters";
+import { PostCard } from "@/components/post-card";
 import { TalentsCarousel } from "@/components/talents-carousel";
-import { budget, formatDate, formatPLN, milestones, posts } from "@/lib/data";
-import { cn } from "@/lib/utils";
+import { budget, formatPLN, posts } from "@/lib/data";
 
 const chapters: Chapter[] = [
   {
@@ -237,51 +238,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* progress gallery */}
-      <section className="relative overflow-hidden bg-royal-deep py-24 text-paper lg:py-32">
-        <div className="container-page relative">
-          <p className="eyebrow text-center text-clay-light!">Postępy · krok po kroku do poświęcenia</p>
-          <ol className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-3">
-            {milestones.map((m) => (
-              <li key={m.label} className={cn("flex items-center gap-2 text-[0.9375rem]", m.done ? "text-paper" : "text-paper/50")}>
-                <span className={cn("size-2 rotate-45", m.done ? "bg-clay-light" : "border border-paper/40")} aria-hidden="true" />
-                {m.label}
-                {m.done && <span className="sr-only">(zrobione)</span>}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="relative mt-16">
-          <div className="absolute inset-x-0 top-[38%] h-px bg-paper/40" aria-hidden="true" />
-          <div className="container-page relative grid gap-12 sm:grid-cols-3 sm:gap-8">
-            {posts.slice(0, 3).map((p, i) => (
-              <Link key={p.slug} href={`/postepy/${p.slug}`} className={cn("group block", i === 1 && "sm:mt-10")}>
-                <div className="archival relative aspect-[4/3.4]">
-                  <Image
-                    src={p.image}
-                    alt={p.imageAlt}
-                    fill
-                    sizes="(min-width: 640px) 30vw, 92vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-                <p className="mt-5 text-center font-serif text-[0.9375rem] tracking-[0.12em] text-paper/60 uppercase">
-                  {formatDate(p.date)}
-                </p>
-                <p className="mt-1 text-center text-[1.1875rem] leading-snug">
-                  <span className="link-draw pb-0.5 group-hover:bg-[length:100%_1px]">{p.title}</span>
-                </p>
-              </Link>
+      {/* progress */}
+      <section className="border-t border-line/70 bg-sand/60 py-24 lg:py-32">
+        <div className="container-page">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionTitle eyebrow="Postępy" title="Wieści" accent="o kapliczce" />
+            <Cta href="/postepy" variant="outline" className="shrink-0 self-start lg:self-auto">
+              Wszystkie wpisy
+            </Cta>
+          </div>
+          <Milestones className="mt-12" />
+          <div className="mt-10 grid gap-x-5 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.slice(0, 3).map((p) => (
+              <PostCard key={p.slug} post={p} />
             ))}
           </div>
-        </div>
-        <div className="mt-14 flex justify-center">
-          <Cta href="/postepy" variant="outline-inverse">
-            Wszystkie wpisy
-          </Cta>
-        </div>
-        <div className="container-page relative mt-20">
-          <ProgressSignup tone="inverse" />
+          <ProgressSignup className="mt-20" />
         </div>
       </section>
 
