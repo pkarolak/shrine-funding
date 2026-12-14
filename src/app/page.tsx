@@ -7,8 +7,8 @@ import { CampaignProgress } from "@/components/campaign-progress";
 import { Cta } from "@/components/cta";
 import { ProgressSignup } from "@/components/newsletter-form";
 import { PinnedChapters, type Chapter } from "@/components/pinned-chapters";
-import { TalentCard } from "@/components/talent-card";
-import { budget, formatDate, formatPLN, milestones, posts, talents } from "@/lib/data";
+import { TalentsCarousel } from "@/components/talents-carousel";
+import { budget, formatDate, formatPLN, milestones, posts } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const chapters: Chapter[] = [
@@ -45,11 +45,18 @@ const ways = [
     action: "Przejdź do wpłaty",
   },
   {
-    word: "Podziel się",
+    word: "Skorzystaj",
     image: "/images/bazylika-nawa.webp",
-    text: "Skoś sąsiadowi trawnik, upiecz ciasto, poucz matematyki. Kto skorzysta z talentu, wpłaca datek na kapliczkę.",
+    text: "Zamów u parafianina koszenie trawnika, korepetycje albo ciasto. Datek za usługę trafia w całości na kapliczkę.",
     href: "/talenty",
-    action: "Zobacz talenty",
+    action: "Przeglądaj talenty",
+  },
+  {
+    word: "Zaoferuj",
+    image: "/images/bazylika-oltarz-swiece.webp",
+    text: "Umiesz coś, co przyda się sąsiadom? Dodaj swój talent do giełdy, a ci, którzy z niego skorzystają, wpłacą datek.",
+    href: "/talenty/dodaj",
+    action: "Dodaj swój talent",
   },
 ];
 
@@ -82,13 +89,13 @@ export default function HomePage() {
             </h1>
             <p className="mt-4 max-w-[33rem] text-ink-soft">
               Na jubileusz objawień, latem 2027 roku, chcemy postawić przy drodze na Morasku przydrożną kapliczkę z ręcznie
-              malowaną kopią obrazu.
+              malowaną kopią obrazu. Możesz wpłacić datek albo skorzystać z usług parafian w giełdzie talentów.
             </p>
             <CampaignProgress compact className="mt-6 max-w-[30rem]" />
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Cta href="/wplac">Wpłać datek</Cta>
               <Cta href="/talenty" variant="outline">
-                Podziel się talentem
+                Skorzystaj z talentu
               </Cta>
             </div>
           </div>
@@ -109,10 +116,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* quote + bento */}
-      <section className="pb-24 lg:pb-32">
+      {/* talents */}
+      <section className="border-y border-line/70 bg-sand/60 py-16 lg:py-20">
         <div className="container-page">
-          <div className="mx-auto max-w-4xl border-t border-line pt-16 text-center">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Giełda talentów</p>
+              <h2 className="mt-3 text-[2rem] leading-[1.08] font-semibold text-ink sm:text-[2.5rem]">
+                Korzystajmy z naszych talentów, by wspólnie budować kapliczkę
+              </h2>
+              <p className="mt-4 text-ink-soft">
+                Zamów u sąsiada koszenie trawnika, korepetycje albo ciasto na niedzielę i zapłać za nie datkiem na kapliczkę.
+                To pełnoprawne wsparcie zbiórki, tak samo ważne jak przelew.
+              </p>
+            </div>
+            <Cta href="/talenty" className="shrink-0 self-start lg:self-auto">
+              Przeglądaj wszystkie
+            </Cta>
+          </div>
+          <div className="mt-10">
+            <TalentsCarousel />
+          </div>
+        </div>
+      </section>
+
+      {/* quote + bento */}
+      <section className="py-24 lg:py-32">
+        <div className="container-page">
+          <div className="mx-auto max-w-4xl text-center">
             <p className="eyebrow">Gietrzwałd, 1877</p>
             <p className="mt-4 font-serif text-[2rem] leading-[1.2] font-medium text-ink sm:text-[2.75rem]">
               „Życzę sobie, abyście codziennie odmawiali różaniec.”
@@ -168,7 +199,7 @@ export default function HomePage() {
               />
               <div className="absolute inset-0 z-[1] bg-royal-deep/50" />
               <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center p-8 text-center text-paper">
-                <p className="text-[1.75rem] leading-tight font-semibold">Podziel się talentem</p>
+                <p className="text-[1.75rem] leading-tight font-semibold">Skorzystaj z talentu</p>
                 <p className="mt-1 inline-flex items-center gap-1 font-serif text-lg">
                   Zobacz giełdę talentów <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </p>
@@ -228,7 +259,7 @@ export default function HomePage() {
           <div className="lg:col-span-6">
             <SectionTitle eyebrow="Jak możesz pomóc" title="Wiele dróg" accent="prowadzi do naszej kapliczki" />
             <p className="mt-6 max-w-lg text-ink-soft">
-              Nie każdy może dać pieniądze, ale każdy ma coś, czym może się podzielić. Wybierz drogę, która jest Ci bliższa.
+              Każda z tych dróg jest tak samo ważna. Wybierz tę, która jest Ci najbliższa.
             </p>
             <ul className="mt-12">
               {ways.map((w) => (
@@ -254,23 +285,6 @@ export default function HomePage() {
             <div className="archival absolute top-[38%] right-0 aspect-[3/4] w-[62%] shadow-[0_30px_60px_-30px_rgb(42_35_33/0.7)]">
               <Image src="/images/bazylika-oltarz-swiece.webp" alt="" fill sizes="25vw" className="object-cover" />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* talents */}
-      <section className="relative bg-sand py-24 lg:py-32">
-        <div className="container-page relative">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionTitle eyebrow="Giełda talentów" title="Talenty parafian" accent="na rzecz kapliczki" />
-            <Cta href="/talenty" variant="outline" className="shrink-0">
-              Wszystkie talenty ({talents.length})
-            </Cta>
-          </div>
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {talents.slice(0, 3).map((t) => (
-              <TalentCard key={t.code} talent={t} />
-            ))}
           </div>
         </div>
       </section>
@@ -356,7 +370,7 @@ export default function HomePage() {
                 Wpłać datek
               </Cta>
               <Cta href="/talenty" variant="outline-inverse">
-                Podziel się talentem
+                Skorzystaj z talentu
               </Cta>
             </div>
           </div>

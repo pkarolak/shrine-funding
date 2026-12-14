@@ -61,7 +61,7 @@ async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Cta href="/wplac">Wpłać datek</Cta>
             <Cta href="/talenty" variant="outline">
-              Podziel się talentem
+              Skorzystaj z talentu
             </Cta>
           </div>
         </div>

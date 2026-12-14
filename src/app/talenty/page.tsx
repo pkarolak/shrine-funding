@@ -5,7 +5,7 @@ import { TalentsCatalog } from "@/components/talents-catalog";
 import { formatPLN, talentCategories, talents } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Talenty",
+  title: "Giełda talentów",
   description: "Usługi parafian w zamian za datek na kapliczkę Matki Bożej Gietrzwałdzkiej.",
 };
 
@@ -29,10 +29,10 @@ export default function TalentsPage() {
         eyebrow="Giełda talentów"
         title={
           <>
-            Podziel się talentem, <span className="script text-[1.4em] leading-none text-clay">a ktoś wpłaci datek</span>
+            Talenty parafian, <span className="script text-[1.4em] leading-none text-clay">które budują kapliczkę</span>
           </>
         }
-        lead="Parafianie oferują swój czas i umiejętności. Korzystasz z usługi, a w zamian wpłacasz sugerowany datek na kapliczkę."
+        lead="Zamów u sąsiada koszenie trawnika, korepetycje albo ciasto na niedzielę i zapłać za nie datkiem na kapliczkę. To pełnoprawne wsparcie zbiórki, tak samo ważne jak przelew."
       >
         <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6 border-t border-line pt-6">
           {stats.map((s) => (

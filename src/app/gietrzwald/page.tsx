@@ -123,7 +123,7 @@ export default function GietrzwaldPage() {
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Cta href="/wplac">Wpłać datek</Cta>
               <Cta href="/talenty" variant="outline">
-                Podziel się talentem
+                Skorzystaj z talentu
               </Cta>
             </div>
             <p className="mt-10 text-sm text-muted-ink">

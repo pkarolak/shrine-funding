@@ -83,7 +83,7 @@ export function SiteHeader() {
                     Wpłać datek
                   </Cta>
                   <Cta href="/talenty" variant="outline" className="w-full">
-                    Podziel się talentem
+                    Skorzystaj z talentu
                   </Cta>
                 </div>
               </nav>
