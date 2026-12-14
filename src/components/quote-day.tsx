@@ -113,10 +113,20 @@ const footDepth = ([hip, knee]: [number, number]) => {
   return THIGH * Math.cos(hip * rad) + SHIN * Math.cos((hip + knee) * rad);
 };
 
+// when each walker raises [start, end] and lowers [start, end] their hands at the shrine
+const PRAYER = [
+  [0.552, 0.586, 0.604, 0.628],
+  [0.563, 0.594, 0.597, 0.621],
+];
+
+// one part of the gesture runs over [from, to] of the raise, and in reverse order on the way down
+function gesture(p: number, [a, b, c, d]: number[], from: number, to: number) {
+  return smooth(a + from * (b - a), a + to * (b - a), p) * (1 - smooth(c + (1 - to) * (d - c), c + (1 - from) * (d - c), p));
+}
+
 function paintWalkers(s: CSSStyleDeclaration, p: number, stage: Stage) {
   const shrine = Math.min(272, Math.max(144, stage.height * 0.26));
   const front = stage.width * 0.7 - shrine * 0.17 - stage.walker * 0.2;
-  const praying = smooth(0.55, 0.58, p) * (1 - smooth(0.6, 0.63, p));
   [front, front - stage.walker * 0.42].forEach((stop, i) => {
     const [x, speed] = walk(p, stop, stage);
     const amp = Math.min(1, speed);
@@ -133,12 +143,14 @@ function paintWalkers(s: CSSStyleDeclaration, p: number, stage: Stage) {
     v("kn", near[1]);
     v("hf", far[0]);
     v("kf", far[1]);
-    v("sn", arm - 14 * praying);
-    v("sf", -arm - 10 * praying);
-    v("en", -8 - 10 * amp - 120 * praying);
-    v("ef", -8 - 10 * amp - 124 * praying);
+    // the forearms come up first, the shoulders follow and the head bows once the hands meet
+    const prayer = PRAYER[i];
+    v("sn", arm - 14 * gesture(p, prayer, 0.2, 0.85));
+    v("sf", -arm - 10 * gesture(p, prayer, 0.3, 0.95));
+    v("en", -8 - 10 * amp - 120 * gesture(p, prayer, 0, 0.7));
+    v("ef", -8 - 10 * amp - 124 * gesture(p, prayer, 0.1, 0.8));
+    v("bow", (i ? 16 : 22) * gesture(p, prayer, 0.55, 1));
   });
-  s.setProperty("--bow", `${(20 * praying).toFixed(1)}deg`);
 }
 
 function paintBirds(s: CSSStyleDeclaration, p: number) {
@@ -298,7 +310,7 @@ function Walker({ n }: { n: 0 | 1 }) {
       <Leg n={n} side="f" figure={figure} />
       <Leg n={n} side="n" figure={figure} />
       <path d={figure.body} />
-      <g style={{ translate: "29.5px 26px", rotate: "var(--bow)" }}>
+      <g style={{ translate: "29.5px 26px", rotate: `var(--w${n}-bow)` }}>
         <path d={figure.head} />
         {figure.bun && <circle cx={figure.bun[0]} cy={figure.bun[1]} r={figure.bun[2]} />}
       </g>
@@ -348,7 +360,7 @@ export function QuoteDay() {
     <section
       ref={ref}
       // starting values live in classes, not the style prop: paint() owns the inline style and a re-render must not reset it
-      className="relative h-svh [--accent:#dcc48f] [--earth:#05091d] [--fg:#f4efe6] [--horizon:#18234a] [--middle:#0d1636] [--night:1] [--spin:-20deg] [--sun-o:0] [--sun-x:6%] [--sun-y:90%] [--sun:#ff9a5c] [--zenith:#060b20] [--zoom:0.94] [--birds-o:0] [--birds-x:-20%] [--birds-y:24%] [--w0-x:-50vw] [--w1-x:-50vw] [--w0-y:0px] [--w1-y:0px] [--bow:0deg] motion-safe:h-[320svh]"
+      className="relative h-svh [--accent:#dcc48f] [--earth:#05091d] [--fg:#f4efe6] [--horizon:#18234a] [--middle:#0d1636] [--night:1] [--spin:-20deg] [--sun-o:0] [--sun-x:6%] [--sun-y:90%] [--sun:#ff9a5c] [--zenith:#060b20] [--zoom:0.94] [--birds-o:0] [--birds-x:-20%] [--birds-y:24%] [--w0-x:-50vw] [--w1-x:-50vw] [--w0-y:0px] [--w1-y:0px] [--w0-bow:0deg] [--w1-bow:0deg] motion-safe:h-[320svh]"
     >
       <div
         ref={stageRef}
