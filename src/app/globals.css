@@ -302,3 +302,33 @@
 @utility animate-spin-slow {
   animation: spin-slow 40s linear infinite;
 }
+
+/* three wingbeats and a glide; the hand lags behind the arm like a real wing */
+@keyframes wing-arm {
+  0%, 80%, 100% { rotate: -8deg; }
+  10%, 34%, 58% { rotate: -34deg; }
+  22%, 46%, 70% { rotate: 26deg; }
+}
+
+@keyframes wing-hand {
+  0%, 80%, 100% { rotate: 6deg; }
+  10%, 34%, 58% { rotate: 22deg; }
+  22%, 46%, 70% { rotate: -24deg; }
+}
+
+@keyframes bird-drift {
+  from { translate: 0 0; }
+  to { translate: 0 -40%; }
+}
+
+@utility animate-wing-arm {
+  animation: wing-arm var(--beat, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@utility animate-wing-hand {
+  animation: wing-hand var(--beat, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@utility animate-bird-drift {
+  animation: bird-drift var(--drift, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+}
