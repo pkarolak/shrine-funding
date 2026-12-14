@@ -86,7 +86,7 @@ export function PinnedChapters({
                 >
                   <span
                     className={cn(
-                      "script hidden text-[2.5rem] live:block live:transition-colors live:duration-300",
+                      "figure hidden text-[2rem] leading-none live:block live:transition-colors live:duration-300",
                       on ? "text-clay" : "text-muted-ink/50",
                     )}
                     aria-hidden="true"

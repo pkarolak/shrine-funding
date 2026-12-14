@@ -359,7 +359,7 @@ export default function HomePage() {
             <p className="eyebrow text-clay-light!">Jubileusz 150-lecia · lato 2027</p>
             <h2 className="mt-5 text-[2.25rem] leading-[1.12] font-medium sm:text-[3rem]">
               Postawmy razem kapliczkę, przy której będzie można
-              <span className="script ml-2 text-[3.5rem] text-clay-light sm:text-[4.25rem]">przystanąć</span>
+              <span className="script ml-2 text-[3.5rem] leading-[0] text-clay-light sm:text-[4.25rem]">przystanąć</span>
             </h2>
             <p className="mt-6 max-w-lg text-paper/75">
               Każdy datek i każdy talent przybliża dzień, w którym przy drodze na Morasku stanie obraz Matki Bożej

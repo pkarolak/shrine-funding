@@ -36,7 +36,7 @@ export function DonateFlow() {
 
       <fieldset>
         <legend className="font-medium text-[1.75rem] leading-tight text-ink">
-          <span className="script text-[1.4em] leading-none text-clay">1.</span> Wybierz kwotę
+          <span className="figure text-clay">1.</span> Wybierz kwotę
         </legend>
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {presets.map((p) => {
@@ -81,7 +81,7 @@ export function DonateFlow() {
 
       <div>
         <h2 className="font-medium text-[1.75rem] leading-tight text-ink">
-          <span className="script text-[1.4em] leading-none text-clay">2.</span> Wybierz sposób wpłaty
+          <span className="figure text-clay">2.</span> Wybierz sposób wpłaty
         </h2>
         <Tabs defaultValue="przelew" className="mt-5">
           <TabsList className="grid w-full grid-cols-3 rounded-none bg-sand p-1 group-data-horizontal/tabs:h-auto">

@@ -12,7 +12,7 @@
   --font-heading: var(--font-inter-tight);
   --font-display: var(--font-inter-tight);
   --font-serif: var(--font-inter-tight);
-  --font-script: var(--font-inter-tight);
+  --font-script: var(--font-poltawski);
 
   --color-paper: #f4efe6;
   --color-paper-light: #faf7f1;
@@ -179,11 +179,20 @@
 
 /* accent words inside headings; sizes in markup are tuned for this x-height */
 @utility script {
-  font-family: var(--font-inter-tight);
-  font-style: normal;
+  font-family: var(--font-poltawski);
+  font-style: italic;
+  font-weight: 400;
   font-size-adjust: 0.36;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+/* figures in Antykwa Półtawskiego italic read poorly at small sizes */
+@utility figure {
+  font-family: var(--font-inter-tight);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 @utility link-draw {

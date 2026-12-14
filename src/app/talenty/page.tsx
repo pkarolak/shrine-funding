@@ -29,7 +29,7 @@ export default function TalentsPage() {
         eyebrow="Giełda talentów"
         title={
           <>
-            Talenty parafian, <span className="script text-[1.4em] leading-none text-clay">które budują kapliczkę</span>
+            Talenty parafian, <span className="script text-[1.4em] leading-[0] text-clay">które budują kapliczkę</span>
           </>
         }
         lead="Zamów u sąsiada koszenie trawnika, korepetycje albo ciasto na niedzielę i zapłać za nie datkiem na kapliczkę. To pełnoprawne wsparcie zbiórki, tak samo ważne jak przelew."

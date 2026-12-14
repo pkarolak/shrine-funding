@@ -54,7 +54,7 @@ export default function GietrzwaldPage() {
           <div className="animate-enter lg:col-span-5">
             <p className="eyebrow">Warmia · 27 czerwca – 16 września 1877</p>
             <h1 className="mt-6 font-medium text-[2.5rem] leading-[1.02] text-ink sm:text-[3.5rem] xl:text-[4.5rem]">
-              Objawienia <span className="script text-[1.4em] leading-none text-clay">w Gietrzwałdzie</span>
+              Objawienia <span className="script text-[1.4em] leading-[0] text-clay">w Gietrzwałdzie</span>
             </h1>
             <p className="mt-7 max-w-[34rem] text-lg text-ink-soft">
               Latem 1877 roku, w czasie zaborów i Kulturkampfu, Matka Boża przemówiła po polsku do dwóch warmińskich
@@ -79,7 +79,7 @@ export default function GietrzwaldPage() {
           <div className="lg:col-span-4">
             <p className="eyebrow">Kalendarium</p>
             <h2 className="mt-5 font-medium text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
-              Sto pięćdziesiąt lat <span className="script text-[1.4em] leading-none text-clay">w siedmiu datach</span>
+              Sto pięćdziesiąt lat <span className="script text-[1.4em] leading-[0] text-clay">w siedmiu datach</span>
             </h2>
             <p className="mt-6 max-w-sm text-ink-soft">
               Gietrzwałd to niewielka wieś pod Olsztynem. Jej gotycki kościół, rozbudowany w XIX wieku w duchu neogotyku,
@@ -89,7 +89,7 @@ export default function GietrzwaldPage() {
           <ol className="lg:col-span-7 lg:col-start-6">
             {timeline.map((item) => (
               <li key={item.date} className="grid gap-2 border-t border-line py-8 sm:grid-cols-[11rem_1fr] sm:gap-8">
-                <p className="script text-[2.25rem] leading-none text-clay">{item.date}</p>
+                <p className="figure text-[1.75rem] leading-none text-clay">{item.date}</p>
                 <div>
                   <h3 className="text-[1.3125rem] leading-snug font-medium text-ink">{item.title}</h3>
                   <p className="mt-2 text-ink-soft">{item.text}</p>
