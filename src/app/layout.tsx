@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pl" className={`${figtree.variable} ${cormorant.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <div className="stars bg-royal-deep px-4 py-2 text-center text-[0.8125rem] tracking-[0.02em] text-gilt-light/85">
+        <div className="bg-royal-deep px-4 py-2 text-center text-[0.8125rem] tracking-[0.02em] text-gilt-light/85">
           Wersja pokazowa: kwoty, talenty i wpisy są przykładowe, a formularze niczego nie wysyłają.
         </div>
         <SiteHeader />

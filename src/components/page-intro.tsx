@@ -18,12 +18,16 @@ export function PageIntro({
   return (
     <section
       className={cn(
-        "stars border-b border-line-gilt bg-royal-deep pt-16 pb-14 text-paper sm:pt-20 lg:pt-24 lg:pb-20",
+        "relative isolate overflow-hidden border-b border-line-gilt bg-royal-deep pt-16 pb-14 text-paper sm:pt-20 lg:pt-24 lg:pb-20",
         "[&_.border-clay]:border-gilt [&_.border-line]:border-line-inverse [&_.text-clay]:text-gilt-light [&_.text-ink]:text-paper [&_.text-muted-ink]:text-paper/60",
         className,
       )}
     >
-      <div className="container-page animate-enter">
+      <div
+        aria-hidden="true"
+        className="stars absolute inset-y-0 right-0 -z-10 hidden w-[24%] border-l border-line-gilt [--vault-shade:0.2] xl:block"
+      />
+      <div className="container-page animate-enter xl:pr-[calc(24vw-max(0px,(100vw-80rem)/2)+1.5rem)]">
         <p className="eyebrow text-gilt-light!">{eyebrow}</p>
         <h1 className="mt-5 max-w-4xl text-[2.5rem] leading-[1.08] font-light sm:text-[3.5rem] xl:text-[4rem]">
           {title}

@@ -143,7 +143,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/wplac"
-              className="group stars-light relative flex min-h-[17rem] flex-col items-center justify-center bg-sand p-8 text-center transition-transform duration-300 hover:-translate-y-0.5 lg:col-span-4"
+              className="group relative flex min-h-[17rem] flex-col items-center justify-center bg-sand p-8 text-center transition-transform duration-300 hover:-translate-y-0.5 lg:col-span-4"
             >
               <Etching
                 src="/images/ryciny/rozaniec.webp"
@@ -187,7 +187,7 @@ export default function HomePage() {
       />
 
       {/* the kapliczka */}
-      <section id="kapliczka" className="stars-light relative scroll-mt-16 bg-sand py-24 lg:py-32">
+      <section id="kapliczka" className="relative scroll-mt-16 bg-sand py-24 lg:py-32">
         <div className="container-page relative grid items-center gap-14 lg:grid-cols-12 lg:gap-0">
           <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <Etching
@@ -281,7 +281,7 @@ export default function HomePage() {
       </section>
 
       {/* progress gallery */}
-      <section className="stars relative overflow-hidden bg-royal-deep py-24 text-paper lg:py-32">
+      <section className="relative overflow-hidden bg-royal-deep py-24 text-paper lg:py-32">
         <div className="container-page relative">
           <p className="eyebrow text-center text-clay-light!">Postępy · krok po kroku do poświęcenia</p>
           <ol className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-3">
@@ -329,9 +329,13 @@ export default function HomePage() {
       </section>
 
       {/* closing */}
-      <section className="stars relative overflow-hidden border-t border-line-gilt bg-royal py-24 [--vault-shade:0.25] text-paper lg:py-32">
-        <div className="container-page relative grid items-center gap-14 lg:grid-cols-12 lg:gap-0">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[20rem] outline outline-offset-[0.9rem] outline-gilt/60 sm:max-w-sm lg:col-span-4 lg:col-start-2">
+      <section className="relative isolate overflow-hidden border-t border-line-gilt bg-royal-deep pb-24 text-paper lg:py-32">
+        <div
+          aria-hidden="true"
+          className="stars absolute inset-x-0 top-0 -z-10 h-[30rem] [--vault-shade:0.2] sm:h-[36rem] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[46%]"
+        />
+        <div className="container-page relative grid items-center gap-14 pt-16 lg:grid-cols-12 lg:gap-0 lg:pt-0">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[18rem] outline outline-offset-[0.9rem] outline-gilt/60 sm:max-w-sm lg:col-span-4 lg:col-start-1">
             <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]">
               <Image
                 src="/images/matka-boza-gietrzwaldzka.webp"

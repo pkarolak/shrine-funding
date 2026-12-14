@@ -162,7 +162,8 @@
   }
 }
 
-/* painted vault textures: gilded stars on ultramarine plaster, or on ivory lime plaster */
+/* painted vault textures: gilded stars on ultramarine plaster, or on ivory lime plaster.
+   Decorative surfaces only; the stars make text above them hard to read. */
 @utility stars {
   --vault-shade: 0.45;
   background-image:
