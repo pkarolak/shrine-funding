@@ -69,22 +69,22 @@ export default function HomePage() {
   return (
     <>
       {/* hero */}
-      <section className="overflow-hidden pt-14 pb-20 sm:pt-20 lg:pt-28 lg:pb-28">
-        <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-0">
+      <section className="overflow-hidden pt-10 pb-16 sm:pt-14 lg:py-6">
+        <div className="container-page grid items-center gap-12 lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-12 lg:gap-0">
           <div className="animate-enter lg:col-span-6">
             <p className="eyebrow">150 lat objawień w Gietrzwałdzie</p>
-            <h1 className="mt-5 text-[2.6rem] leading-[1.06] font-light text-ink sm:text-[3.5rem] xl:text-[4.25rem]">
+            <h1 className="mt-3 text-[2.5rem] leading-[1.05] font-light text-ink sm:text-[3.25rem] xl:text-[3.5rem]">
               Kapliczka Matki Bożej Gietrzwałdzkiej
-              <span className="script mt-2 block text-[4rem] leading-[0.9] text-clay sm:text-[5.5rem] xl:text-[6.5rem]">
+              <span className="script mt-1 block text-[3.75rem] leading-[0.9] text-clay sm:text-[4.75rem] xl:text-[5rem]">
                 na Morasku
               </span>
             </h1>
-            <p className="mt-7 max-w-[33rem] text-lg text-ink-soft">
+            <p className="mt-4 max-w-[33rem] text-ink-soft">
               Na jubileusz objawień, latem 2027 roku, chcemy postawić przy drodze na Morasku przydrożną kapliczkę z ręcznie
               malowaną kopią obrazu.
             </p>
-            <CampaignProgress compact className="mt-10 max-w-[30rem]" />
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <CampaignProgress compact className="mt-6 max-w-[30rem]" />
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Cta href="/wplac">Wpłać datek</Cta>
               <Cta href="/talenty" variant="outline">
                 Podziel się talentem
@@ -92,23 +92,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:col-start-7 lg:max-w-none">
-            <div className="archival absolute top-0 right-0 aspect-[3/4] w-[48%]">
-              <Image
-                src="/images/bazylika-sklepienie.webp"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 22vw, 45vw"
-                className="object-cover object-[50%_40%]"
-              />
-            </div>
-            <div className="relative mt-[22%] mr-[22%] aspect-[4/5] overflow-hidden shadow-[0_30px_60px_-30px_rgb(42_35_33/0.6)]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-md outline outline-offset-[0.9rem] outline-clay/50 lg:col-span-5 lg:col-start-8 lg:mr-[0.9rem] lg:ml-auto lg:h-[min(calc(100svh-14rem),38rem)] lg:w-auto lg:max-w-none">
+            <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-30px_rgb(42_35_33/0.6)]">
               <Image
                 src="/images/matka-boza-gietrzwaldzka.webp"
                 alt="Obraz Matki Bożej Gietrzwałdzkiej z Dzieciątkiem Jezus na złotym tle"
                 fill
                 priority
-                sizes="(min-width: 1024px) 36vw, 75vw"
+                sizes="(min-width: 1024px) 34vw, 90vw"
                 className="animate-develop object-cover object-[60%_30%]"
               />
             </div>
