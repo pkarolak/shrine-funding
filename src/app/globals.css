@@ -8,20 +8,27 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-text);
-  --font-heading: var(--font-serif-display);
-  --font-display: var(--font-serif-display);
+  --font-sans: var(--font-figtree);
+  --font-heading: var(--font-figtree);
+  --font-display: var(--font-figtree);
+  --font-serif: var(--font-cormorant);
+  --font-script: var(--font-allura);
 
-  --color-linen: #f3f1ec;
-  --color-surface: #e6e2d9;
-  --color-ink: #1d2530;
-  --color-ink-soft: #2a3441;
-  --color-muted-ink: #5a6270;
-  --color-harbour: #2c5877;
-  --color-harbour-deep: #224660;
-  --color-line: rgb(29 37 48 / 0.14);
-  --color-line-strong: rgb(29 37 48 / 0.28);
-  --color-line-inverse: rgb(243 241 236 / 0.16);
+  --color-paper: #e4ddd5;
+  --color-paper-light: #ece6df;
+  --color-sand: #d3c4b3;
+  --color-ink: #2a2321;
+  --color-ink-soft: #3f3532;
+  --color-muted-ink: #6e625c;
+  --color-clay: #a9593a;
+  --color-clay-deep: #8d4529;
+  --color-clay-light: #d79a7c;
+  --color-umber: #36211a;
+  --color-plum: #3a3438;
+  --color-mantle: #26384d;
+  --color-line: rgb(42 35 33 / 0.2);
+  --color-line-strong: rgb(42 35 33 / 0.45);
+  --color-line-inverse: rgb(236 230 223 / 0.28);
 
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -49,25 +56,25 @@
 }
 
 :root {
-  --background: #f3f1ec;
-  --foreground: #1d2530;
-  --card: #f8f7f3;
-  --card-foreground: #1d2530;
-  --popover: #f8f7f3;
-  --popover-foreground: #1d2530;
-  --primary: #2c5877;
+  --background: #e4ddd5;
+  --foreground: #2a2321;
+  --card: #ece6df;
+  --card-foreground: #2a2321;
+  --popover: #ece6df;
+  --popover-foreground: #2a2321;
+  --primary: #a9593a;
   --primary-foreground: #ffffff;
-  --secondary: #e6e2d9;
-  --secondary-foreground: #1d2530;
-  --muted: #e6e2d9;
-  --muted-foreground: #5a6270;
-  --accent: #e6e2d9;
-  --accent-foreground: #1d2530;
-  --destructive: #a23b2c;
-  --border: rgb(29 37 48 / 0.14);
-  --input: rgb(29 37 48 / 0.22);
-  --ring: #2c5877;
-  --radius: 0.625rem;
+  --secondary: #d3c4b3;
+  --secondary-foreground: #2a2321;
+  --muted: #d3c4b3;
+  --muted-foreground: #6e625c;
+  --accent: #d3c4b3;
+  --accent-foreground: #2a2321;
+  --destructive: #a12c1f;
+  --border: rgb(42 35 33 / 0.2);
+  --input: rgb(42 35 33 / 0.3);
+  --ring: #a9593a;
+  --radius: 0.25rem;
 }
 
 @layer base {
@@ -80,8 +87,8 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: 1.125rem;
+    line-height: 1.65;
   }
   h1,
   h2,
@@ -92,7 +99,7 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: #2c5877;
+    background: #a9593a;
     color: #ffffff;
   }
 }
@@ -114,7 +121,7 @@
 @utility container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 82rem;
+  max-width: 80rem;
   padding-inline: 1.25rem;
   @media (min-width: 640px) {
     padding-inline: 2rem;
@@ -124,12 +131,23 @@
   }
 }
 
+/* spaced serif small caps, the site's voice for labels */
 @utility eyebrow {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-family: var(--font-cormorant);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--color-muted-ink);
+  color: var(--color-clay);
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+}
+
+@utility script {
+  font-family: var(--font-allura);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.9;
 }
 
 @utility link-draw {
@@ -144,14 +162,46 @@
   }
 }
 
-/* picture-develops (film look): the photograph comes up out of the paper once, darks first, then colour */
+/* archival print: every photograph except the icon is shown as a warm sepia print with grain */
+@utility archival {
+  overflow: hidden;
+  background: #b9a796;
+  & img {
+    filter: grayscale(1) sepia(0.42) contrast(1.06) brightness(0.94);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility grain {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility badge-shape {
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+}
+
 @keyframes develop {
   0% {
-    filter: grayscale(1) contrast(0.55) brightness(1.32);
-    transform: scale(1.06);
+    filter: grayscale(1) sepia(0.4) contrast(0.8) brightness(1.1);
+    transform: scale(1.05);
   }
-  45% {
-    filter: grayscale(1) contrast(1) brightness(1.02);
+  50% {
+    filter: grayscale(0.7) sepia(0.3) contrast(1) brightness(1);
   }
   100% {
     filter: none;
@@ -160,13 +210,13 @@
 }
 
 @utility animate-develop {
-  animation: develop 1600ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+  animation: develop 1800ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
 }
 
 @keyframes enter-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -175,5 +225,15 @@
 }
 
 @utility animate-enter {
-  animation: enter-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: enter-up 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
 }

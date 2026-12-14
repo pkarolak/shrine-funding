@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/postepy/[slug]">)
 
 export default function PostPage({ params }: PageProps<"/postepy/[slug]">) {
   return (
-    <Suspense fallback={<div className="h-[60vh] animate-pulse bg-surface/60" />}>
+    <Suspense fallback={<div className="h-[60vh] animate-pulse bg-sand/60" />}>
       <PostDetails params={params} />
     </Suspense>
   );
@@ -43,11 +43,11 @@ async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {post.milestone && ` · ${post.milestone}`}
           </p>
-          <h1 className="mt-6 font-display text-[2.5rem] leading-[1.04] tracking-[-0.02em] text-ink sm:text-[3.5rem]">
+          <h1 className="mt-6 font-light text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
             {post.title}
           </h1>
         </header>
-        <div className="relative mx-auto mt-12 aspect-[16/9] max-w-5xl overflow-hidden rounded-xl bg-surface">
+        <div className="archival relative mx-auto mt-12 aspect-[16/9] max-w-5xl">
           <Image src={post.image} alt={post.imageAlt} fill priority sizes="(min-width: 1024px) 64rem, 92vw" className="object-cover" />
         </div>
         <div className="mx-auto mt-12 max-w-2xl space-y-5 text-[1.1875rem] leading-[1.7] text-ink-soft">
@@ -56,7 +56,7 @@ async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
           ))}
         </div>
         <div className="mx-auto mt-16 max-w-2xl border-t border-line pt-10">
-          <p className="font-display text-[1.75rem] leading-tight text-ink">Pomóż nam dojść do kolejnego kroku</p>
+          <p className="font-light text-[1.75rem] leading-tight text-ink">Pomóż nam dojść do kolejnego kroku</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Cta href="/wplac">Wpłać datek</Cta>
             <Cta href="/talenty" variant="outline">

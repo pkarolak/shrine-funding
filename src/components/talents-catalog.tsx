@@ -49,7 +49,7 @@ export function TalentsCatalog() {
             aria-pressed={category === c}
             className={cn(
               "h-11 shrink-0 rounded-full border px-5 text-[0.9375rem] transition-colors",
-              category === c ? "border-ink bg-ink text-linen" : "border-line-strong text-ink hover:border-ink/50",
+              category === c ? "border-ink bg-ink text-paper" : "border-line-strong text-ink hover:border-ink/50",
             )}
           >
             {c}
@@ -64,9 +64,9 @@ export function TalentsCatalog() {
           ))}
         </div>
       ) : (
-        <div className="mt-10 flex flex-col items-center rounded-xl border border-dashed border-line-strong px-6 py-16 text-center">
+        <div className="mt-10 flex flex-col items-center rounded-sm border border-dashed border-line-strong px-6 py-16 text-center">
           <SearchXIcon className="size-8 text-muted-ink" strokeWidth={1.5} />
-          <p className="mt-4 font-display text-[1.75rem] text-ink">Nie ma jeszcze takiego talentu</p>
+          <p className="mt-4 font-light text-[1.75rem] text-ink">Nie ma jeszcze takiego talentu</p>
           <p className="mt-2 max-w-md text-muted-ink">
             Może to Ty masz umiejętność, której szukasz? Zgłoś ją — po akceptacji pojawi się w katalogu.
           </p>

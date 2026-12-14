@@ -17,14 +17,14 @@ export default function ProgressPage() {
         eyebrow="Postępy"
         title={
           <>
-            Wieści <span className="text-muted-ink italic">o kapliczce</span>
+            Wieści <span className="script text-[1.4em] leading-none text-clay">o kapliczce</span>
           </>
         }
         lead="Co się wydarzyło, co przed nami i komu dziękujemy."
       >
         <ol className="mt-12 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-6">
           {milestones.map((m) => (
-            <li key={m.label} className={cn("border-t-2 pt-4 pb-6", m.done ? "border-harbour" : "border-line")}>
+            <li key={m.label} className={cn("border-t-2 pt-4 pb-6", m.done ? "border-clay" : "border-line")}>
               <p className={cn("leading-snug", m.done ? "text-ink" : "text-muted-ink")}>
                 {m.label}
                 {m.done && <span className="sr-only"> (zrobione)</span>}

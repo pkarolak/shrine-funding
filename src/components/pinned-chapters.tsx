@@ -11,17 +11,31 @@ export type Chapter = {
   text: string;
   image: string;
   alt: string;
+  etching?: boolean;
 };
 
+function ChapterVisual({ c, sizes, className }: { c: Chapter; sizes: string; className?: string }) {
+  if (c.etching) {
+    return (
+      <div className={cn("grain absolute inset-0 flex items-center justify-center bg-sand", className)}>
+        <Image src={c.image} alt={c.alt} fill sizes={sizes} className="object-contain p-[12%]" />
+      </div>
+    );
+  }
+  return (
+    <div className={cn("archival absolute inset-0", className)}>
+      <Image src={c.image} alt={c.alt} fill sizes={sizes} className="object-cover" />
+    </div>
+  );
+}
+
 export function PinnedChapters({
-  title,
-  lead,
+  header,
   chapters,
   footer,
   className,
 }: {
-  title: React.ReactNode;
-  lead: string;
+  header: React.ReactNode;
   chapters: Chapter[];
   footer?: React.ReactNode;
   className?: string;
@@ -56,26 +70,34 @@ export function PinnedChapters({
 
   return (
     <section ref={ref} className={cn("relative live:h-[300svh]", className)}>
-      <div className="container-page grid gap-12 py-24 live:sticky live:top-0 live:h-svh live:grid-cols-12 live:content-center live:gap-0 live:py-0 live:pt-[4.5rem]">
+      <div className="container-page grid gap-12 py-24 live:sticky live:top-0 live:h-svh live:grid-cols-12 live:content-center live:gap-0 live:py-0 live:pt-[4.25rem]">
         <div className="live:col-span-5">
-          <h2 className="font-display text-[2.5rem] leading-[1.04] tracking-[-0.015em] text-ink sm:text-[3.5rem]">{title}</h2>
-          <p className="mt-5 max-w-md text-lg text-muted-ink">{lead}</p>
-          <ol className="mt-10 grid gap-8 live:gap-6">
+          {header}
+          <ol className="mt-10 grid gap-8 live:gap-5">
             {chapters.map((c, i) => {
               const on = i === active;
               return (
                 <li
                   key={c.title}
                   className={cn(
-                    "grid gap-5 border-t border-line pt-6 sm:grid-cols-2 sm:gap-8 live:grid-cols-1 live:gap-0 live:border-t-0 live:border-l-2 live:pt-0 live:pl-6 live:transition-colors live:duration-300",
-                    on ? "live:border-harbour" : "live:border-line",
+                    "grid gap-5 border-t border-line pt-6 sm:grid-cols-2 sm:gap-8 live:grid-cols-[3rem_1fr] live:gap-4 live:pt-5",
+                    on ? "live:border-clay" : "live:border-line",
                   )}
                 >
+                  <span
+                    className={cn(
+                      "script hidden text-[2.5rem] live:block live:transition-colors live:duration-300",
+                      on ? "text-clay" : "text-muted-ink/50",
+                    )}
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
                   <div>
-                    <p className="eyebrow">{c.kicker}</p>
+                    <p className="eyebrow text-[0.8125rem]!">{c.kicker}</p>
                     <h3
                       className={cn(
-                        "mt-2 text-[1.3125rem] leading-snug font-medium tracking-[-0.01em] live:transition-colors live:duration-300",
+                        "mt-1 text-[1.375rem] leading-snug font-normal live:transition-colors live:duration-300",
                         on ? "text-ink" : "live:text-muted-ink",
                       )}
                     >
@@ -87,13 +109,13 @@ export function PinnedChapters({
                         on ? "live:grid-rows-[1fr] live:opacity-100" : "live:grid-rows-[0fr] live:opacity-0",
                       )}
                     >
-                      <p className="min-h-0 overflow-hidden text-ink-soft live:max-w-[46ch]">
+                      <p className="min-h-0 overflow-hidden text-ink-soft live:max-w-[44ch]">
                         <span className="block pt-2">{c.text}</span>
                       </p>
                     </div>
                   </div>
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-xl sm:aspect-[4/3] live:hidden">
-                    <Image src={c.image} alt={c.alt} fill sizes="(min-width: 640px) 45vw, 90vw" className="object-cover" />
+                  <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[4/3] live:hidden">
+                    <ChapterVisual c={c} sizes="(min-width: 640px) 45vw, 90vw" />
                   </div>
                 </li>
               );
@@ -101,19 +123,22 @@ export function PinnedChapters({
           </ol>
           {footer && <div className="mt-10">{footer}</div>}
         </div>
-        <div className="relative hidden aspect-[4/5] max-h-[calc(100svh-8.5rem)] w-full justify-self-end overflow-hidden rounded-xl live:col-span-6 live:col-start-7 live:block">
-          {chapters.map((c, i) => (
-            <div
-              key={c.image}
-              aria-hidden={i !== active}
-              className={cn(
-                "absolute inset-0 transition-[opacity,transform] duration-[480ms,900ms] ease-[ease,cubic-bezier(0.16,1,0.3,1)]",
-                i === active ? "z-10 scale-100 opacity-100" : "scale-[1.03] opacity-0",
-              )}
-            >
-              <Image src={c.image} alt={i === active ? c.alt : ""} fill sizes="45vw" className="object-cover" />
-            </div>
-          ))}
+        <div className="relative hidden aspect-[4/5] max-h-[calc(100svh-8rem)] w-full justify-self-end live:col-span-6 live:col-start-7 live:block">
+          <div className="absolute -top-5 -right-5 bottom-5 left-5 border border-clay/50" aria-hidden="true" />
+          <div className="absolute inset-0 overflow-hidden">
+            {chapters.map((c, i) => (
+              <div
+                key={c.image}
+                aria-hidden={i !== active}
+                className={cn(
+                  "absolute inset-0 transition-[opacity,transform] duration-[480ms,900ms] ease-[ease,cubic-bezier(0.16,1,0.3,1)]",
+                  i === active ? "z-10 scale-100 opacity-100" : "scale-[1.03] opacity-0",
+                )}
+              >
+                <ChapterVisual c={{ ...c, alt: i === active ? c.alt : "" }} sizes="45vw" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

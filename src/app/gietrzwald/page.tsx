@@ -53,33 +53,33 @@ export default function GietrzwaldPage() {
         <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-0">
           <div className="animate-enter lg:col-span-5">
             <p className="eyebrow">Warmia · 27 czerwca – 16 września 1877</p>
-            <h1 className="mt-6 font-display text-[2.5rem] leading-[1.02] tracking-[-0.02em] text-ink sm:text-[3.5rem] xl:text-[4.5rem]">
-              Objawienia <span className="text-muted-ink italic">w Gietrzwałdzie</span>
+            <h1 className="mt-6 font-light text-[2.5rem] leading-[1.02] text-ink sm:text-[3.5rem] xl:text-[4.5rem]">
+              Objawienia <span className="script text-[1.4em] leading-none text-clay">w Gietrzwałdzie</span>
             </h1>
             <p className="mt-7 max-w-[34rem] text-lg text-ink-soft">
               Latem 1877 roku, w czasie zaborów i Kulturkampfu, Matka Boża przemówiła po polsku do dwóch warmińskich
               dziewczynek. To jedyne objawienia maryjne w Polsce uznane przez Kościół.
             </p>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface lg:col-span-6 lg:col-start-7">
+          <div className="archival relative aspect-[4/3] outline outline-clay/60 outline-offset-[0.9rem] lg:col-span-6 lg:col-start-7">
             <Image
               src="/images/bazylika-zewnatrz.webp"
               alt="Ceglana neogotycka bazylika Narodzenia NMP w Gietrzwałdzie"
               fill
               priority
               sizes="(min-width: 1024px) 46vw, 92vw"
-              className="animate-develop object-cover"
+              className="object-cover"
             />
           </div>
         </div>
       </section>
 
-      <section className="bg-surface py-24 lg:py-32">
+      <section className="bg-sand py-24 lg:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-0">
           <div className="lg:col-span-4">
             <p className="eyebrow">Kalendarium</p>
-            <h2 className="mt-5 font-display text-[2.5rem] leading-[1.04] tracking-[-0.015em] text-ink sm:text-[3.5rem]">
-              Sto pięćdziesiąt lat <span className="text-muted-ink italic">w siedmiu datach</span>
+            <h2 className="mt-5 font-light text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
+              Sto pięćdziesiąt lat <span className="script text-[1.4em] leading-none text-clay">w siedmiu datach</span>
             </h2>
             <p className="mt-6 max-w-sm text-ink-soft">
               Gietrzwałd to niewielka wieś pod Olsztynem. Jej gotycki kościół, rozbudowany w XIX wieku w duchu neogotyku,
@@ -89,9 +89,9 @@ export default function GietrzwaldPage() {
           <ol className="lg:col-span-7 lg:col-start-6">
             {timeline.map((item) => (
               <li key={item.date} className="grid gap-2 border-t border-line py-8 sm:grid-cols-[11rem_1fr] sm:gap-8">
-                <p className="font-display text-[1.5rem] leading-tight text-muted-ink italic">{item.date}</p>
+                <p className="script text-[2.25rem] leading-none text-clay">{item.date}</p>
                 <div>
-                  <h3 className="text-[1.3125rem] leading-snug font-medium tracking-[-0.01em] text-ink">{item.title}</h3>
+                  <h3 className="text-[1.3125rem] leading-snug font-medium text-ink">{item.title}</h3>
                   <p className="mt-2 text-ink-soft">{item.text}</p>
                 </div>
               </li>
@@ -102,7 +102,7 @@ export default function GietrzwaldPage() {
 
       <section className="py-24 lg:py-32">
         <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-0">
-          <div className="group relative aspect-[4/5] overflow-hidden rounded-xl lg:col-span-5">
+          <div className="group archival relative aspect-[4/5] lg:col-span-5">
             <Image
               src="/images/bazylika-sklepienie.webp"
               alt="Neogotyckie sklepienie bazyliki w Gietrzwałdzie z polichromią Matki Bożej z Dzieciątkiem"
@@ -113,7 +113,7 @@ export default function GietrzwaldPage() {
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="eyebrow">Orędzie</p>
-            <p className="mt-6 font-display text-[2.5rem] leading-[1.08] tracking-[-0.015em] text-ink italic sm:text-[3.5rem]">
+            <p className="mt-6 font-serif text-[2.25rem] leading-[1.15] font-medium text-ink italic sm:text-[3rem]">
               „Życzę sobie, abyście codziennie odmawiali różaniec.”
             </p>
             <p className="mt-8 max-w-xl text-lg text-ink-soft">

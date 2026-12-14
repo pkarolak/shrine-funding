@@ -28,14 +28,14 @@ export function NewsletterForm({ tone = "default" }: { tone?: "default" | "inver
       <div
         role="status"
         className={cn(
-          "flex items-start gap-3 rounded-xl border p-5",
-          inverse ? "border-line-inverse text-linen" : "border-line bg-card",
+          "flex items-start gap-3 rounded-sm border p-5",
+          inverse ? "border-line-inverse text-paper" : "border-line bg-card",
         )}
       >
         <CheckIcon className="mt-1 size-5 shrink-0" />
         <p>
           Dziękujemy! Na adres <strong className="font-medium">{email}</strong> wysłaliśmy link potwierdzający zapis.
-          <span className={cn("mt-1 block text-sm", inverse ? "text-linen/60" : "text-muted-ink")}>
+          <span className={cn("mt-1 block text-sm", inverse ? "text-paper/60" : "text-muted-ink")}>
             W wersji pokazowej wiadomość nie jest wysyłana.
           </span>
         </p>
@@ -60,18 +60,18 @@ export function NewsletterForm({ tone = "default" }: { tone?: "default" | "inver
           aria-invalid={!!error}
           className={cn(
             "h-12 flex-1 rounded-full px-5 text-base",
-            inverse ? "border-line-inverse bg-transparent text-linen placeholder:text-linen/40" : "bg-card",
+            inverse ? "border-line-inverse bg-transparent text-paper placeholder:text-paper/40" : "bg-card",
           )}
         />
         <Button type="submit" variant={inverse ? "inverse" : "default"} size="xl">
           Zapisz się
         </Button>
       </div>
-      <label className={cn("flex items-start gap-3 text-sm", inverse ? "text-linen/70" : "text-muted-ink")}>
+      <label className={cn("flex items-start gap-3 text-sm", inverse ? "text-paper/70" : "text-muted-ink")}>
         <Checkbox
           checked={consent}
           onCheckedChange={(v) => setConsent(v === true)}
-          className={cn("mt-0.5", inverse && "border-linen/40")}
+          className={cn("mt-0.5", inverse && "border-paper/40")}
         />
         <span>Chcę dostawać wieści o kapliczce i prośby o wsparcie. Mogę wypisać się w każdej chwili.</span>
       </label>

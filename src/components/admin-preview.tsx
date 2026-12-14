@@ -48,24 +48,24 @@ export function AdminPreview() {
 
   return (
     <div className="space-y-10">
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line lg:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="bg-card p-5">
             <dt className="text-sm text-muted-ink">{s.label}</dt>
-            <dd className="mt-1 font-display text-[2rem] leading-none text-ink tabular-nums">{s.value}</dd>
+            <dd className="mt-1 font-light text-[2rem] leading-none text-ink tabular-nums">{s.value}</dd>
           </div>
         ))}
       </dl>
 
       <Tabs defaultValue="talenty">
-        <TabsList className="grid h-auto w-full grid-cols-3 rounded-full bg-surface p-1 sm:w-fit">
+        <TabsList className="grid h-auto w-full grid-cols-3 rounded-full bg-sand p-1 sm:w-fit">
           <TabsTrigger value="talenty" className="h-11 rounded-full px-5">Moderacja ({waiting})</TabsTrigger>
           <TabsTrigger value="newsletter" className="h-11 rounded-full px-5">Newsletter</TabsTrigger>
           <TabsTrigger value="zbiorka" className="h-11 rounded-full px-5">Zbiórka</TabsTrigger>
         </TabsList>
 
         <TabsContent value="talenty" className="mt-5">
-          <ul className="divide-y divide-line rounded-xl border border-line bg-card">
+          <ul className="divide-y divide-line rounded-sm border border-line bg-card">
             {queue.map((t) => (
               <li key={t.code} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -88,7 +88,7 @@ export function AdminPreview() {
                 ) : (
                   <Badge
                     variant="outline"
-                    className={t.status === "opublikowany" ? "border-harbour text-harbour" : "border-destructive text-destructive"}
+                    className={t.status === "opublikowany" ? "border-clay text-clay" : "border-destructive text-destructive"}
                   >
                     {t.status}
                   </Badge>
@@ -99,8 +99,8 @@ export function AdminPreview() {
         </TabsContent>
 
         <TabsContent value="newsletter" className="mt-5 space-y-5">
-          <div className="max-w-2xl overflow-hidden rounded-xl border border-line bg-card">
-            <div className="border-b border-line bg-surface/60 px-6 py-4 text-sm">
+          <div className="max-w-2xl overflow-hidden rounded-sm border border-line bg-card">
+            <div className="border-b border-line bg-sand/60 px-6 py-4 text-sm">
               <p>
                 <span className="text-muted-ink">Temat:</span> Grudzień przy kapliczce: {Math.round((campaign.raised / campaign.goal) * 100)}% celu i dziewięć talentów
               </p>
@@ -122,7 +122,7 @@ export function AdminPreview() {
                 Do celu brakuje jeszcze {formatPLN(campaign.goal - campaign.raised)}. Jeśli możesz, wpłać datek albo zaproś do
                 akcji znajomych.
               </p>
-              <span className="inline-block rounded-full bg-harbour px-5 py-3 text-sm text-white">Wesprzyj kapliczkę</span>
+              <span className="inline-block rounded-full bg-clay px-5 py-3 text-sm text-white">Wesprzyj kapliczkę</span>
             </div>
           </div>
           <Button size="xl" onClick={() => toast.success("Wysłano do 236 osób (symulacja)")}>
@@ -130,7 +130,7 @@ export function AdminPreview() {
           </Button>
         </TabsContent>
 
-        <TabsContent value="zbiorka" className="mt-5 max-w-2xl rounded-xl border border-line bg-card p-6">
+        <TabsContent value="zbiorka" className="mt-5 max-w-2xl rounded-sm border border-line bg-card p-6">
           <p className="text-muted-ink">
             Tu administrator dopisze wpływy spoza strony (taca, zrzutka, gotówka), zmieni cel, numer konta i link do
             zrzutki. W wersji docelowej pasek postępu na stronie aktualizuje się sam.

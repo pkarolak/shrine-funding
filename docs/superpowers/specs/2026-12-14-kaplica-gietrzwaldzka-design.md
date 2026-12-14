@@ -13,10 +13,13 @@ Obecnie zbudowane jest MVP pokazowe (bez bazy i CMS-a, dane przykładowe, formul
 > 2. **Bez cegiełek.** Mur cegiełek (`/cegielki`) i „cegiełki” jako forma wpłaty zostają wycofane, może
 >    wrócą później. Zostają dwie drogi: „Wpłać datek” i „Podziel się talentem” (za talent wpłaca się datek).
 >    Panel nie potrzebuje więc potwierdzania cegiełek.
-> 3. **Kierunek wizualny.** Zamiast neogotyckich ornamentów i złota: spokojny, nowoczesny styl w duchu
->    wordonfire.org i hallow.com — jasne lniane tło, granatowo-stalowy akcent, Instrument Serif
->    i Instrument Sans, cienkie linie, prawdziwe fotografie z Gietrzwałdu, obraz Matki Bożej jako
->    główny akcent strony głównej.
+> 3. **Kierunek wizualny.** Wyrazisty, „archiwalny” styl w duchu friendswithfrassati.com zamiast
+>    neogotyckich ornamentów i złota oraz zamiast pierwszej, zbyt generycznej wersji: tło w kolorze
+>    szarego beżu i piasku, terakota, brąz i śliwka; Figtree (lekkie nagłówki), Cormorant Garamond
+>    (rozstrzelone kapitaliki i cytaty) oraz Allura (odręczne słowa-akcenty); fotografie w sepii
+>    z ziarnem, ryciny (kapliczka, różaniec, klon, świeca), wisząca odznaka-logo, obrotowa pieczęć
+>    „150 lat objawień”, wielkie hasło „Gietrzwałd / do Moraska 1877” między liniami. Kolorowy jest
+>    tylko obraz Matki Bożej, mocny akcent strony głównej.
 
 ## 1. Cel
 
@@ -142,6 +145,8 @@ składają się w oś postępu na stronie głównej. Kanał RSS.
   teksty strony głównej, role użytkowników.
 
 ## 5. Styl wizualny
+
+> Pierwotna propozycja poniżej została zastąpiona kierunkiem z punktu 3 aktualizacji na górze.
 
 Inspiracja: bazylika w Gietrzwałdzie — gotycka bryła z czerwonej cegły,
 barokowo-renesansowe, złocone wnętrze, kult maryjny.

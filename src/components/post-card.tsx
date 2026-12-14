@@ -9,7 +9,7 @@ export function PostCard({ post }: { post: Post }) {
       href={`/postepy/${post.slug}`}
       className="group flex h-full flex-col transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none"
     >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface group-focus-visible:ring-3 group-focus-visible:ring-ring/40">
+      <div className="archival relative aspect-[4/3] bg-sand group-focus-visible:ring-3 group-focus-visible:ring-ring/40">
         <Image
           src={post.image}
           alt={post.imageAlt}
@@ -22,7 +22,7 @@ export function PostCard({ post }: { post: Post }) {
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         {post.milestone && <> · {post.milestone}</>}
       </p>
-      <h3 className="mt-2 font-display text-[1.75rem] leading-[1.1] tracking-[-0.01em] text-ink">
+      <h3 className="mt-2 font-light text-[1.75rem] leading-[1.1] text-ink">
         <span className="link-draw pb-0.5 group-hover:bg-[length:100%_1px]">{post.title}</span>
       </h3>
       <p className="mt-3 line-clamp-3 text-[0.9375rem] text-muted-ink">{post.excerpt}</p>
@@ -40,7 +40,7 @@ export function PostRow({ post }: { post: Post }) {
         <time dateTime={post.date}>{formatDate(post.date)}</time>
       </p>
       <div>
-        <h3 className="font-display text-[1.75rem] leading-[1.1] tracking-[-0.01em] text-ink">
+        <h3 className="font-light text-[1.75rem] leading-[1.1] text-ink">
           <span className="link-draw pb-0.5 group-hover:bg-[length:100%_1px] group-focus-visible:bg-[length:100%_1px]">{post.title}</span>
         </h3>
         <p className="mt-2 max-w-2xl text-[0.9375rem] text-muted-ink">{post.excerpt}</p>

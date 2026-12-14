@@ -17,7 +17,7 @@ export default function TalentsPage() {
         eyebrow="Giełda talentów"
         title={
           <>
-            Podziel się talentem, <span className="text-muted-ink italic">a ktoś wpłaci datek</span>
+            Podziel się talentem, <span className="script text-[1.4em] leading-none text-clay">a ktoś wpłaci datek</span>
           </>
         }
         lead={

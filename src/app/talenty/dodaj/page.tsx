@@ -14,7 +14,7 @@ export default function AddTalentPage() {
         eyebrow="Dodaj talent"
         title={
           <>
-            Czym możesz <span className="text-muted-ink italic">się podzielić?</span>
+            Czym możesz <span className="script text-[1.4em] leading-none text-clay">się podzielić?</span>
           </>
         }
         lead="Opisz usługę i zaproponuj datek. Po akceptacji przez administratora talent pojawi się w katalogu."

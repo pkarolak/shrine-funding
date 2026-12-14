@@ -26,7 +26,7 @@ export function DonateFlow() {
   return (
     <div className="space-y-12">
       {code && (
-        <div className="rounded-xl border border-harbour/30 bg-harbour/[0.06] p-5">
+        <div className="rounded-sm border border-clay/30 bg-clay/[0.06] p-5">
           <p className="font-medium text-ink">Datek za talent {code}</p>
           <p className="mt-1 text-ink-soft">
             {talent ? `„${talent.title}”. ` : ""}Kod w tytule przelewu pozwoli nam przypisać wpłatę do talentu.
@@ -35,8 +35,8 @@ export function DonateFlow() {
       )}
 
       <fieldset>
-        <legend className="font-display text-[1.75rem] leading-tight text-ink">
-          <span className="text-muted-ink italic">1.</span> Wybierz kwotę
+        <legend className="font-light text-[1.75rem] leading-tight text-ink">
+          <span className="script text-[1.4em] leading-none text-clay">1.</span> Wybierz kwotę
         </legend>
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {presets.map((p) => {
@@ -51,8 +51,8 @@ export function DonateFlow() {
                 }}
                 aria-pressed={on}
                 className={cn(
-                  "h-16 rounded-xl border text-lg transition-[transform,border-color,background-color] duration-200 active:translate-y-px",
-                  on ? "border-harbour bg-harbour text-white" : "border-line-strong bg-card text-ink hover:border-ink/50",
+                  "h-16 rounded-sm border text-lg transition-[transform,border-color,background-color] duration-200 active:translate-y-px",
+                  on ? "border-clay bg-clay text-white" : "border-line-strong bg-card text-ink hover:border-ink/50",
                 )}
               >
                 {formatPLN(p)}
@@ -74,17 +74,17 @@ export function DonateFlow() {
               setCustom(v);
               if (Number(v) > 0) setAmount(Number(v));
             }}
-            className="mt-2 h-12 rounded-xl bg-card px-4 text-lg"
+            className="mt-2 h-12 rounded-sm bg-card px-4 text-lg"
           />
         </div>
       </fieldset>
 
       <div>
-        <h2 className="font-display text-[1.75rem] leading-tight text-ink">
-          <span className="text-muted-ink italic">2.</span> Wybierz sposób wpłaty
+        <h2 className="font-light text-[1.75rem] leading-tight text-ink">
+          <span className="script text-[1.4em] leading-none text-clay">2.</span> Wybierz sposób wpłaty
         </h2>
         <Tabs defaultValue="przelew" className="mt-5">
-          <TabsList className="grid h-auto w-full grid-cols-3 rounded-full bg-surface p-1">
+          <TabsList className="grid h-auto w-full grid-cols-3 rounded-full bg-sand p-1">
             <TabsTrigger value="przelew" className="h-11 rounded-full text-[0.9375rem]">
               Przelew / QR
             </TabsTrigger>
@@ -95,10 +95,10 @@ export function DonateFlow() {
               BLIK
             </TabsTrigger>
           </TabsList>
-          <TabsContent value="przelew" className="mt-4 rounded-xl border border-line bg-card p-5 sm:p-6">
+          <TabsContent value="przelew" className="mt-4 rounded-sm border border-line bg-card p-5 sm:p-6">
             <TransferDetails amount={amount} title={title} />
           </TabsContent>
-          <TabsContent value="zrzutka" className="mt-4 rounded-xl border border-line bg-card p-6">
+          <TabsContent value="zrzutka" className="mt-4 rounded-sm border border-line bg-card p-6">
             <p className="text-ink-soft">
               Wolisz zapłacić kartą lub szybkim przelewem? Prowadzimy też zbiórkę w serwisie zrzutkowym. Wpłaty stamtąd
               doliczamy do paska postępu.
@@ -107,7 +107,7 @@ export function DonateFlow() {
               Przejdź do zrzutki
             </Cta>
           </TabsContent>
-          <TabsContent value="blik" className="mt-4 rounded-xl border border-dashed border-line-strong bg-card p-6">
+          <TabsContent value="blik" className="mt-4 rounded-sm border border-dashed border-line-strong bg-card p-6">
             <div className="flex items-start gap-4">
               <SmartphoneIcon className="mt-1 size-6 shrink-0 text-muted-ink" strokeWidth={1.5} />
               <div>

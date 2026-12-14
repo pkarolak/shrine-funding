@@ -1,21 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Allura, Cormorant_Garamond, Figtree } from "next/font/google";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const display = Instrument_Serif({
-  variable: "--font-serif-display",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin", "latin-ext"],
-  weight: "400",
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-const text = Instrument_Sans({
-  variable: "--font-text",
+const allura = Allura({
+  variable: "--font-allura",
   subsets: ["latin", "latin-ext"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -28,14 +35,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3f1ec",
+  themeColor: "#e4ddd5",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className={`${display.variable} ${text.variable} h-full antialiased`}>
+    <html lang="pl" className={`${figtree.variable} ${cormorant.variable} ${allura.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <div className="bg-ink px-4 py-2 text-center text-[0.8125rem] text-linen/80">
+        <div className="bg-umber px-4 py-2 text-center text-[0.8125rem] text-paper/75">
           Wersja pokazowa: kwoty, talenty i wpisy są przykładowe, a formularze niczego nie wysyłają.
         </div>
         <SiteHeader />

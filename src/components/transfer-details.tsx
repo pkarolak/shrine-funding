@@ -59,12 +59,12 @@ export function TransferDetails({ amount, title }: { amount: number; title: stri
         <CopyRow label="Kwota" value={String(amount)} display={formatPLN(amount)} />
         <CopyRow label="Tytuł przelewu" value={title} />
       </div>
-      <div className="flex flex-col items-center justify-start gap-2 rounded-xl border border-line bg-card p-4">
+      <div className="flex flex-col items-center justify-start gap-2 rounded-sm border border-line bg-card p-4">
         {qr ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={qr} alt="Kod QR do przelewu" className="size-40" />
         ) : (
-          <div className="size-40 animate-pulse rounded bg-surface" />
+          <div className="size-40 animate-pulse rounded bg-sand" />
         )}
         <p className="max-w-40 text-center text-xs text-muted-ink">
           Zeskanuj w aplikacji banku — dane wypełnią się same

@@ -5,54 +5,54 @@ import { usePathname } from "next/navigation";
 import { MenuIcon } from "lucide-react";
 import { useState } from "react";
 
+import { Emblem } from "@/components/brand";
 import { Cta } from "@/components/cta";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { navItems } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-export function Wordmark({ className, inverse }: { className?: string; inverse?: boolean }) {
-  return (
-    <span className={cn("block leading-none", className)}>
-      <span className={cn("block font-display text-[1.45rem] tracking-[-0.01em]", inverse ? "text-linen" : "text-ink")}>
-        Kapliczka Gietrzwałdzka
-      </span>
-      <span className={cn("mt-1 block text-[0.75rem] tracking-[0.06em]", inverse ? "text-linen/60" : "text-muted-ink")}>
-        Parafia Morasko · Poznań
-      </span>
-    </span>
-  );
-}
-
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const isActive = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+  const left = navItems.slice(0, 2);
+  const right = navItems.slice(2);
+
+  const navLink = (item: { href: string; label: string }) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      aria-current={isActive(item.href) ? "page" : undefined}
+      className={cn("px-3 py-3 text-[1rem] transition-colors hover:text-clay", isActive(item.href) ? "text-clay" : "text-ink")}
+    >
+      <span className={cn("link-draw pb-0.5", isActive(item.href) && "bg-[length:100%_1px]")}>{item.label}</span>
+    </Link>
+  );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-linen/90 backdrop-blur-md">
-      <div className="container-page grid h-[4.5rem] grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" className="w-fit" onClick={() => setOpen(false)} aria-label="Kapliczka Gietrzwałdzka, strona główna">
-          <Wordmark />
-        </Link>
-
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Główna nawigacja">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn(
-                "rounded-full px-4 py-2.5 text-[0.9375rem] transition-colors hover:text-ink",
-                isActive(item.href) ? "text-ink" : "text-muted-ink",
-              )}
-            >
-              <span className={cn("link-draw pb-0.5", isActive(item.href) && "bg-[length:100%_1px]")}>{item.label}</span>
-            </Link>
-          ))}
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/97 backdrop-blur-md">
+      <div className="container-page relative grid h-[4.25rem] grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]">
+        <nav className="hidden items-center gap-2 lg:flex" aria-label="Główna nawigacja">
+          {left.map(navLink)}
         </nav>
 
-        <div className="hidden justify-end lg:flex">
-          <Cta href="/wplac" className="h-11">
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          aria-label="Kapliczka Matki Bożej Gietrzwałdzkiej, strona główna"
+          className="justify-self-start self-start transition-transform duration-300 hover:translate-y-0.5 lg:absolute lg:top-0 lg:left-1/2 lg:-translate-x-1/2"
+        >
+          <Emblem size="sm" className="mt-2 lg:hidden" />
+          <Emblem className="mt-2 hidden lg:block" />
+        </Link>
+
+        <span aria-hidden className="hidden lg:block lg:w-28" />
+
+        <div className="hidden items-center justify-end gap-2 lg:flex">
+          <nav className="flex items-center gap-2" aria-label="Główna nawigacja, część druga">
+            {right.map(navLink)}
+          </nav>
+          <Cta href="/wplac" className="ml-3 h-11" arrow={false}>
             Wpłać datek
           </Cta>
         </div>
@@ -62,11 +62,11 @@ export function SiteHeader() {
             className="inline-flex size-11 items-center justify-center justify-self-end rounded-full text-ink hover:bg-ink/5 lg:hidden"
             aria-label="Otwórz menu"
           >
-            <MenuIcon className="size-6" />
+            <MenuIcon className="size-6" strokeWidth={1.5} />
           </SheetTrigger>
-          <SheetContent side="right" className="w-[88%] max-w-sm border-line bg-linen">
+          <SheetContent side="right" className="w-[88%] max-w-sm border-line bg-paper">
             <SheetTitle className="px-6 pt-6">
-              <Wordmark />
+              <Emblem size="sm" />
             </SheetTitle>
             <nav className="flex flex-col px-6 pt-4" aria-label="Menu mobilne">
               {[{ href: "/", label: "Strona główna" }, ...navItems].map((item) => (
@@ -75,8 +75,8 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "border-b border-line py-4 font-display text-[1.75rem] leading-none",
-                    isActive(item.href) || (item.href === "/" && pathname === "/") ? "text-harbour" : "text-ink",
+                    "border-b border-line py-4 text-[1.5rem] font-light",
+                    isActive(item.href) || (item.href === "/" && pathname === "/") ? "text-clay" : "text-ink",
                   )}
                 >
                   {item.label}
