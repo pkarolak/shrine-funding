@@ -56,13 +56,23 @@ export function Mark({ className }: { className?: string }) {
   );
 }
 
+/* eight-pointed star from the painted vault */
+export function Star({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4Z" />
+      <path d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4Z" transform="translate(10 10) rotate(45) scale(0.6) translate(-10 -10)" />
+    </svg>
+  );
+}
+
 export function Logo({ className, inverse = false }: { className?: string; inverse?: boolean }) {
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <Mark className="-my-1 w-11 shrink-0" />
       <span className="flex flex-col leading-none">
-        <span className={cn("font-heading text-[1.0625rem] font-semibold tracking-[-0.02em]", inverse ? "text-paper" : "text-ink")}>
-          Kapliczka Gietrzwałdzka
+        <span className={cn("font-heading text-[1.0625rem] font-medium tracking-[-0.02em] whitespace-nowrap", inverse ? "text-paper" : "text-ink")}>
+          Kapliczka <span className={cn("script script-inline", inverse ? "text-gilt-light" : "text-clay")}>Gietrzwałdzka</span>
         </span>
         <span className={cn("mt-1 text-[0.625rem] font-semibold tracking-[0.14em] uppercase", inverse ? "text-clay-light" : "text-clay")}>
           Morasko · 1877–2027
