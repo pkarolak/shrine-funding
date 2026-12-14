@@ -44,3 +44,4 @@ next-env.d.ts
 /.agents/
 /.taste-skill/
 skills-lock.json
+.scratch/

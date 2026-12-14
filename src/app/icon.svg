@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250">
+    <defs>
+    <clipPath id="niche"><path d="M44 250 V118 A56 56 0 0 1 156 118 V250 Z"/></clipPath>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="250">
+      <rect width="200" height="250" fill="#fff"/>
+      <g fill="#000" stroke="#000" stroke-linecap="round">
+        <path d="M85 124 C86 113 102 110 107 120 C110 131 105 145 96 149 C88 147 84 135 85 124 Z" stroke="none"/>
+        <path d="M126 140 C128 133 138 134 139 141 C140 148 135 154 130 154 C125 152 124 146 126 140 Z" stroke="none"/>
+        <path d="M121 160 C128 156 138 157 143 162 C151 176 154 204 153 232 C140 236 124 236 114 234 C113 210 113 186 117 170" fill="none" stroke-width="2.6"/>
+        <path d="M120 166 C113 168 107 166 103 162" fill="none" stroke-width="2.2"/>
+        <path d="M118 175 C111 176 105 173 101 169" fill="none" stroke-width="2.2"/>
+        <ellipse cx="100" cy="164" rx="3.2" ry="4.4" transform="rotate(-25 100 164)" stroke="none"/>
+        <path d="M60 212 C68 203 86 201 106 204 C109 205 108 209 104 209 L84 212 C74 213 64 215 60 212 Z" stroke="none"/>
+        <path d="M76 156 C72 174 66 190 58 204" fill="none" stroke-width="2.2"/>
+      </g>
+    </mask>
+  </defs>
+
+  <path d="M14 84 L100 26 L186 84" fill="none" stroke="#1b2d5c" stroke-width="7"/>
+  <path d="M100 2 V24 M92 10 H108" fill="none" stroke="#b8955a" stroke-width="4"/>
+  <path d="M41 244 V118 A59 59 0 0 1 159 118 V244" fill="none" stroke="#1b2d5c" stroke-width="6"/>
+
+  <g clip-path="url(#niche)">
+    <circle cx="97" cy="124" r="35" fill="none" stroke="#b8955a" stroke-width="3.5"/>
+    <circle cx="133" cy="143" r="17" fill="none" stroke="#b8955a" stroke-width="2.6"/>
+    <g mask="url(#cut)">
+      <path d="M20 250 C26 222 40 200 56 178 C66 162 70 138 74 120 C78 104 88 96 98 96 C112 96 121 108 121 124 C121 140 119 152 123 160 C140 172 166 196 178 250 Z" fill="#1b2d5c"/>
+      <circle cx="133" cy="143" r="11" fill="#1b2d5c"/>
+      <path d="M81 156 C77 136 80 112 96 107 C112 104 118 124 113 146 C110 160 103 172 97 180 C90 172 84 166 81 156" fill="none" stroke="#b8955a" stroke-width="3"/>
+      <path d="M94 188 C91 206 89 228 87 250 M100 188 C101 206 103 228 105 250" fill="none" stroke="#b8955a" stroke-width="2.6"/>
+      <circle cx="97" cy="184" r="4" fill="#b8955a"/>
+      <rect x="125" y="198" width="12" height="17" fill="#b8955a" transform="rotate(-8 131 206)"/>
+    </g>
+  </g>
+  <path d="M30 244 H170" stroke="#1b2d5c" stroke-width="6"/>
+</svg>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Monogram } from "@/components/brand";
+import { Mark } from "@/components/brand";
 import { navItems } from "@/lib/nav";
 import { parish, photoCredits } from "@/lib/data";
 
@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className="mt-auto">
       <div className="bg-paper">
         <div className="container-page flex flex-col items-center py-16 text-center">
-          <Monogram ornate className="w-44" />
+          <Mark className="w-28" />
           <p className="mt-4 font-serif text-[1.375rem] font-semibold tracking-[0.04em] text-ink">Kapliczka Gietrzwałdzka</p>
           <p className="mt-1 font-serif text-xs font-bold tracking-[0.26em] text-clay uppercase [font-variant-numeric:lining-nums]">
             Morasko · 1877–2027
