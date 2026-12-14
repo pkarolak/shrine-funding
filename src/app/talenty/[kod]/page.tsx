@@ -56,7 +56,7 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
                   Kod {talent.code}
                 </span>
               </div>
-              <h1 className="mt-6 font-semibold text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
+              <h1 className="mt-6 font-normal text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
                 {talent.title}
               </h1>
               <div className="mt-8 max-w-2xl space-y-4 text-lg text-ink-soft">
@@ -105,7 +105,7 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
 
       <section className="border-t border-line/70 py-20 lg:py-24">
         <div className="container-page">
-          <h2 className="font-semibold text-[2rem] leading-tight text-ink sm:text-[2.5rem]">
+          <h2 className="font-normal text-[2rem] leading-tight text-ink sm:text-[2.5rem]">
             Zobacz też
           </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

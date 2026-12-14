@@ -17,7 +17,7 @@ export default function DonatePage() {
         eyebrow="Wpłać datek"
         title={
           <>
-            Dołóż się do kapliczki <span className="script text-[1.4em] leading-[0] text-clay">w minutę</span>
+            Dołóż się do kapliczki <span className="script script-inline text-clay">w minutę</span>
           </>
         }
         lead="Wybierz kwotę i wygodny sposób. Darowizny na cele kultu religijnego można odliczyć od dochodu."

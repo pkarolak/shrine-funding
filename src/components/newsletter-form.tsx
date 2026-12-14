@@ -97,8 +97,8 @@ export function ProgressSignup({ tone = "default", className }: { tone?: "defaul
     >
       <div>
         <p className={cn("eyebrow", inverse && "text-gilt-light!")}>Wieści o postępach · raz w miesiącu</p>
-        <h2 className={cn("mt-4 text-[2rem] leading-[1.1] font-medium sm:text-[2.5rem]", inverse ? "text-paper" : "text-ink")}>
-          Chcesz wiedzieć, <span className={cn("script text-[1.3em] leading-[0]", inverse ? "text-gilt-light" : "text-clay")}>co dalej?</span>
+        <h2 className={cn("mt-4 text-[2rem] leading-[1.1] font-normal sm:text-[2.5rem]", inverse ? "text-paper" : "text-ink")}>
+          Chcesz wiedzieć, <span className={cn("script script-inline", inverse ? "text-gilt-light" : "text-clay")}>co dalej?</span>
         </h2>
         <p className={cn("mt-4 max-w-md", inverse ? "text-paper/75" : "text-ink-soft")}>
           Wyślemy Ci krótki list, gdy przy kapliczce coś się wydarzy: ile zebraliśmy, co już zrobione i gdzie przyda się pomoc.

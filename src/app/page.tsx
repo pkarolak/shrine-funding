@@ -64,9 +64,14 @@ function SectionTitle({ eyebrow, title, accent, className }: { eyebrow: string; 
   return (
     <div className={className}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-4 text-[2.25rem] leading-[1.1] font-medium text-ink sm:text-[3rem]">
+      <h2 className="mt-4 text-[2.25rem] leading-[1.1] font-normal text-ink sm:text-[3rem]">
         {title}
-        {accent && <span className="script mt-1 block text-[3.5rem] leading-[0.95] text-clay sm:text-[4.5rem]">{accent}</span>}
+        {accent && (
+          <>
+            <br />
+            <span className="script script-inline text-clay">{accent}</span>
+          </>
+        )}
       </h2>
     </div>
   );
@@ -81,9 +86,10 @@ export default function HomePage() {
         <div className="container-page grid items-center gap-12 lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-12 lg:gap-0">
           <div className="animate-enter lg:col-span-6">
             <p className="eyebrow">150 lat objawień w Gietrzwałdzie</p>
-            <h1 className="mt-3 text-[2.5rem] leading-[1.05] font-medium text-ink sm:text-[3.25rem] xl:text-[3.5rem]">
+            <h1 className="mt-3 text-[2.5rem] leading-[1.05] font-normal text-ink sm:text-[3.25rem] xl:text-[3.5rem]">
               Kapliczka Matki Bożej Gietrzwałdzkiej
-              <span className="script mt-1 block text-[3.75rem] leading-[0.9] text-clay sm:text-[4.75rem] xl:text-[5rem]">
+              <br />
+              <span className="script script-inline text-clay">
                 na Morasku
               </span>
             </h1>
@@ -122,7 +128,7 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="eyebrow">Giełda talentów</p>
-              <h2 className="mt-3 text-[2rem] leading-[1.08] font-semibold text-ink sm:text-[2.5rem]">
+              <h2 className="mt-3 text-[2rem] leading-[1.08] font-normal text-ink sm:text-[2.5rem]">
                 Korzystajmy z naszych talentów, by wspólnie budować kapliczkę
               </h2>
               <p className="mt-4 text-ink-soft">
@@ -268,7 +274,7 @@ export default function HomePage() {
                     <Image src={w.image} alt="" fill sizes="96px" className="object-cover" />
                   </div>
                   <div>
-                    <p className="script text-[3.25rem] whitespace-nowrap text-clay sm:text-[3.75rem]">{w.word}</p>
+                    <p className="script text-[3.25rem] leading-none whitespace-nowrap text-clay sm:text-[3.75rem]">{w.word}</p>
                     <p className="mt-2 max-w-md text-ink-soft">{w.text}</p>
                     <Cta href={w.href} variant="outline" className="mt-5 h-11">
                       {w.action}
@@ -357,9 +363,9 @@ export default function HomePage() {
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="eyebrow text-clay-light!">Jubileusz 150-lecia · lato 2027</p>
-            <h2 className="mt-5 text-[2.25rem] leading-[1.12] font-medium sm:text-[3rem]">
-              Postawmy razem kapliczkę, przy której będzie można
-              <span className="script ml-2 text-[3.5rem] leading-[0] text-clay-light sm:text-[4.25rem]">przystanąć</span>
+            <h2 className="mt-5 text-[2.25rem] leading-[1.12] font-normal sm:text-[3rem]">
+              Postawmy razem kapliczkę, przy której będzie można{" "}
+              <span className="script script-inline text-clay-light">przystanąć</span>
             </h2>
             <p className="mt-6 max-w-lg text-paper/75">
               Każdy datek i każdy talent przybliża dzień, w którym przy drodze na Morasku stanie obraz Matki Bożej

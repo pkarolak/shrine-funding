@@ -102,7 +102,11 @@
   h3 {
     text-wrap: balance;
     font-family: var(--font-inter-tight);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.022em;
+    font-kerning: normal;
+  }
+  h3 {
+    letter-spacing: -0.015em;
   }
   p {
     text-wrap: pretty;
@@ -177,14 +181,21 @@
   }
 }
 
-/* accent words inside headings; sizes in markup are tuned for this x-height */
+/* Antykwa Półtawskiego italic; the adjust brings its small x-height in line with Inter Tight */
 @utility script {
   font-family: var(--font-poltawski);
   font-style: italic;
   font-weight: 400;
   font-size-adjust: 0.36;
-  letter-spacing: 0;
-  line-height: 1;
+  letter-spacing: -0.012em;
+  font-kerning: normal;
+}
+
+/* gold phrase inside a heading: matched to the heading size and kept out of the line box,
+   so every line of the heading keeps the same baseline rhythm */
+@utility script-inline {
+  font-size: 1.36em;
+  line-height: 0;
 }
 
 /* figures in Antykwa Półtawskiego italic read poorly at small sizes */

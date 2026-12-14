@@ -18,7 +18,7 @@ export default function ProgressPage() {
         eyebrow="Postępy"
         title={
           <>
-            Wieści <span className="script text-[1.4em] leading-[0] text-clay">o kapliczce</span>
+            Wieści <span className="script script-inline text-clay">o kapliczce</span>
           </>
         }
         lead="Co się wydarzyło, co przed nami i komu dziękujemy."

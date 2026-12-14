@@ -29,14 +29,14 @@ export default function TalentsPage() {
         eyebrow="Giełda talentów"
         title={
           <>
-            Talenty parafian, <span className="script text-[1.4em] leading-[0] text-clay">które budują kapliczkę</span>
+            Talenty parafian, <span className="script script-inline text-clay">które budują kapliczkę</span>
           </>
         }
         lead="Zamów u sąsiada koszenie trawnika, korepetycje albo ciasto na niedzielę i zapłać za nie datkiem na kapliczkę. To pełnoprawne wsparcie zbiórki, tak samo ważne jak przelew."
       >
         <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6 border-t border-line pt-6">
           {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse">
+            <div key={s.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-2 text-[0.8125rem] text-muted-ink">{s.label}</dt>
               <dd className="font-heading text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-ink tabular-nums sm:text-[2.25rem]">
                 {s.value}

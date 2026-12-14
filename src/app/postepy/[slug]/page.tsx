@@ -44,7 +44,7 @@ async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {post.milestone && ` · ${post.milestone}`}
           </p>
-          <h1 className="mt-6 font-medium text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
+          <h1 className="mt-6 font-normal text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
             {post.title}
           </h1>
         </header>
