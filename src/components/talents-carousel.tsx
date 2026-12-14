@@ -47,7 +47,9 @@ export function TalentsCarousel() {
       <div
         ref={track}
         onScroll={updateEdges}
-        className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:scroll-px-0 lg:px-0"
+        // a horizontal scroller clips on both axes, so the padding leaves room for the hover lift and shadow;
+        // on desktop the side padding stays below the gap so the next card (and its ring) does not peek in
+        className="-mx-5 -mt-3 -mb-8 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pt-3 pb-12 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:-mx-4 lg:scroll-px-4 lg:px-4"
         aria-label="Wybrane talenty"
       >
         {items.map((t) => (
