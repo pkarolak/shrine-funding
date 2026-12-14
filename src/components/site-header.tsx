@@ -37,8 +37,7 @@ export function SiteHeader() {
                     active ? "text-royal" : "text-ink-soft hover:text-royal",
                   )}
                 >
-                  <span className={cn("pb-0.5", !active && "link-draw")}>{item.label}</span>
-                  {active && <Star className="absolute -bottom-2.5 left-1/2 size-2.5 -translate-x-1/2 text-gilt" />}
+                  <span className={cn("pb-0.5", active ? "border-b-2 border-current" : "link-draw")}>{item.label}</span>
                 </Link>
               </Fragment>
             );
@@ -76,10 +75,7 @@ export function SiteHeader() {
                         active ? "text-royal" : "text-ink",
                       )}
                     >
-                      <span className="flex items-center gap-3">
-                        {item.label}
-                        {active && <Star className="size-3 text-gilt" />}
-                      </span>
+                      <span className={cn(active && "border-b-2 border-current")}>{item.label}</span>
                       <ArrowUpRightIcon className="size-5 text-muted-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </Link>
                   );
