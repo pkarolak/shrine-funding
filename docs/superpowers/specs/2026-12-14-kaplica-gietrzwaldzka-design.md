@@ -4,6 +4,20 @@ Data: 2026-12-14
 Status: wersja docelowa — do realizacji po akceptacji MVP przez proboszcza.
 Obecnie zbudowane jest MVP pokazowe (bez bazy i CMS-a, dane przykładowe, formularze symulowane) — patrz README.
 
+> **Zmiany z 14.12.2026 — mają pierwszeństwo przed resztą dokumentu:**
+>
+> 1. **Kapliczka, nie kaplica.** Powstaje przydrożna kapliczka (figurka albo kopia obrazu w kapliczce
+>    na słupie lub we wnęce), a nie budynek, do którego się wchodzi. Serwis nie może sugerować budowy
+>    budynku: żadnych etapów typu pozwolenie na budowę, kamień węgielny, mury; wszędzie „kapliczka”.
+>    Cel zbiórki ok. 45 000 zł (kopia obrazu, kapliczka od rzemieślnika, oświetlenie, zieleń i ławka).
+> 2. **Bez cegiełek.** Mur cegiełek (`/cegielki`) i „cegiełki” jako forma wpłaty zostają wycofane, może
+>    wrócą później. Zostają dwie drogi: „Wpłać datek” i „Podziel się talentem” (za talent wpłaca się datek).
+>    Panel nie potrzebuje więc potwierdzania cegiełek.
+> 3. **Kierunek wizualny.** Zamiast neogotyckich ornamentów i złota: spokojny, nowoczesny styl w duchu
+>    wordonfire.org i hallow.com — jasne lniane tło, granatowo-stalowy akcent, Instrument Serif
+>    i Instrument Sans, cienkie linie, prawdziwe fotografie z Gietrzwałdu, obraz Matki Bożej jako
+>    główny akcent strony głównej.
+
 ## 1. Cel
 
 Jeden serwis pod jednym adresem, który promuje budowę kaplicy Matki Bożej

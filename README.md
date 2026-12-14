@@ -1,27 +1,30 @@
-# Kaplica Matki Bożej Gietrzwałdzkiej — Parafia Morasko
+# Kapliczka Matki Bożej Gietrzwałdzkiej — Parafia Morasko
 
-Pokazowa wersja (MVP) serwisu zbiórki na budowę kaplicy Matki Bożej Gietrzwałdzkiej przy parafii
-pw. Ścięcia św. Jana Chrzciciela w Poznaniu-Morasku, na 150-lecie objawień w Gietrzwałdzie (1877–2027).
+Pokazowa wersja (MVP) serwisu zbiórki na przydrożną kapliczkę z kopią obrazu Matki Bożej Gietrzwałdzkiej
+przy parafii pw. Ścięcia św. Jana Chrzciciela w Poznaniu-Morasku, na 150-lecie objawień w Gietrzwałdzie
+(1877–2027).
 
 To wersja do zaprezentowania koncepcji: nie ma bazy danych ani CMS-a. Treści i kwoty są przykładowe
-(`src/lib/data.ts`), a to, co użytkownik „doda” (cegiełki, talenty, logowanie), zapisuje się tylko
-w `localStorage` przeglądarki. Pełną specyfikację wersji docelowej opisuje
-`docs/superpowers/specs/2026-12-14-kaplica-gietrzwaldzka-design.md`.
+(`src/lib/data.ts`), a to, co użytkownik „doda” (talenty, logowanie), zapisuje się tylko w `localStorage`
+przeglądarki. Specyfikację wersji docelowej opisuje
+`docs/superpowers/specs/2026-12-14-kaplica-gietrzwaldzka-design.md` (zmiany z 14.12 na jej początku).
 
 ## Co jest w środku
 
 | Ścieżka | Co pokazuje |
 |---|---|
-| `/` | Strona główna: hasło kampanii, kaplica „rosnąca” wraz ze zbiórką, licznik do jubileuszu, pasek postępu, trzy sposoby pomocy, talenty, kamienie milowe, wpisy |
-| `/gietrzwald` | Historia objawień jako oś czasu (tekst roboczy do weryfikacji) |
-| `/cegielki` | Wirtualny mur cegiełek z podpisami i intencjami + formularz dodania cegiełki |
+| `/` | Strona główna: obraz Matki Bożej, postęp zbiórki, historia „Od Gietrzwałdu do Moraska” (sekcja przypięta przy przewijaniu), czym będzie kapliczka i na co idą pieniądze, dwie drogi pomocy, talenty, postępy |
+| `/gietrzwald` | Historia objawień w siedmiu datach (tekst roboczy do weryfikacji) |
 | `/talenty`, `/talenty/[kod]` | Katalog talentów z filtrami i wyszukiwarką, karta talentu z formularzem kontaktu |
 | `/talenty/dodaj` | Symulowane logowanie linkiem e-mail i zgłoszenie talentu do moderacji |
 | `/wplac` | Wybór kwoty, dane do przelewu z kopiowaniem, kod QR (standard polskich banków), link do zrzutki, miejsce na BLIK |
-| `/postepy` | Kronika budowy (blog) z kamieniami milowymi |
-| `/panel` | Podgląd panelu administratora: moderacja talentów, potwierdzanie wpłat, newsletter |
+| `/postepy` | Wpisy o postępach z etapami |
+| `/panel` | Podgląd panelu administratora: moderacja talentów, newsletter, rozliczenie zbiórki |
 
 Numer konta i link do zrzutki są fikcyjne — do podmiany w `src/lib/data.ts`.
+
+Zdjęcia pochodzą z Wikimedia Commons (autorzy i licencje w stopce strony). Kapliczka na zdjęciach to kapliczka
+MB Swarzewskiej w Wejherowie, pokazana poglądowo.
 
 ## Uruchomienie
 
@@ -39,4 +42,4 @@ Inne polecenia: `npm run build` (build produkcyjny), `npm run lint`.
 ## Technologia
 
 Next.js 16 (App Router, TypeScript), Tailwind CSS 4, shadcn/ui (Base UI), lucide-react, qrcode.
-Kroje: Cinzel, EB Garamond, Cormorant Garamond (Google Fonts przez `next/font`).
+Kroje: Instrument Serif i Instrument Sans (Google Fonts przez `next/font`).
