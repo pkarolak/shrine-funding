@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CheckIcon, HandCoinsIcon, HeartHandshakeIcon, LandmarkIcon } from "lucide-react";
 
 import { CampaignProgress } from "@/components/campaign-progress";
 import { ChapelIllustration } from "@/components/chapel-illustration";
 import { Countdown } from "@/components/countdown";
-import { RoseWindow, SectionHeading, StarCrown } from "@/components/ornaments";
+import { SectionHeading, StarCrown } from "@/components/ornaments";
 import { PostCard } from "@/components/post-card";
 import { TalentCard } from "@/components/talent-card";
 import { buttonVariants } from "@/components/ui/button";
@@ -91,19 +92,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="grid items-center gap-12 md:grid-cols-2">
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="pointed-arch aspect-[4/5] w-full stained-glass p-[3px]">
-              <div className="pointed-arch flex h-full w-full flex-col items-center justify-center gap-6 bg-lapis-deep tracery-bg-light px-8 text-center">
-                <RoseWindow className="size-40 animate-glow" />
-                <p className="font-quote text-2xl text-ivory italic">
-                  „Życzę sobie, abyście codziennie odmawiali różaniec”
-                </p>
-                <p className="font-display text-xs tracking-[0.25em] text-gold-light uppercase">Gietrzwałd, 1877</p>
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+        <div className="grid items-center gap-14 md:grid-cols-[1.05fr_0.95fr]">
+          <figure className="relative mx-auto w-full max-w-lg">
+            <div
+              className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgb(230_199_122/0.55),transparent)] animate-glow"
+              aria-hidden="true"
+            />
+            <StarCrown arc className="relative mx-auto -mb-12 w-[88%] text-gold" />
+            <div className="pointed-arch relative aspect-[5/6] w-full bg-[linear-gradient(160deg,#f0d68e,#c2973f_40%,#8a6620_75%,#e6c77a)] p-[10px] shadow-[0_30px_60px_-25px_rgb(15_30_61/0.6)]">
+              <div className="pointed-arch h-full w-full bg-lapis-deep p-[3px]">
+                <div className="pointed-arch relative h-full w-full overflow-hidden">
+                  <Image
+                    src="/images/matka-boza-gietrzwaldzka.webp"
+                    alt="Obraz Matki Bożej Gietrzwałdzkiej z Dzieciątkiem Jezus na złotym tle"
+                    fill
+                    priority
+                    sizes="(min-width: 768px) 32rem, 90vw"
+                    className="object-cover object-[58%_20%]"
+                  />
+                  <div
+                    className="absolute inset-0 shadow-[inset_0_0_60px_rgb(15_30_61/0.55)]"
+                    aria-hidden="true"
+                  />
+                </div>
               </div>
             </div>
-          </div>
+            <figcaption className="relative mx-auto -mt-5 w-[82%] rounded-md border border-gold bg-lapis-deep px-4 py-3 text-center shadow-lg">
+              <span className="block font-display text-sm tracking-[0.2em] text-gold-light uppercase">
+                Matka Boża Gietrzwałdzka
+              </span>
+              <span className="block text-xs text-sky/80">Koronowany obraz z bazyliki w Gietrzwałdzie</span>
+            </figcaption>
+          </figure>
           <div>
             <p className="font-display text-xs tracking-[0.3em] text-gold-deep uppercase">Kim jesteśmy</p>
             <h2 className="mt-3 text-3xl text-lapis-deep sm:text-4xl">Wspólnota parafii na Morasku</h2>
@@ -118,7 +139,15 @@ export default function HomePage() {
                 rozeta i kopia koronowanego obrazu Matki Bożej. Chcemy ją poświęcić w roku jubileuszu.
               </p>
             </div>
-            <Link href="/gietrzwald" className={cn(buttonVariants({ variant: "link" }), "mt-4 h-auto px-0 font-display text-base tracking-wider")}>
+            <blockquote className="mt-8 border-l-2 border-gold pl-5">
+              <p className="font-quote text-2xl leading-snug text-lapis-deep italic">
+                „Życzę sobie, abyście codziennie odmawiali różaniec”
+              </p>
+              <footer className="mt-2 font-display text-xs tracking-[0.25em] text-gold-deep uppercase">
+                Gietrzwałd, 1877
+              </footer>
+            </blockquote>
+            <Link href="/gietrzwald" className={cn(buttonVariants({ variant: "link" }), "mt-6 h-auto px-0 font-display text-base tracking-wider")}>
               Poznaj historię objawień →
             </Link>
           </div>
