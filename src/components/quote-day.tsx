@@ -154,13 +154,13 @@ function paintWalkers(s: CSSStyleDeclaration, p: number, stage: Stage) {
 }
 
 function paintBirds(s: CSSStyleDeclaration, p: number) {
-  // a flock crosses the morning sky once, left to right, climbing to clear the shrine
+  // a flock crosses the morning sky once, left to right, just above the quote
   const t = (p - 0.24) / 0.3;
   const flying = t > 0 && t < 1;
   s.setProperty("--birds-o", flying ? "1" : "0");
   if (!flying) return;
   s.setProperty("--birds-x", `${(-15 + 130 * t).toFixed(2)}%`);
-  s.setProperty("--birds-y", `${(71 - 9 * t + 1.5 * Math.sin(t * 6)).toFixed(2)}%`);
+  s.setProperty("--birds-y", `${(16 + 2 * Math.sin(t * 6)).toFixed(2)}%`);
   BIRDS.forEach(([, , , beats, offset], i) => {
     // wingbeats follow the distance flown, with a glide every few beats
     const phase = (t * beats + offset) * 2 * Math.PI;
