@@ -32,13 +32,19 @@ const STARFIELD = (() => {
     seed = (seed * 16807) % 2147483647;
     return seed / 2147483647;
   };
-  const ray = "M10 0 11.6 8.4 20 10 11.6 11.6 10 20 8.4 11.6 0 10 8.4 8.4Z";
+  // eight slender leaf-shaped rays, each a little off, like the painted stars on the vault
   const stars = Array.from({ length: 90 }, () => {
-    const size = 10 + rand() ** 2 * 14;
-    const x = 12 + rand() * 976;
-    const y = 12 + rand() * 976;
-    const fill = rand() < 0.6 ? "#dcc48f" : "#b8955a";
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rand() * 30 - 15).toFixed(1)}) scale(${(size / 20).toFixed(3)}) translate(-10 -10)" fill="${fill}" opacity="${(0.55 + rand() * 0.45).toFixed(2)}"><path d="${ray}"/><path d="${ray}" transform="translate(10 10) rotate(45) scale(0.6) translate(-10 -10)"/></g>`;
+    const size = 14 + rand() ** 2 * 12;
+    const x = 14 + rand() * 972;
+    const y = 14 + rand() * 972;
+    const turn = rand() * 45;
+    const rays = Array.from({ length: 8 }, (_, i) => {
+      const length = 8.4 + rand() * 1.6;
+      const angle = turn + i * 45 + (rand() - 0.5) * 12;
+      return `<path transform="rotate(${angle.toFixed(1)})" d="M0 0Q-1.55 -${(length * 0.38).toFixed(2)} 0 -${length.toFixed(2)}Q1.55 -${(length * 0.38).toFixed(2)} 0 0Z"/>`;
+    });
+    const fill = rand() < 0.6 ? "#e0bb6c" : "#cfa458";
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(size / 20).toFixed(3)})" fill="${fill}" stroke="#7a5a26" stroke-width="0.35" stroke-opacity="0.6" opacity="${(0.7 + rand() * 0.3).toFixed(2)}">${rays.join("")}<circle r="1.2"/></g>`;
   });
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">${stars.join("")}</svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
