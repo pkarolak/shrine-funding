@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  ArrowRightIcon,
+  ArrowUpRightIcon,
   BookOpenIcon,
   CarIcon,
   ChefHatIcon,
@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { formatPLN, type Talent, type TalentCategory } from "@/lib/data";
+import { cn } from "@/lib/utils";
 
 export const categoryIcons: Record<TalentCategory, LucideIcon> = {
   Ogród: FlowerIcon,
@@ -23,30 +24,70 @@ export const categoryIcons: Record<TalentCategory, LucideIcon> = {
   Transport: CarIcon,
 };
 
+export const categoryTints: Record<TalentCategory, string> = {
+  Ogród: "bg-[#e3e9d8] text-[#465a2f]",
+  Nauka: "bg-[#dfe4f0] text-[#1f3468]",
+  Rękodzieło: "bg-[#f1e0da] text-[#87463a]",
+  "Pomoc w domu": "bg-[#efe4cd] text-[#765521]",
+  Muzyka: "bg-[#e5e0ee] text-[#4d3d77]",
+  Kuchnia: "bg-[#f4e2cc] text-[#86511f]",
+  Transport: "bg-[#dfe5e7] text-[#3a4b55]",
+};
+
+export function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .replace(/[^\p{L}]/gu, "")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+export function CategoryBadge({ category, className }: { category: TalentCategory; className?: string }) {
+  const Icon = categoryIcons[category];
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.8125rem] font-medium", categoryTints[category], className)}>
+      <Icon className="size-3.5" strokeWidth={2} aria-hidden="true" />
+      {category}
+    </span>
+  );
+}
+
 export function TalentCard({ talent }: { talent: Talent }) {
   const Icon = categoryIcons[talent.category];
   return (
     <Link
       href={`/talenty/${talent.code}`}
-      className="group flex h-full flex-col rounded-sm border border-line bg-card p-6 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-line-strong focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
+      className="group flex h-full min-w-0 flex-col rounded-3xl bg-card p-6 ring-1 ring-line/70 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgb(26_32_54/0.35)] focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
     >
-      <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 text-sm text-muted-ink">
-          <Icon className="size-4" strokeWidth={1.5} aria-hidden="true" />
-          {talent.category}
+      <div className="flex items-start justify-between gap-3">
+        <span className={cn("flex size-12 items-center justify-center rounded-2xl", categoryTints[talent.category])}>
+          <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
         </span>
-        <span className="text-xs tracking-[0.06em] text-muted-ink tabular-nums">{talent.code}</span>
+        <span className="flex size-9 items-center justify-center rounded-full bg-ink/[0.05] text-ink transition-colors duration-300 group-hover:bg-royal group-hover:text-paper">
+          <ArrowUpRightIcon className="size-4" aria-hidden="true" />
+        </span>
       </div>
-      <h3 className="mt-5 font-medium text-[1.625rem] leading-[1.12] text-ink">{talent.title}</h3>
-      <p className="mt-3 line-clamp-3 text-[0.9375rem] text-muted-ink">{talent.summary}</p>
-      <div className="mt-auto flex items-end justify-between gap-4 pt-6">
-        <p className="text-sm text-muted-ink">
-          <span className="block text-[1.0625rem] font-medium text-ink">{formatPLN(talent.suggested)}</span>
-          {talent.unit}
-        </p>
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line transition-colors duration-300 group-hover:border-clay group-hover:bg-clay group-hover:text-white">
-          <ArrowRightIcon className="size-4" aria-hidden="true" />
+      <p className="mt-6 text-[0.8125rem] font-medium text-muted-ink">{talent.category}</p>
+      <h3 className="mt-1 text-[1.375rem] leading-[1.15] font-semibold text-ink">{talent.title}</h3>
+      <p className="mt-3 line-clamp-2 text-[0.9375rem] leading-relaxed text-ink-soft">{talent.summary}</p>
+      <div className="mt-auto pt-6">
+        <div className="flex items-center justify-between gap-4 border-t border-line/70 pt-5">
+        <span className="flex min-w-0 items-center gap-2.5">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-royal text-[0.6875rem] font-semibold text-paper">
+            {initials(talent.author)}
+          </span>
+          <span className="min-w-0 text-[0.8125rem] leading-tight">
+            <span className="block truncate font-medium text-ink">{talent.author}</span>
+            <span className="block truncate text-muted-ink">{talent.area}</span>
+          </span>
         </span>
+        <span className="shrink-0 text-right leading-tight">
+          <span className="block text-[1.0625rem] font-semibold text-ink tabular-nums">{formatPLN(talent.suggested)}</span>
+          <span className="block max-w-[9rem] truncate text-[0.75rem] text-muted-ink">{talent.unit}</span>
+        </span>
+        </div>
       </div>
     </Link>
   );

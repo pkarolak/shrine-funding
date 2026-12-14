@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, MapPinIcon, RepeatIcon } from "lucide-react";
 
-import { categoryIcons, TalentCard } from "@/components/talent-card";
+import { CategoryBadge, initials, TalentCard } from "@/components/talent-card";
 import { TalentContact } from "@/components/talent-contact";
 import { formatPLN, talents } from "@/lib/data";
 
@@ -30,30 +30,33 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
   const { kod } = await params;
   const talent = talents.find((t) => t.code === kod);
   if (!talent) notFound();
-  const Icon = categoryIcons[talent.category];
   const related = talents.filter((t) => t.code !== talent.code && t.category === talent.category).slice(0, 3);
   const others = related.length ? related : talents.filter((t) => t.code !== talent.code).slice(0, 3);
   const facts = [
-    { label: "Autor", value: talent.author },
-    { label: "Gdzie", value: talent.area },
-    { label: "Forma", value: `${talent.form}${talent.spots ? ` (${talent.spots} miejsc)` : ""}` },
+    { icon: MapPinIcon, label: "Gdzie", value: talent.area },
+    { icon: RepeatIcon, label: "Forma", value: `${talent.form}${talent.spots ? ` (${talent.spots} miejsc)` : ""}` },
   ];
 
   return (
     <>
       <section className="pt-10 pb-16 lg:pt-14 lg:pb-24">
         <div className="container-page">
-          <Link href="/talenty" className="group inline-flex items-center gap-2 text-[0.9375rem] text-muted-ink hover:text-ink">
+          <Link
+            href="/talenty"
+            className="group inline-flex h-9 items-center gap-2 rounded-full bg-ink/[0.04] pr-4 pl-3 text-[0.875rem] font-medium text-ink-soft transition-colors hover:bg-ink/[0.08] hover:text-ink"
+          >
             <ArrowLeftIcon className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
-            <span className="link-draw pb-0.5">Wszystkie talenty</span>
+            Wszystkie talenty
           </Link>
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-0">
             <div className="animate-enter lg:col-span-7">
-              <p className="eyebrow inline-flex items-center gap-2">
-                <Icon className="size-4" strokeWidth={1.5} aria-hidden="true" />
-                {talent.category} · {talent.code}
-              </p>
-              <h1 className="mt-6 font-medium text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
+              <div className="flex flex-wrap items-center gap-2">
+                <CategoryBadge category={talent.category} />
+                <span className="rounded-full bg-ink/[0.04] px-3 py-1 text-[0.8125rem] font-medium text-muted-ink tabular-nums">
+                  Kod {talent.code}
+                </span>
+              </div>
+              <h1 className="mt-6 font-semibold text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
                 {talent.title}
               </h1>
               <div className="mt-8 max-w-2xl space-y-4 text-lg text-ink-soft">
@@ -61,23 +64,37 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <dl className="mt-10 grid max-w-2xl sm:grid-cols-3">
+              <dl className="mt-10 grid max-w-xl gap-3 sm:grid-cols-2">
                 {facts.map((f) => (
-                  <div key={f.label} className="border-t border-line py-4 sm:pr-6">
-                    <dt className="text-[0.8125rem] text-muted-ink">{f.label}</dt>
-                    <dd className="mt-1 text-ink">{f.value}</dd>
+                  <div key={f.label} className="rounded-2xl bg-card p-4 ring-1 ring-line/70">
+                    <dt className="flex items-center gap-1.5 text-[0.8125rem] text-muted-ink">
+                      <f.icon className="size-3.5" aria-hidden="true" />
+                      {f.label}
+                    </dt>
+                    <dd className="mt-1 font-medium text-ink first-letter:uppercase">{f.value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-            <aside className="h-fit rounded-sm border border-line bg-card p-6 sm:p-8 lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9">
-              <p className="text-[0.8125rem] text-muted-ink">Sugerowany datek</p>
-              <p className="mt-2 font-medium text-[3rem] leading-none text-ink">{formatPLN(talent.suggested)}</p>
+            <aside className="h-fit rounded-3xl bg-card p-6 shadow-[0_24px_60px_-30px_rgb(26_32_54/0.35)] ring-1 ring-line/70 sm:p-8 lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9">
+              <div className="flex items-center gap-3">
+                <span className="flex size-11 items-center justify-center rounded-full bg-royal text-[0.875rem] font-semibold text-paper">
+                  {initials(talent.author)}
+                </span>
+                <span className="leading-tight">
+                  <span className="block font-semibold text-ink">{talent.author}</span>
+                  <span className="block text-[0.875rem] text-muted-ink">{talent.area}</span>
+                </span>
+              </div>
+              <p className="mt-6 border-t border-line/70 pt-6 text-[0.8125rem] text-muted-ink">Sugerowany datek</p>
+              <p className="mt-1 font-heading text-[3rem] leading-none font-semibold tracking-[-0.04em] text-ink tabular-nums">
+                {formatPLN(talent.suggested)}
+              </p>
               <p className="mt-2 text-muted-ink">{talent.unit}</p>
               <div className="mt-8">
                 <TalentContact talent={talent} />
               </div>
-              <p className="mt-5 border-t border-line pt-4 text-sm text-muted-ink">
+              <p className="mt-5 rounded-2xl bg-ink/[0.04] px-4 py-3 text-sm text-muted-ink">
                 Ten talent przyniósł już <strong className="font-medium text-ink">{formatPLN(talent.raised)}</strong> na
                 kapliczkę.
               </p>
@@ -86,9 +103,9 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
         </div>
       </section>
 
-      <section className="bg-sand py-20 lg:py-28">
+      <section className="border-t border-line/70 py-20 lg:py-24">
         <div className="container-page">
-          <h2 className="font-medium text-[2.25rem] leading-tight text-ink sm:text-[2.75rem]">
+          <h2 className="font-semibold text-[2rem] leading-tight text-ink sm:text-[2.5rem]">
             Zobacz też
           </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
