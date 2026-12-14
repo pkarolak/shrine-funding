@@ -39,13 +39,11 @@ const chapters: Chapter[] = [
 const ways = [
   {
     word: "Wpłać",
-    image: "/images/swiece-wotywne.webp",
     text: "Przelew albo kod QR w aplikacji banku. Zajmuje minutę, a każda kwota przybliża nas do celu.",
     actions: [{ href: "/wplac", label: "Przejdź do wpłaty" }],
   },
   {
     word: "Giełda talentów",
-    image: "/images/bazylika-nawa.webp",
     text: "Zamów u parafianina koszenie trawnika, korepetycje albo ciasto i zapłać za usługę datkiem na kapliczkę. A jeśli sam umiesz coś, co przyda się sąsiadom, dodaj swój talent do giełdy.",
     actions: [
       { href: "/talenty", label: "Przeglądaj talenty" },
@@ -188,41 +186,26 @@ export default function HomePage() {
 
       {/* ways */}
       <section className="py-24 lg:py-32">
-        <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-0">
-          <div className="lg:col-span-6">
-            <SectionTitle eyebrow="Jak możesz pomóc" title="Wiele dróg" accent="prowadzi do naszej kapliczki" />
-            <p className="mt-6 max-w-lg text-ink-soft">
-              Każda z tych dróg jest tak samo ważna. Wybierz tę, która jest Ci najbliższa.
-            </p>
-            <ul className="mt-12">
-              {ways.map((w) => (
-                <li key={w.word} className="grid grid-cols-[5.5rem_1fr] items-center gap-6 border-b border-line py-8 first:border-t sm:grid-cols-[7rem_1fr]">
-                  <div className="archival relative size-20 self-start rounded-full sm:size-24">
-                    <Image src={w.image} alt="" fill sizes="96px" className="object-cover" />
-                  </div>
-                  <div>
-                    <p className="script text-[3.25rem] leading-none text-balance text-clay sm:text-[3.75rem]">{w.word}</p>
-                    <p className="mt-2 max-w-md text-ink-soft">{w.text}</p>
-                    <div className="mt-5 flex flex-wrap gap-3">
-                      {w.actions.map((a) => (
-                        <Cta key={a.href} href={a.href} variant="outline" className="h-11">
-                          {a.label}
-                        </Cta>
-                      ))}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="relative hidden lg:col-span-5 lg:col-start-8 lg:block">
-            <div className="archival absolute top-0 left-0 aspect-[4/3] w-[80%]">
-              <Image src="/images/swiece-wotywne.webp" alt="" fill sizes="30vw" className="object-cover" />
-            </div>
-            <div className="archival absolute top-[38%] right-0 aspect-[3/4] w-[62%] shadow-[0_30px_60px_-30px_rgb(42_35_33/0.7)]">
-              <Image src="/images/bazylika-oltarz-swiece.webp" alt="" fill sizes="25vw" className="object-cover" />
-            </div>
-          </div>
+        <div className="container-page">
+          <SectionTitle eyebrow="Jak możesz pomóc" title="Wiele dróg" accent="prowadzi do naszej kapliczki" />
+          <p className="mt-6 max-w-lg text-ink-soft">
+            Każda z tych dróg jest tak samo ważna. Wybierz tę, która jest Ci najbliższa.
+          </p>
+          <ul className="mt-14 grid gap-12 md:grid-cols-2 md:gap-10 lg:gap-16">
+            {ways.map((w) => (
+              <li key={w.word} className="flex flex-col border-t border-line pt-8">
+                <p className="script text-[3.25rem] leading-none text-balance text-clay sm:text-[3.75rem]">{w.word}</p>
+                <p className="mt-4 max-w-md text-ink-soft">{w.text}</p>
+                <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                  {w.actions.map((a) => (
+                    <Cta key={a.href} href={a.href} variant="outline" className="h-11">
+                      {a.label}
+                    </Cta>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
