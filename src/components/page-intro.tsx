@@ -16,14 +16,20 @@ export function PageIntro({
   className?: string;
 }) {
   return (
-    <section className={cn("border-b border-line pt-16 pb-14 sm:pt-20 lg:pt-28 lg:pb-20", className)}>
+    <section
+      className={cn(
+        "stars border-b border-line-gilt bg-royal-deep pt-16 pb-14 text-paper sm:pt-20 lg:pt-24 lg:pb-20",
+        "[&_.border-clay]:border-gilt [&_.border-line]:border-line-inverse [&_.text-clay]:text-gilt-light [&_.text-ink]:text-paper [&_.text-muted-ink]:text-paper/60",
+        className,
+      )}
+    >
       <div className="container-page animate-enter">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-5 max-w-4xl text-[2.5rem] leading-[1.08] font-light text-ink sm:text-[3.5rem] xl:text-[4rem]">
+        <p className="eyebrow text-gilt-light!">{eyebrow}</p>
+        <h1 className="mt-5 max-w-4xl text-[2.5rem] leading-[1.08] font-light sm:text-[3.5rem] xl:text-[4rem]">
           {title}
-          {accent && <span className="script mt-1 block text-[3.75rem] text-clay sm:text-[5rem]">{accent}</span>}
+          {accent && <span className="script mt-1 block text-[3.75rem] text-gilt-light sm:text-[5rem]">{accent}</span>}
         </h1>
-        {lead && <p className="mt-6 max-w-2xl text-lg text-ink-soft">{lead}</p>}
+        {lead && <p className="mt-6 max-w-2xl text-lg text-paper/75">{lead}</p>}
         {children}
       </div>
     </section>

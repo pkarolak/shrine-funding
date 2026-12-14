@@ -59,7 +59,7 @@ export function NewsletterForm({ tone = "default" }: { tone?: "default" | "inver
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={!!error}
           className={cn(
-            "h-12 flex-1 rounded-full px-5 text-base",
+            "h-12 flex-1 rounded-none px-5 text-base",
             inverse ? "border-line-inverse bg-transparent text-paper placeholder:text-paper/40" : "bg-card",
           )}
         />

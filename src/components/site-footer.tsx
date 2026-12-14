@@ -8,7 +8,7 @@ import { parish, photoCredits } from "@/lib/data";
 export function SiteFooter() {
   return (
     <footer className="mt-auto">
-      <section id="newsletter" className="relative grain overflow-hidden bg-plum text-paper">
+      <section id="newsletter" className="stars relative overflow-hidden bg-royal-deep text-paper">
         <div className="container-page relative grid items-center gap-12 py-20 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-6">
             <p className="eyebrow text-clay-light!">Newsletter · raz w miesiącu</p>

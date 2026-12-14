@@ -92,8 +92,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-md outline outline-offset-[0.9rem] outline-clay/50 lg:col-span-5 lg:col-start-8 lg:mr-[0.9rem] lg:ml-auto lg:h-[min(calc(100svh-14rem),38rem)] lg:w-auto lg:max-w-none">
-            <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-30px_rgb(42_35_33/0.6)]">
+          <div className="relative isolate mx-auto aspect-[4/5] w-full max-w-md outline outline-offset-[0.9rem] outline-gilt/70 lg:col-span-5 lg:col-start-8 lg:mr-[0.9rem] lg:ml-auto lg:h-[min(calc(100svh-14rem),38rem)] lg:w-auto lg:max-w-none">
+            <div aria-hidden="true" className="stars absolute -top-10 -right-[50vw] -bottom-10 left-[30%] -z-10 bg-royal" />
+            <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-24px_rgb(10_16_36/0.7)]">
               <Image
                 src="/images/matka-boza-gietrzwaldzka.webp"
                 alt="Obraz Matki Bożej Gietrzwałdzkiej z Dzieciątkiem Jezus na złotym tle"
@@ -130,7 +131,7 @@ export default function HomePage() {
                 sizes="(min-width: 1024px) 60vw, 92vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-0 z-[1] bg-gradient-to-t from-umber/80 via-umber/10 to-transparent" />
+              <div className="absolute inset-0 z-[1] bg-gradient-to-t from-royal-deep/85 via-royal-deep/15 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 z-[2] p-7 text-paper sm:p-10">
                 <p className="eyebrow text-clay-light!">Historia objawień</p>
                 <p className="script mt-1 text-[4rem] leading-none sm:text-[5.5rem]">Gietrzwałd</p>
@@ -141,7 +142,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/wplac"
-              className="group relative grain flex min-h-[17rem] flex-col items-center justify-center bg-sand p-8 text-center transition-transform duration-300 hover:-translate-y-0.5 lg:col-span-4"
+              className="group stars-light relative flex min-h-[17rem] flex-col items-center justify-center bg-sand p-8 text-center transition-transform duration-300 hover:-translate-y-0.5 lg:col-span-4"
             >
               <Etching
                 src="/images/ryciny/rozaniec.webp"
@@ -164,7 +165,7 @@ export default function HomePage() {
                 sizes="(min-width: 1024px) 30vw, 92vw"
                 className="object-cover object-[50%_70%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-0 z-[1] bg-umber/45" />
+              <div className="absolute inset-0 z-[1] bg-royal-deep/50" />
               <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center p-8 text-center text-paper">
                 <p className="text-[1.75rem] leading-tight font-semibold">Podziel się talentem</p>
                 <p className="mt-1 inline-flex items-center gap-1 font-serif text-lg italic">
@@ -185,14 +186,14 @@ export default function HomePage() {
               alt=""
               className="absolute top-2 left-[-2rem] hidden w-[22rem] md:block lg:w-[26rem]"
             />
-            <p className="py-4 text-[4.5rem] leading-none font-bold tracking-[-0.03em] text-ink sm:text-[7rem] md:pl-[18rem] lg:pl-[22rem] lg:text-[9.5rem]">
+            <p className="py-2 font-serif text-[5rem] leading-none font-light tracking-[-0.01em] text-royal sm:text-[8rem] md:pl-[18rem] lg:pl-[22rem] lg:text-[11rem]">
               Gietrzwałd
             </p>
           </div>
         </div>
         <div className="border-y border-line">
           <div className="container-page">
-            <p className="py-4 text-right text-[3.75rem] leading-none whitespace-nowrap font-bold tracking-[-0.03em] text-ink sm:text-[7rem] lg:text-[9.5rem]">
+            <p className="py-2 text-right font-serif text-[4.25rem] leading-none whitespace-nowrap font-light tracking-[-0.01em] text-royal [font-variant-numeric:lining-nums] sm:text-[8rem] lg:text-[11rem]">
               <span className="script mr-3 align-middle text-[2.25rem] font-normal tracking-normal whitespace-nowrap text-clay sm:mr-4 sm:text-[5rem] lg:text-[6rem]">
                 do Moraska
               </span>
@@ -211,7 +212,7 @@ export default function HomePage() {
       />
 
       {/* the kapliczka */}
-      <section id="kapliczka" className="relative grain scroll-mt-16 bg-sand py-24 lg:py-32">
+      <section id="kapliczka" className="stars-light relative scroll-mt-16 bg-sand py-24 lg:py-32">
         <div className="container-page relative grid items-center gap-14 lg:grid-cols-12 lg:gap-0">
           <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <Etching
@@ -288,7 +289,7 @@ export default function HomePage() {
       </section>
 
       {/* talents */}
-      <section className="relative grain bg-sand py-24 lg:py-32">
+      <section className="relative bg-sand py-24 lg:py-32">
         <div className="container-page relative">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionTitle eyebrow="Giełda talentów" title="Talenty parafian" accent="na rzecz kapliczki" />
@@ -305,7 +306,7 @@ export default function HomePage() {
       </section>
 
       {/* progress gallery */}
-      <section className="relative grain overflow-hidden bg-umber py-24 text-paper lg:py-32">
+      <section className="stars relative overflow-hidden bg-royal-deep py-24 text-paper lg:py-32">
         <div className="container-page relative">
           <p className="eyebrow text-center text-clay-light!">Postępy · krok po kroku do poświęcenia</p>
           <ol className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-3">
@@ -350,18 +351,15 @@ export default function HomePage() {
       </section>
 
       {/* closing */}
-      <section className="relative grain overflow-hidden bg-plum py-24 text-paper lg:py-32">
+      <section className="stars relative overflow-hidden bg-royal py-24 text-paper lg:py-32">
         <div className="container-page relative grid items-center gap-14 lg:grid-cols-12 lg:gap-0">
-          <div className="relative mx-auto h-[24rem] w-full max-w-md sm:h-[30rem] lg:col-span-5 lg:max-w-none">
-            <div className="archival absolute top-0 left-0 h-[85%] w-[62%]">
-              <Image src="/images/bazylika-sklepienie.webp" alt="" fill sizes="(min-width: 1024px) 25vw, 60vw" className="object-cover" />
-            </div>
-            <div className="absolute right-0 bottom-0 h-[70%] w-[58%] overflow-hidden shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[20rem] outline outline-offset-[0.9rem] outline-gilt/60 sm:max-w-sm lg:col-span-4 lg:col-start-2">
+            <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]">
               <Image
                 src="/images/matka-boza-gietrzwaldzka.webp"
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 22vw, 55vw"
+                sizes="(min-width: 1024px) 28vw, 80vw"
                 className="object-cover object-[62%_28%]"
               />
             </div>

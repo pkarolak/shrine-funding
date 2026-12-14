@@ -21,14 +21,14 @@ export function SiteHeader() {
       key={item.href}
       href={item.href}
       aria-current={isActive(item.href) ? "page" : undefined}
-      className={cn("px-3 py-3 text-[1rem] transition-colors hover:text-clay", isActive(item.href) ? "text-clay" : "text-ink")}
+      className={cn("px-3 py-3 text-[0.75rem] font-medium tracking-[0.16em] uppercase transition-colors hover:text-clay", isActive(item.href) ? "text-clay" : "text-ink")}
     >
       <span className={cn("link-draw pb-0.5", isActive(item.href) && "bg-[length:100%_1px]")}>{item.label}</span>
     </Link>
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/97 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line-gilt bg-paper/97 backdrop-blur-md">
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" onClick={() => setOpen(false)} aria-label="Kapliczka Matki Bożej Gietrzwałdzkiej, strona główna">
           <Logo />
@@ -38,7 +38,7 @@ export function SiteHeader() {
           <nav className="flex items-center gap-1" aria-label="Główna nawigacja">
             {navItems.map(navLink)}
           </nav>
-          <Cta href="/wplac" className="ml-4 h-11" arrow={false}>
+          <Cta href="/wplac" className="ml-5 h-11 px-6" arrow={false}>
             Wpłać datek
           </Cta>
         </div>

@@ -20,6 +20,11 @@ Obecnie zbudowane jest MVP pokazowe (bez bazy i CMS-a, dane przykładowe, formul
 >    z ziarnem, ryciny (kapliczka, różaniec, klon, świeca), wisząca odznaka-logo, obrotowa pieczęć
 >    „150 lat objawień”, wielkie hasło „Gietrzwałd / do Moraska 1877” między liniami. Kolorowy jest
 >    tylko obraz Matki Bożej, mocny akcent strony głównej.
+> 4. **Kierunek „królewski”.** Wyżej pozycjonowana odsłona stylu z punktu 3: kość słoniowa, królewski
+>    granat i antyczne złoto zamiast terakoty; nagłówki i kursywne akcenty w Cormorant Garamond;
+>    kanciaste przyciski z wersalikami; granatowe sekcje i nagłówki podstron z subtelnym wzorem
+>    ośmioramiennych gwiazd; logo to monogram maryjny (korona, „M”, gwiazda). Bez obrotowej pieczęci,
+>    a w hero tylko obraz Matki Bożej i prosty komunikat „Brakuje nam jeszcze X zł”.
 
 ## 1. Cel
 

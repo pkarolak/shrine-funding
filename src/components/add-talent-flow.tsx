@@ -113,7 +113,7 @@ export function AddTalentFlow() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between gap-3 rounded-full border border-line bg-card py-2 pr-2 pl-5 text-sm">
+      <div className="flex items-center justify-between gap-3 rounded-none border border-line bg-card py-2 pr-2 pl-5 text-sm">
         <span>
           Zalogowano jako <strong>{user.name}</strong> ({user.email})
         </span>
@@ -150,7 +150,7 @@ export function AddTalentFlow() {
                 aria-pressed={category === c}
                 onClick={() => setCategory(c)}
                 className={cn(
-                  "h-11 rounded-full border px-5 text-[0.9375rem] transition-colors",
+                  "h-11 rounded-none border px-5 text-[0.9375rem] transition-colors",
                   category === c ? "border-ink bg-ink text-paper" : "border-line-strong hover:border-ink/50",
                 )}
               >

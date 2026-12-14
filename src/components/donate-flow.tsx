@@ -52,7 +52,7 @@ export function DonateFlow() {
                 aria-pressed={on}
                 className={cn(
                   "h-16 rounded-sm border text-lg transition-[transform,border-color,background-color] duration-200 active:translate-y-px",
-                  on ? "border-clay bg-clay text-white" : "border-line-strong bg-card text-ink hover:border-ink/50",
+                  on ? "border-royal bg-royal text-paper" : "border-line-strong bg-card text-ink hover:border-ink/50",
                 )}
               >
                 {formatPLN(p)}
@@ -84,14 +84,14 @@ export function DonateFlow() {
           <span className="script text-[1.4em] leading-none text-clay">2.</span> Wybierz sposób wpłaty
         </h2>
         <Tabs defaultValue="przelew" className="mt-5">
-          <TabsList className="grid w-full grid-cols-3 rounded-full bg-sand p-1 group-data-horizontal/tabs:h-auto">
-            <TabsTrigger value="przelew" className="h-11 rounded-full text-[0.9375rem]">
+          <TabsList className="grid w-full grid-cols-3 rounded-none bg-sand p-1 group-data-horizontal/tabs:h-auto">
+            <TabsTrigger value="przelew" className="h-11 rounded-none text-[0.9375rem]">
               Przelew / QR
             </TabsTrigger>
-            <TabsTrigger value="zrzutka" className="h-11 rounded-full text-[0.9375rem]">
+            <TabsTrigger value="zrzutka" className="h-11 rounded-none text-[0.9375rem]">
               Zrzutka
             </TabsTrigger>
-            <TabsTrigger value="blik" className="h-11 rounded-full text-[0.9375rem]">
+            <TabsTrigger value="blik" className="h-11 rounded-none text-[0.9375rem]">
               BLIK
             </TabsTrigger>
           </TabsList>

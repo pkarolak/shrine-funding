@@ -58,10 +58,10 @@ export function AdminPreview() {
       </dl>
 
       <Tabs defaultValue="talenty">
-        <TabsList className="grid w-full grid-cols-3 rounded-full bg-sand p-1 group-data-horizontal/tabs:h-auto sm:w-fit">
-          <TabsTrigger value="talenty" className="h-11 rounded-full px-5">Moderacja ({waiting})</TabsTrigger>
-          <TabsTrigger value="newsletter" className="h-11 rounded-full px-5">Newsletter</TabsTrigger>
-          <TabsTrigger value="zbiorka" className="h-11 rounded-full px-5">Zbiórka</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-3 rounded-none bg-sand p-1 group-data-horizontal/tabs:h-auto sm:w-fit">
+          <TabsTrigger value="talenty" className="h-11 rounded-none px-5">Moderacja ({waiting})</TabsTrigger>
+          <TabsTrigger value="newsletter" className="h-11 rounded-none px-5">Newsletter</TabsTrigger>
+          <TabsTrigger value="zbiorka" className="h-11 rounded-none px-5">Zbiórka</TabsTrigger>
         </TabsList>
 
         <TabsContent value="talenty" className="mt-5">
@@ -122,7 +122,7 @@ export function AdminPreview() {
                 Do celu brakuje jeszcze {formatPLN(campaign.goal - campaign.raised)}. Jeśli możesz, wpłać datek albo zaproś do
                 akcji znajomych.
               </p>
-              <span className="inline-block rounded-full bg-clay px-5 py-3 text-sm text-white">Wesprzyj kapliczkę</span>
+              <span className="inline-block rounded-none bg-clay px-5 py-3 text-sm text-white">Wesprzyj kapliczkę</span>
             </div>
           </div>
           <Button size="xl" onClick={() => toast.success("Wysłano do 236 osób (symulacja)")}>

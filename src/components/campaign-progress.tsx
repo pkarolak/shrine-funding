@@ -6,8 +6,8 @@ export function CampaignProgress({ className, compact, tone = "ink" }: { classNa
   const paper = tone === "paper";
   return (
     <div className={className}>
-      <p className={cn("leading-[1.25] font-light", compact ? "text-[1.375rem] sm:text-[1.75rem]" : "text-[1.5rem] sm:text-[2rem]", paper ? "text-paper" : "text-ink")}>
-        Brakuje nam jeszcze <span className="font-normal whitespace-nowrap">{formatPLN(campaign.goal - campaign.raised)}</span>
+      <p className={cn("font-serif leading-[1.2] font-normal [font-variant-numeric:lining-nums]", compact ? "text-[1.75rem] sm:text-[2.125rem]" : "text-[1.875rem] sm:text-[2.375rem]", paper ? "text-paper" : "text-ink")}>
+        Brakuje nam jeszcze <span className="font-semibold whitespace-nowrap text-royal">{formatPLN(campaign.goal - campaign.raised)}</span>
       </p>
       <p className={cn("mt-1 text-[0.9375rem]", paper ? "text-paper/70" : "text-muted-ink")}>z całej kwoty {formatPLN(campaign.goal)}</p>
       <div
@@ -18,8 +18,8 @@ export function CampaignProgress({ className, compact, tone = "ink" }: { classNa
         aria-valuenow={campaign.raised}
         aria-label={`Zebrano ${formatPLN(campaign.raised)} z ${formatPLN(campaign.goal)}`}
       >
-        <div className="absolute inset-y-[-1.5px] left-0 bg-clay" style={{ width: `${pct}%` }} />
-        <div className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-clay" style={{ left: `${pct}%` }} />
+        <div className="absolute inset-y-[-1.5px] left-0 bg-gilt" style={{ width: `${pct}%` }} />
+        <div className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-gilt" style={{ left: `${pct}%` }} />
       </div>
     </div>
   );

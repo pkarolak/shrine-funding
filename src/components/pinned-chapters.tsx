@@ -17,7 +17,7 @@ export type Chapter = {
 function ChapterVisual({ c, sizes, className }: { c: Chapter; sizes: string; className?: string }) {
   if (c.etching) {
     return (
-      <div className={cn("grain absolute inset-0 flex items-center justify-center bg-sand", className)}>
+      <div className={cn("stars-light absolute inset-0 flex items-center justify-center bg-sand", className)}>
         <Image src={c.image} alt={c.alt} fill sizes={sizes} className="object-contain p-[12%]" />
       </div>
     );

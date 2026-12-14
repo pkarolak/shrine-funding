@@ -35,7 +35,7 @@ export function TalentsCatalog() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Szukaj: korepetycje, ogród, ciasto…"
             aria-label="Szukaj talentów"
-            className="h-12 rounded-full bg-card pl-11 text-base"
+            className="h-12 rounded-none bg-card pl-11 text-base"
           />
         </div>
         <Cta href="/talenty/dodaj">Dodaj swój talent</Cta>
@@ -48,7 +48,7 @@ export function TalentsCatalog() {
             onClick={() => setCategory(c)}
             aria-pressed={category === c}
             className={cn(
-              "h-11 shrink-0 rounded-full border px-5 text-[0.9375rem] transition-colors",
+              "h-11 shrink-0 rounded-none border px-5 text-[0.9375rem] transition-colors",
               category === c ? "border-ink bg-ink text-paper" : "border-line-strong text-ink hover:border-ink/50",
             )}
           >
@@ -71,7 +71,7 @@ export function TalentsCatalog() {
             Może to Ty masz umiejętność, której szukasz? Zgłoś ją — po akceptacji pojawi się w katalogu.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button variant="outline" size="xl" className="rounded-full" onClick={() => { setCategory("Wszystkie"); setQuery(""); }}>
+            <Button variant="outline" size="xl" className="rounded-none" onClick={() => { setCategory("Wszystkie"); setQuery(""); }}>
               Wyczyść filtry
             </Button>
             <Cta href="/talenty/dodaj">Dodaj talent</Cta>
