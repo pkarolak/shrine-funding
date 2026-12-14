@@ -84,7 +84,7 @@ export function DonateFlow() {
           <span className="script text-[1.4em] leading-none text-clay">2.</span> Wybierz sposób wpłaty
         </h2>
         <Tabs defaultValue="przelew" className="mt-5">
-          <TabsList className="grid h-auto w-full grid-cols-3 rounded-full bg-sand p-1">
+          <TabsList className="grid w-full grid-cols-3 rounded-full bg-sand p-1 group-data-horizontal/tabs:h-auto">
             <TabsTrigger value="przelew" className="h-11 rounded-full text-[0.9375rem]">
               Przelew / QR
             </TabsTrigger>

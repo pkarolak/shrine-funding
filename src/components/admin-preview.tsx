@@ -58,7 +58,7 @@ export function AdminPreview() {
       </dl>
 
       <Tabs defaultValue="talenty">
-        <TabsList className="grid h-auto w-full grid-cols-3 rounded-full bg-sand p-1 sm:w-fit">
+        <TabsList className="grid w-full grid-cols-3 rounded-full bg-sand p-1 group-data-horizontal/tabs:h-auto sm:w-fit">
           <TabsTrigger value="talenty" className="h-11 rounded-full px-5">Moderacja ({waiting})</TabsTrigger>
           <TabsTrigger value="newsletter" className="h-11 rounded-full px-5">Newsletter</TabsTrigger>
           <TabsTrigger value="zbiorka" className="h-11 rounded-full px-5">Zbiórka</TabsTrigger>
