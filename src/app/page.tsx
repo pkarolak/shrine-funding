@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRightIcon } from "lucide-react";
 
-import { Etching } from "@/components/brand";
+import { Etching, Star } from "@/components/brand";
 import { CampaignProgress } from "@/components/campaign-progress";
 import { Cta } from "@/components/cta";
 import { ProgressSignup } from "@/components/newsletter-form";
@@ -146,18 +146,25 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* quote + bento */}
+      {/* quote */}
+      <section className="stars py-20 [--vault-shade:0.15] sm:py-28 lg:py-36">
+        <div className="container-page">
+          <figure className="plaque mx-auto max-w-3xl bg-paper px-6 py-12 text-center sm:px-14 sm:py-16">
+            <Star className="mx-auto size-5 text-gilt" />
+            <p className="eyebrow mt-5">Gietrzwałd, 1877</p>
+            <blockquote className="mt-5 text-[1.875rem] leading-[1.15] tracking-[-0.022em] text-ink sm:text-[2.5rem]">
+              „Życzę sobie, abyście codziennie odmawiali{" "}
+              <span className="script script-inline text-clay">różaniec</span>.”
+            </blockquote>
+            <figcaption className="mt-6 text-muted-ink">Słowa Matki Bożej do Justyny Szafryńskiej i Barbary Samulowskiej</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* bento */}
       <section className="py-24 lg:py-32">
         <div className="container-page">
-          <div className="mx-auto max-w-4xl text-center">
-            <p className="eyebrow">Gietrzwałd, 1877</p>
-            <p className="mt-4 font-serif text-[2rem] leading-[1.2] font-medium text-ink sm:text-[2.75rem]">
-              „Życzę sobie, abyście codziennie odmawiali różaniec.”
-            </p>
-            <p className="mt-3 text-muted-ink">Słowa Matki Bożej do Justyny Szafryńskiej i Barbary Samulowskiej</p>
-          </div>
-
-          <div className="mt-16 grid gap-4 lg:grid-cols-12">
+          <div className="grid gap-4 lg:grid-cols-12">
             <Link
               href="/gietrzwald"
               className="group archival relative min-h-[26rem] lg:col-span-8 lg:row-span-2 lg:min-h-[36rem]"
@@ -344,40 +351,34 @@ export default function HomePage() {
       </section>
 
       {/* closing */}
-      <section className="relative isolate overflow-hidden border-t border-line-gilt bg-royal-deep pb-24 text-paper lg:py-32">
-        <div
-          aria-hidden="true"
-          className="stars absolute inset-x-0 top-0 -z-10 h-[30rem] [--vault-shade:0.2] sm:h-[36rem] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[46%]"
-        />
-        <div className="container-page relative grid items-center gap-14 pt-16 lg:grid-cols-12 lg:gap-0 lg:pt-0">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[18rem] outline outline-offset-[0.9rem] outline-gilt/60 sm:max-w-sm lg:col-span-4 lg:col-start-1">
-            <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]">
+      <section className="stars py-16 [--vault-shade:0.15] sm:py-24 lg:py-32">
+        <div className="container-page">
+          <div className="plaque mx-auto grid max-w-6xl items-center gap-10 bg-paper p-6 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-[16rem] overflow-hidden shadow-[0_24px_50px_-20px_rgb(5_10_30/0.5)] sm:max-w-xs lg:col-span-5 lg:max-w-none">
               <Image
                 src="/images/matka-boza-gietrzwaldzka.webp"
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 28vw, 80vw"
+                sizes="(min-width: 1024px) 30vw, 80vw"
                 className="object-cover object-[62%_28%]"
               />
             </div>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="eyebrow text-clay-light!">Jubileusz 150-lecia · lato 2027</p>
-            <h2 className="mt-5 text-[2.25rem] leading-[1.12] font-normal sm:text-[3rem]">
-              Postawmy razem kapliczkę, przy której będzie można{" "}
-              <span className="script script-inline text-clay-light">przystanąć</span>
-            </h2>
-            <p className="mt-6 max-w-lg text-paper/75">
-              Każdy datek i każdy talent przybliża dzień, w którym przy drodze na Morasku stanie obraz Matki Bożej
-              Gietrzwałdzkiej. Polecamy wszystkich darczyńców Jej opiece.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Cta href="/wplac" variant="inverse">
-                Wpłać datek
-              </Cta>
-              <Cta href="/talenty" variant="outline-inverse">
-                Skorzystaj z talentu
-              </Cta>
+            <div className="lg:col-span-7">
+              <p className="eyebrow">Jubileusz 150-lecia · lato 2027</p>
+              <h2 className="mt-5 text-[2.25rem] leading-[1.12] font-normal text-ink sm:text-[3rem]">
+                Postawmy razem kapliczkę, przy której będzie można{" "}
+                <span className="script script-inline text-clay">przystanąć</span>
+              </h2>
+              <p className="mt-6 max-w-lg text-ink-soft">
+                Każdy datek i każdy talent przybliża dzień, w którym przy drodze na Morasku stanie obraz Matki Bożej
+                Gietrzwałdzkiej. Polecamy wszystkich darczyńców Jej opiece.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Cta href="/wplac">Wpłać datek</Cta>
+                <Cta href="/talenty" variant="outline">
+                  Skorzystaj z talentu
+                </Cta>
+              </div>
             </div>
           </div>
         </div>
