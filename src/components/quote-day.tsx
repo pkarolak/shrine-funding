@@ -25,6 +25,25 @@ const GILT_LIGHT = hex("#dcc48f");
 const CLAY_DEEP = hex("#6f5422");
 const EARTH = hex("#04071a");
 
+// drawn stars instead of the vault texture: its tile seams show once the sky rotates
+const STARFIELD = (() => {
+  let seed = 1877;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const ray = "M10 0 11.6 8.4 20 10 11.6 11.6 10 20 8.4 11.6 0 10 8.4 8.4Z";
+  const stars = Array.from({ length: 90 }, () => {
+    const size = 10 + rand() ** 2 * 14;
+    const x = 12 + rand() * 976;
+    const y = 12 + rand() * 976;
+    const fill = rand() < 0.6 ? "#dcc48f" : "#b8955a";
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rand() * 30 - 15).toFixed(1)}) scale(${(size / 20).toFixed(3)}) translate(-10 -10)" fill="${fill}" opacity="${(0.55 + rand() * 0.45).toFixed(2)}"><path d="${ray}"/><path d="${ray}" transform="translate(10 10) rotate(45) scale(0.6) translate(-10 -10)"/></g>`;
+  });
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">${stars.join("")}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+})();
+
 const mix = (a: Rgb, b: Rgb, t: number): Rgb => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * t) as Rgb;
 const css = (c: Rgb, a = 1) => `rgb(${c.map(Math.round).join(" ")} / ${a})`;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -126,7 +145,7 @@ export function QuoteDay() {
       <div className="sticky top-0 h-svh overflow-hidden bg-[linear-gradient(to_bottom,var(--zenith),var(--middle)_58%,var(--horizon)_82%)]">
         <div aria-hidden="true" className="absolute inset-0">
           <div className="absolute top-full left-1/2 size-[260vmax] -translate-1/2 rotate-(--spin) opacity-(--night)">
-            <div className="stars size-full [--vault-shade:0] [background-size:auto,1400px_auto]" />
+            <div className="size-full bg-size-[1000px]" style={{ backgroundImage: STARFIELD }} />
           </div>
           <div className="absolute top-(--sun-y) left-(--sun-x) size-[clamp(5rem,13vmin,9rem)] -translate-1/2 rounded-full bg-(--sun) opacity-(--sun-o) shadow-[0_0_80px_30px_var(--sun),0_0_240px_120px_color-mix(in_srgb,var(--sun)_35%,transparent)]" />
           <svg
@@ -153,7 +172,7 @@ export function QuoteDay() {
 
         <figure className="relative container-page flex h-full flex-col items-center justify-center pt-[4.25rem] pb-[18svh] text-center text-(--fg)">
           <p className="eyebrow text-(--fg)! opacity-80">Gietrzwałd, 1877</p>
-          <blockquote className="script mt-6 max-w-[17ch] scale-(--zoom) text-[clamp(3rem,8.4vw,8.5rem)] leading-[1.02] [text-shadow:0_2px_30px_rgb(5_10_30/calc(var(--night)*0.5))]">
+          <blockquote className="script mt-6 max-w-[17ch] scale-(--zoom) text-[clamp(3rem,8.4vw,8.5rem)] leading-[0.86] [text-shadow:0_2px_30px_rgb(5_10_30/calc(var(--night)*0.5))]">
             „Życzę sobie, abyście codziennie odmawiali <span className="text-(--accent)">różaniec</span>.”
           </blockquote>
           <figcaption className="mt-8 max-w-xl text-[0.9375rem] text-balance opacity-75">
