@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Emblem, Etching } from "@/components/brand";
+import { Monogram } from "@/components/brand";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { navItems } from "@/lib/nav";
 import { parish, photoCredits } from "@/lib/data";
@@ -28,7 +28,11 @@ export function SiteFooter() {
 
       <div className="bg-paper">
         <div className="container-page flex flex-col items-center py-16 text-center">
-          <Emblem size="lg" />
+          <Monogram ornate className="w-44" />
+          <p className="mt-4 font-serif text-[1.375rem] font-semibold tracking-[0.04em] text-ink">Kapliczka Gietrzwałdzka</p>
+          <p className="mt-1 font-serif text-xs font-bold tracking-[0.26em] text-clay uppercase [font-variant-numeric:lining-nums]">
+            Morasko · 1877–2027
+          </p>
           <nav aria-label="Stopka" className="mt-10 w-full max-w-xs text-[1rem]">
             {[...navItems, { href: "/wplac", label: "Wpłać datek" }].map((item) => (
               <Link key={item.href} href={item.href} className="block border-t border-line py-3 hover:text-clay">
@@ -45,7 +49,6 @@ export function SiteFooter() {
           <Link href="/panel" className="mt-2 text-sm text-muted-ink hover:text-clay">
             <span className="link-draw pb-0.5">Panel administratora (podgląd)</span>
           </Link>
-          <Etching src="/images/ryciny/swieca.webp" alt="" className="mt-10 w-16 opacity-70" />
           <p className="mt-8 max-w-3xl text-[0.8125rem] leading-relaxed text-muted-ink">
             Zdjęcia z Wikimedia Commons:{" "}
             {photoCredits.map((c, i) => (

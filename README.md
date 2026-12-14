@@ -42,4 +42,4 @@ Inne polecenia: `npm run build` (build produkcyjny), `npm run lint`.
 ## Technologia
 
 Next.js 16 (App Router, TypeScript), Tailwind CSS 4, shadcn/ui (Base UI), lucide-react, qrcode.
-Kroje: Figtree, Cormorant Garamond i Allura (Google Fonts przez `next/font`). Styl inspirowany friendswithfrassati.com: zdjęcia w sepii, ryciny w `public/images/ryciny/`, odznaka i pieczęć w `src/components/brand.tsx`.
+Kroje: Figtree, Cormorant Garamond i Allura (Google Fonts przez `next/font`). Styl inspirowany friendswithfrassati.com: zdjęcia w sepii, ryciny w `public/images/ryciny/`, monogram maryjny i logo w `src/components/brand.tsx`.

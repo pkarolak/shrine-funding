@@ -2,13 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRightIcon } from "lucide-react";
 
-import { Etching, Seal } from "@/components/brand";
+import { Etching } from "@/components/brand";
 import { CampaignProgress } from "@/components/campaign-progress";
-import { DaysLeft } from "@/components/countdown";
 import { Cta } from "@/components/cta";
 import { PinnedChapters, type Chapter } from "@/components/pinned-chapters";
 import { TalentCard } from "@/components/talent-card";
-import { budget, campaign, formatDate, formatPLN, milestones, posts, talents } from "@/lib/data";
+import { budget, formatDate, formatPLN, milestones, posts, talents } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const chapters: Chapter[] = [
@@ -82,22 +81,14 @@ export default function HomePage() {
             </h1>
             <p className="mt-7 max-w-[33rem] text-lg text-ink-soft">
               Na jubileusz objawień, latem 2027 roku, chcemy postawić przy drodze na Morasku przydrożną kapliczkę z ręcznie
-              malowaną kopią obrazu. Zbieramy na nią {formatPLN(campaign.goal)}.
+              malowaną kopią obrazu.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <CampaignProgress compact className="mt-10 max-w-[30rem]" />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Cta href="/wplac">Wpłać datek</Cta>
               <Cta href="/talenty" variant="outline">
                 Podziel się talentem
               </Cta>
-            </div>
-            <div className="mt-12 grid max-w-[33rem] gap-6 border-t border-line pt-6 sm:grid-cols-[1fr_auto] sm:gap-10">
-              <CampaignProgress compact />
-              <div className="sm:border-l sm:border-line sm:pl-8">
-                <p className="script text-[3.25rem] leading-none text-ink">
-                  <DaysLeft target={campaign.jubileeStart} />
-                </p>
-                <p className="mt-1 text-sm text-muted-ink">dni do jubileuszu</p>
-              </div>
             </div>
           </div>
 
@@ -121,7 +112,6 @@ export default function HomePage() {
                 className="animate-develop object-cover object-[60%_30%]"
               />
             </div>
-            <Seal className="absolute bottom-[-2.25rem] left-[-1rem] size-28 rounded-full bg-paper p-1 sm:size-36 lg:left-[-3.5rem]" />
           </div>
         </div>
       </section>
