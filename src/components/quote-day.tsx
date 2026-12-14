@@ -59,7 +59,7 @@ const smooth = (a: number, b: number, x: number) => {
 };
 const luminance = ([r, g, b]: Rgb) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
-function paint(el: HTMLElement, clock: HTMLElement | null, p: number) {
+function paint(el: HTMLElement, p: number) {
   let i = 1;
   while (i < SKY_RGB.length - 1 && SKY_RGB[i][0] < p) i++;
   const [p0, ...a] = SKY_RGB[i - 1];
@@ -88,22 +88,16 @@ function paint(el: HTMLElement, clock: HTMLElement | null, p: number) {
   s.setProperty("--sun", css(mix(hex("#ff9a5c"), hex("#fff6dc"), clamp01(altitude * 1.6))));
   s.setProperty("--spin", `${(p * 40 - 20).toFixed(2)}deg`);
   s.setProperty("--zoom", (0.94 + 0.1 * smooth(0, 1, p)).toFixed(4));
-
-  if (clock) {
-    const minutes = Math.floor(((4 + p * 24) % 24) * 60);
-    clock.textContent = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-  }
 }
 
 export function QuoteDay() {
   const ref = useRef<HTMLElement>(null);
-  const clock = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      paint(el, clock.current, 0.97);
+      paint(el, 0.97);
       return;
     }
     let frame = 0;
@@ -111,7 +105,7 @@ export function QuoteDay() {
       frame = 0;
       const rect = el.getBoundingClientRect();
       const travel = rect.height - window.innerHeight;
-      paint(el, clock.current, travel > 0 ? clamp01(-rect.top / travel) : 1);
+      paint(el, travel > 0 ? clamp01(-rect.top / travel) : 1);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -186,13 +180,6 @@ export function QuoteDay() {
           </figcaption>
         </figure>
 
-        <span
-          ref={clock}
-          aria-hidden="true"
-          className="figure absolute right-5 bottom-5 text-sm text-paper/70 sm:right-8 sm:bottom-7"
-        >
-          04:00
-        </span>
       </div>
     </section>
   );
