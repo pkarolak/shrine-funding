@@ -1,7 +1,8 @@
 # Kaplica Matki Bożej Gietrzwałdzkiej na Morasku — specyfikacja serwisu
 
 Data: 2026-12-14
-Status: do akceptacji
+Status: wersja docelowa — do realizacji po akceptacji MVP przez proboszcza.
+Obecnie zbudowane jest MVP pokazowe (bez bazy i CMS-a, dane przykładowe, formularze symulowane) — patrz README.
 
 ## 1. Cel
 
