@@ -218,13 +218,13 @@ export default function HomePage() {
               Wszystkie wpisy
             </Cta>
           </div>
-          <Milestones className="mt-12" />
-          <div className="mt-10 grid gap-x-5 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <Milestones className="mt-14 lg:mt-20" />
+          <div className="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 lg:gap-x-10">
             {posts.slice(0, 3).map((p) => (
               <PostCard key={p.slug} post={p} />
             ))}
           </div>
-          <ProgressSignup className="mt-20" />
+          <ProgressSignup className="mt-24 lg:mt-32" />
         </div>
       </section>
 
