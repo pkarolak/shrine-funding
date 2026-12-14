@@ -94,7 +94,7 @@ export default function HomePage() {
           </div>
 
           <div className="relative isolate mx-auto aspect-[4/5] w-full max-w-md outline outline-offset-[0.9rem] outline-gilt/70 lg:col-span-5 lg:col-start-8 lg:mr-[0.9rem] lg:ml-auto lg:h-[min(calc(100svh-14rem),38rem)] lg:w-auto lg:max-w-none">
-            <div aria-hidden="true" className="stars absolute -top-10 -right-[50vw] -bottom-10 left-[30%] -z-10 bg-royal" />
+            <div aria-hidden="true" className="stars absolute -top-10 -right-[50vw] -bottom-10 left-[30%] -z-10 bg-royal [--vault-shade:0.25]" />
             <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-24px_rgb(10_16_36/0.7)]">
               <Image
                 src="/images/matka-boza-gietrzwaldzka.webp"
@@ -329,7 +329,7 @@ export default function HomePage() {
       </section>
 
       {/* closing */}
-      <section className="stars relative overflow-hidden bg-royal py-24 text-paper lg:py-32">
+      <section className="stars relative overflow-hidden border-t border-line-gilt bg-royal py-24 [--vault-shade:0.25] text-paper lg:py-32">
         <div className="container-page relative grid items-center gap-14 lg:grid-cols-12 lg:gap-0">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[20rem] outline outline-offset-[0.9rem] outline-gilt/60 sm:max-w-sm lg:col-span-4 lg:col-start-2">
             <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]">

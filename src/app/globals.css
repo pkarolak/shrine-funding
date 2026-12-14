@@ -162,15 +162,30 @@
   }
 }
 
-/* royal pattern: scattered eight-pointed stars, gold on navy or navy on ivory */
+/* painted vault textures: gilded stars on ultramarine plaster, or on ivory lime plaster */
 @utility stars {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23d4b878'%3E%3Cpolygon opacity='0.34' points='30.0,23.5 30.8,28.0 34.6,25.4 32.0,29.2 36.5,30.0 32.0,30.8 34.6,34.6 30.8,32.0 30.0,36.5 29.2,32.0 25.4,34.6 28.0,30.8 23.5,30.0 28.0,29.2 25.4,25.4 29.2,28.0'/%3E%3Cpolygon opacity='0.26' points='90.0,86.4 90.9,89.1 93.6,90.0 90.9,90.9 90.0,93.6 89.1,90.9 86.4,90.0 89.1,89.1'/%3E%3Ccircle opacity='0.26' cx='90' cy='28' r='0.9'/%3E%3Ccircle opacity='0.26' cx='28' cy='92' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px;
+  --vault-shade: 0.45;
+  background-image:
+    linear-gradient(rgb(13 22 50 / var(--vault-shade)), rgb(13 22 50 / var(--vault-shade))),
+    url("/images/tla/sklepienie.webp");
+  background-size: auto, 2000px auto;
+  background-position: center;
+
+  @media (width < 48rem) {
+    background-size: auto, 1200px auto;
+  }
 }
 
 @utility stars-light {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%231b2d5c'%3E%3Cpolygon opacity='0.075' points='30.0,23.5 30.8,28.0 34.6,25.4 32.0,29.2 36.5,30.0 32.0,30.8 34.6,34.6 30.8,32.0 30.0,36.5 29.2,32.0 25.4,34.6 28.0,30.8 23.5,30.0 28.0,29.2 25.4,25.4 29.2,28.0'/%3E%3Cpolygon opacity='0.06' points='90.0,86.4 90.9,89.1 93.6,90.0 90.9,90.9 90.0,93.6 89.1,90.9 86.4,90.0 89.1,89.1'/%3E%3Ccircle opacity='0.06' cx='90' cy='28' r='0.9'/%3E%3Ccircle opacity='0.06' cx='28' cy='92' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px;
+  background-image:
+    linear-gradient(rgb(235 227 212 / 0.55), rgb(235 227 212 / 0.55)),
+    url("/images/tla/tynk.webp");
+  background-size: auto, 2000px auto;
+  background-position: center;
+
+  @media (width < 48rem) {
+    background-size: auto, 1200px auto;
+  }
 }
 
 @utility script {
