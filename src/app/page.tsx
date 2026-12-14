@@ -5,6 +5,7 @@ import { ChevronRightIcon } from "lucide-react";
 import { Etching } from "@/components/brand";
 import { CampaignProgress } from "@/components/campaign-progress";
 import { Cta } from "@/components/cta";
+import { ProgressSignup } from "@/components/newsletter-form";
 import { PinnedChapters, type Chapter } from "@/components/pinned-chapters";
 import { TalentCard } from "@/components/talent-card";
 import { budget, formatDate, formatPLN, milestones, posts, talents } from "@/lib/data";
@@ -321,6 +322,9 @@ export default function HomePage() {
           <Cta href="/postepy" variant="outline-inverse">
             Wszystkie wpisy
           </Cta>
+        </div>
+        <div className="container-page relative mt-20">
+          <ProgressSignup tone="inverse" />
         </div>
       </section>
 

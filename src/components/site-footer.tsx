@@ -1,31 +1,12 @@
 import Link from "next/link";
 
 import { Monogram } from "@/components/brand";
-import { NewsletterForm } from "@/components/newsletter-form";
 import { navItems } from "@/lib/nav";
 import { parish, photoCredits } from "@/lib/data";
 
 export function SiteFooter() {
   return (
     <footer className="mt-auto">
-      <section id="newsletter" className="stars relative overflow-hidden bg-royal-deep text-paper">
-        <div className="container-page relative grid items-center gap-12 py-20 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-6">
-            <p className="eyebrow text-clay-light!">Newsletter · raz w miesiącu</p>
-            <h2 className="mt-5 text-[2.25rem] leading-[1.1] font-light sm:text-[3rem]">
-              Bądź z nami
-              <span className="script ml-3 text-[3.5rem] text-clay-light sm:text-[4.5rem]">w drodze</span>
-            </h2>
-            <p className="mt-5 max-w-md text-paper/75">
-              Krótki list o tym, ile zebraliśmy, co dzieje się przy kapliczce i gdzie najbardziej potrzebna jest pomoc.
-            </p>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <NewsletterForm tone="inverse" />
-          </div>
-        </div>
-      </section>
-
       <div className="bg-paper">
         <div className="container-page flex flex-col items-center py-16 text-center">
           <Monogram ornate className="w-44" />

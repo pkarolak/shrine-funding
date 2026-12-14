@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { ProgressSignup } from "@/components/newsletter-form";
 import { PageIntro } from "@/components/page-intro";
 import { PostCard } from "@/components/post-card";
 import { milestones, posts } from "@/lib/data";
@@ -39,6 +40,9 @@ export default function ProgressPage() {
           {posts.map((p) => (
             <PostCard key={p.slug} post={p} />
           ))}
+        </div>
+        <div className="container-page mt-20">
+          <ProgressSignup />
         </div>
       </section>
     </>

@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { ArrowLeftIcon } from "lucide-react";
 
 import { Cta } from "@/components/cta";
+import { ProgressSignup } from "@/components/newsletter-form";
 import { formatDate, posts } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -64,6 +65,7 @@ async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
             </Cta>
           </div>
         </div>
+        <ProgressSignup className="mx-auto mt-16 max-w-5xl" />
       </div>
     </article>
   );
