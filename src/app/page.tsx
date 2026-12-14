@@ -1,7 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRightIcon } from "lucide-react";
-
 import { Etching, Star } from "@/components/brand";
 import { CampaignProgress } from "@/components/campaign-progress";
 import { Cta } from "@/components/cta";
@@ -158,67 +156,6 @@ export default function HomePage() {
             </blockquote>
             <figcaption className="mt-6 text-muted-ink">Słowa Matki Bożej do Justyny Szafryńskiej i Barbary Samulowskiej</figcaption>
           </figure>
-        </div>
-      </section>
-
-      {/* bento */}
-      <section className="py-24 lg:py-32">
-        <div className="container-page">
-          <div className="grid gap-4 lg:grid-cols-12">
-            <Link
-              href="/gietrzwald"
-              className="group archival relative min-h-[26rem] lg:col-span-8 lg:row-span-2 lg:min-h-[36rem]"
-            >
-              <Image
-                src="/images/bazylika-nawa.webp"
-                alt="Wnętrze bazyliki w Gietrzwałdzie z wiernymi w ławkach"
-                fill
-                sizes="(min-width: 1024px) 60vw, 92vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 z-[1] bg-gradient-to-t from-royal-deep/85 via-royal-deep/15 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 z-[2] p-7 text-paper sm:p-10">
-                <p className="eyebrow text-clay-light!">Historia objawień</p>
-                <p className="script mt-1 text-[4rem] leading-none sm:text-[5.5rem]">Gietrzwałd</p>
-                <p className="mt-2 inline-flex items-center gap-1 font-serif text-xl">
-                  Poznaj historię <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </p>
-              </div>
-            </Link>
-            <Link
-              href="/wplac"
-              className="group relative flex min-h-[17rem] flex-col items-center justify-center bg-sand p-8 text-center transition-transform duration-300 hover:-translate-y-0.5 lg:col-span-4"
-            >
-              <Etching
-                src="/images/ryciny/rozaniec.webp"
-                alt=""
-                className="w-40 transition-transform duration-500 group-hover:rotate-[-4deg]"
-              />
-              <p className="mt-6 text-[1.75rem] leading-tight font-semibold text-ink">Wpłać datek</p>
-              <p className="mt-1 inline-flex items-center gap-1 font-serif text-lg text-ink-soft">
-                Dołóż się do kapliczki <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </p>
-            </Link>
-            <Link
-              href="/talenty"
-              className="group archival relative min-h-[17rem] lg:col-span-4"
-            >
-              <Image
-                src="/images/bazylika-oltarz-swiece.webp"
-                alt="Ołtarz boczny bazyliki w Gietrzwałdzie ze świecami"
-                fill
-                sizes="(min-width: 1024px) 30vw, 92vw"
-                className="object-cover object-[50%_70%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 z-[1] bg-royal-deep/50" />
-              <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center p-8 text-center text-paper">
-                <p className="text-[1.75rem] leading-tight font-semibold">Skorzystaj z talentu</p>
-                <p className="mt-1 inline-flex items-center gap-1 font-serif text-lg">
-                  Zobacz giełdę talentów <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </p>
-              </div>
-            </Link>
-          </div>
         </div>
       </section>
 
