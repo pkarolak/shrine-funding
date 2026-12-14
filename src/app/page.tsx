@@ -177,32 +177,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* statement */}
-      <section aria-label="Od Gietrzwałdu do Moraska" className="relative overflow-hidden">
-        <div className="border-t border-line">
-          <div className="container-page relative">
-            <Etching
-              src="/images/ryciny/klon.webp"
-              alt=""
-              className="absolute top-2 left-[-2rem] hidden w-[22rem] md:block lg:w-[26rem]"
-            />
-            <p className="py-2 font-serif text-[5rem] leading-none font-light tracking-[-0.01em] text-royal sm:text-[8rem] md:pl-[18rem] lg:pl-[22rem] lg:text-[11rem]">
-              Gietrzwałd
-            </p>
-          </div>
-        </div>
-        <div className="border-y border-line">
-          <div className="container-page">
-            <p className="py-2 text-right font-serif text-[4.25rem] leading-none whitespace-nowrap font-light tracking-[-0.01em] text-royal [font-variant-numeric:lining-nums] sm:text-[8rem] lg:text-[11rem]">
-              <span className="script mr-3 align-middle text-[2.25rem] font-normal tracking-normal whitespace-nowrap text-clay sm:mr-4 sm:text-[5rem] lg:text-[6rem]">
-                do Moraska
-              </span>
-              1877
-            </p>
-          </div>
-        </div>
-      </section>
-
       <PinnedChapters
         header={
           <SectionTitle eyebrow="Od objawień do jubileuszu" title="Sto pięćdziesiąt lat" accent="jednej prośby" />
