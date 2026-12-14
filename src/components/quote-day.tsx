@@ -123,24 +123,8 @@ export function QuoteDay() {
   return (
     <section
       ref={ref}
-      className="relative h-svh motion-safe:h-[320svh]"
-      style={
-        {
-          "--zenith": "#060b20",
-          "--middle": "#0d1636",
-          "--horizon": "#18234a",
-          "--earth": "#05091d",
-          "--fg": "#f4efe6",
-          "--accent": "#dcc48f",
-          "--night": 1,
-          "--sun-x": "6%",
-          "--sun-y": "90%",
-          "--sun-o": 0,
-          "--sun": "#ff9a5c",
-          "--spin": "-20deg",
-          "--zoom": 0.94,
-        } as React.CSSProperties
-      }
+      // starting values live in classes, not the style prop: paint() owns the inline style and a re-render must not reset it
+      className="relative h-svh [--accent:#dcc48f] [--earth:#05091d] [--fg:#f4efe6] [--horizon:#18234a] [--middle:#0d1636] [--night:1] [--spin:-20deg] [--sun-o:0] [--sun-x:6%] [--sun-y:90%] [--sun:#ff9a5c] [--zenith:#060b20] [--zoom:0.94] motion-safe:h-[320svh]"
     >
       <div className="sticky top-0 h-svh overflow-hidden bg-[linear-gradient(to_bottom,var(--zenith),var(--middle)_58%,var(--horizon)_82%)]">
         <div aria-hidden="true" className="absolute inset-0">
