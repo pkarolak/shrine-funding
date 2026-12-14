@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import type { Brick, TalentCategory } from "@/lib/data";
+import type { TalentCategory } from "@/lib/data";
 
 export type SubmittedTalent = {
   code: string;
@@ -15,13 +15,11 @@ export type SubmittedTalent = {
 
 type DemoState = {
   user: { email: string; name: string } | null;
-  bricks: Brick[];
   talents: SubmittedTalent[];
-  confirmedBricks: string[];
 };
 
-const KEY = "kaplica-demo-v1";
-const empty: DemoState = { user: null, bricks: [], talents: [], confirmedBricks: [] };
+const KEY = "kapliczka-demo-v2";
+const empty: DemoState = { user: null, talents: [] };
 const listeners = new Set<() => void>();
 let cache: DemoState | null = null;
 

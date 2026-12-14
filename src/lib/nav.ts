@@ -1,6 +1,6 @@
 export const navItems = [
   { href: "/gietrzwald", label: "Gietrzwałd 1877" },
-  { href: "/cegielki", label: "Cegiełki" },
+  { href: "/#kapliczka", label: "Kapliczka" },
   { href: "/talenty", label: "Talenty" },
-  { href: "/postepy", label: "Postępy prac" },
+  { href: "/postepy", label: "Postępy" },
 ];

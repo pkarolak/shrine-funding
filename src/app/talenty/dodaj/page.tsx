@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AddTalentFlow } from "@/components/add-talent-flow";
+import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = {
   title: "Dodaj talent",
@@ -9,17 +10,21 @@ export const metadata: Metadata = {
 export default function AddTalentPage() {
   return (
     <>
-      <section className="stained-glass py-14 text-ivory">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <p className="font-display text-xs tracking-[0.3em] text-gold-light uppercase">Dodaj talent</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl">Czym możesz się podzielić?</h1>
-          <p className="mt-4 text-lg text-sky/90">
-            Opisz usługę i zaproponuj cegiełkę. Po akceptacji przez administratora talent pojawi się w katalogu.
-          </p>
+      <PageIntro
+        eyebrow="Dodaj talent"
+        title={
+          <>
+            Czym możesz <span className="text-muted-ink italic">się podzielić?</span>
+          </>
+        }
+        lead="Opisz usługę i zaproponuj datek. Po akceptacji przez administratora talent pojawi się w katalogu."
+      />
+      <section className="py-12 lg:py-16">
+        <div className="container-page">
+          <div className="max-w-3xl">
+            <AddTalentFlow />
+          </div>
         </div>
-      </section>
-      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <AddTalentFlow />
       </section>
     </>
   );

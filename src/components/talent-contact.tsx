@@ -1,16 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { CheckCircle2Icon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Cta } from "@/components/cta";
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { Talent } from "@/lib/data";
-import { cn } from "@/lib/utils";
 
 export function TalentContact({ talent }: { talent: Talent }) {
   const [open, setOpen] = useState(false);
@@ -38,30 +37,27 @@ export function TalentContact({ talent }: { talent: Talent }) {
         if (!o) setSent(false);
       }}
     >
-      <DialogTrigger render={<Button size="xl" className="w-full font-display uppercase" />}>
+      <DialogTrigger render={<Button size="xl" className="w-full" />}>
         Chcę skorzystać
       </DialogTrigger>
-      <DialogContent className="bg-ivory sm:max-w-md">
+      <DialogContent className="bg-card sm:max-w-md">
         {sent ? (
           <div className="space-y-4 py-2">
-            <CheckCircle2Icon className="size-10 text-gold-deep" />
-            <DialogTitle className="font-display text-xl text-lapis-deep">Wiadomość przekazana</DialogTitle>
+            <span className="flex size-11 items-center justify-center rounded-full bg-harbour text-white"><CheckIcon className="size-5" /></span>
+            <DialogTitle className="font-display text-[1.75rem] font-normal text-ink">Wiadomość przekazana</DialogTitle>
             <DialogDescription className="text-base">
               {talent.author} otrzyma Twoją wiadomość e-mailem i skontaktuje się, żeby ustalić termin. Po wykonaniu
-              usługi wpłać cegiełkę z kodem <strong>{talent.code}</strong> w tytule.
+              usługi wpłać datek z kodem <strong>{talent.code}</strong> w tytule.
             </DialogDescription>
-            <p className="text-sm text-muted-foreground">(W wersji pokazowej nic nie zostało wysłane.)</p>
-            <Link
-              href={`/wplac?kod=${talent.code}&kwota=${talent.suggested}`}
-              className={cn(buttonVariants({ variant: "gold", size: "xl" }), "w-full font-display uppercase")}
-            >
+            <p className="text-sm text-muted-ink">(W wersji pokazowej nic nie zostało wysłane.)</p>
+            <Cta href={`/wplac?kod=${talent.code}&kwota=${talent.suggested}`} className="w-full">
               Zobacz dane do wpłaty
-            </Link>
+            </Cta>
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="space-y-4">
             <DialogHeader>
-              <DialogTitle className="font-display text-xl text-lapis-deep">Napisz do autora</DialogTitle>
+              <DialogTitle className="font-display text-[1.75rem] font-normal text-ink">Napisz do autora</DialogTitle>
               <DialogDescription className="text-base">
                 Twoje dane trafią tylko do autora talentu „{talent.title}”.
               </DialogDescription>
@@ -85,11 +81,11 @@ export function TalentContact({ talent }: { talent: Talent }) {
               />
             </div>
             {error && (
-              <p role="alert" className="text-sm text-brick">
+              <p role="alert" className="text-sm text-destructive">
                 {error}
               </p>
             )}
-            <Button type="submit" size="xl" className="w-full font-display uppercase">
+            <Button type="submit" size="xl" className="w-full">
               Wyślij wiadomość
             </Button>
           </form>

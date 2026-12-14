@@ -1,48 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, EB_Garamond } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const display = Cinzel({
-  variable: "--font-display",
+const display = Instrument_Serif({
+  variable: "--font-serif-display",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "600", "700"],
-});
-
-const body = EB_Garamond({
-  variable: "--font-body",
-  subsets: ["latin", "latin-ext"],
-});
-
-const quote = Cormorant_Garamond({
-  variable: "--font-quote",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  weight: "400",
   style: ["normal", "italic"],
+});
+
+const text = Instrument_Sans({
+  variable: "--font-text",
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Kaplica Matki Bożej Gietrzwałdzkiej — Parafia Morasko",
-    template: "%s · Kaplica Gietrzwałdzka na Morasku",
+    default: "Kapliczka Matki Bożej Gietrzwałdzkiej na Morasku",
+    template: "%s · Kapliczka Gietrzwałdzka na Morasku",
   },
   description:
-    "Budujemy kaplicę Matki Bożej Gietrzwałdzkiej na 150-lecie objawień. Wpłać datek, kup cegiełkę albo podziel się swoim talentem.",
+    "Na 150-lecie objawień w Gietrzwałdzie parafia na Morasku stawia przydrożną kapliczkę z kopią obrazu Matki Bożej. Wpłać datek albo podziel się talentem.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f1e3d",
+  themeColor: "#f3f1ec",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className={`${display.variable} ${body.variable} ${quote.variable} h-full antialiased`}>
+    <html lang="pl" className={`${display.variable} ${text.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <div className="bg-gold/90 px-4 py-1.5 text-center text-sm text-lapis-deep">
-          Wersja pokazowa — kwoty, talenty i wpisy są przykładowe, formularze niczego nie wysyłają.
+        <div className="bg-ink px-4 py-2 text-center text-[0.8125rem] text-linen/80">
+          Wersja pokazowa: kwoty, talenty i wpisy są przykładowe, a formularze niczego nie wysyłają.
         </div>
         <SiteHeader />
         <main className="flex-1">{children}</main>

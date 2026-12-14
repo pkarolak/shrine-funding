@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AdminPreview } from "@/components/admin-preview";
+import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = {
   title: "Panel administratora (podgląd)",
@@ -9,16 +10,17 @@ export const metadata: Metadata = {
 
 export default function PanelPage() {
   return (
-    <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <p className="font-display text-xs tracking-[0.3em] text-gold-deep uppercase">Podgląd</p>
-      <h1 className="mt-2 text-3xl text-lapis-deep sm:text-4xl">Panel administratora</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-        Tak będzie wyglądała praca zespołu parafialnego: akceptowanie talentów, potwierdzanie wpłat z wyciągu i
-        wysyłka newslettera. W wersji docelowej dostęp będą miały tylko upoważnione osoby.
-      </p>
-      <div className="mt-8">
-        <AdminPreview />
-      </div>
-    </section>
+    <>
+      <PageIntro
+        eyebrow="Podgląd"
+        title="Panel administratora"
+        lead="Tak będzie wyglądała praca zespołu parafialnego: akceptowanie talentów, wysyłka newslettera i rozliczanie zbiórki. W wersji docelowej dostęp będą miały tylko upoważnione osoby."
+      />
+      <section className="py-12 lg:py-16">
+        <div className="container-page">
+          <AdminPreview />
+        </div>
+      </section>
+    </>
   );
 }

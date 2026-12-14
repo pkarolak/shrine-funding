@@ -1,18 +1,16 @@
-import Link from "next/link";
-
-import { RoseWindow } from "@/components/ornaments";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Cta } from "@/components/cta";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex max-w-xl flex-col items-center px-4 py-24 text-center">
-      <RoseWindow className="size-28" />
-      <h1 className="mt-8 text-3xl text-lapis-deep">Nie znaleźliśmy tej strony</h1>
-      <p className="mt-3 text-lg text-muted-foreground">Być może wpis lub talent został już zakończony.</p>
-      <Link href="/" className={cn(buttonVariants({ size: "xl" }), "mt-8 font-display uppercase")}>
+    <section className="container-page flex flex-col items-start py-28 lg:py-40">
+      <p className="eyebrow">Błąd 404</p>
+      <h1 className="mt-6 font-display text-[2.5rem] leading-[1.04] tracking-[-0.02em] text-ink sm:text-[3.5rem]">
+        Nie znaleźliśmy <span className="text-muted-ink italic">tej strony</span>
+      </h1>
+      <p className="mt-5 text-lg text-ink-soft">Być może wpis lub talent został już zakończony.</p>
+      <Cta href="/" className="mt-10">
         Wróć na stronę główną
-      </Link>
+      </Cta>
     </section>
   );
 }

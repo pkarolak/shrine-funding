@@ -5,81 +5,91 @@ import { usePathname } from "next/navigation";
 import { MenuIcon } from "lucide-react";
 import { useState } from "react";
 
-import { Monogram } from "@/components/ornaments";
-import { buttonVariants } from "@/components/ui/button";
+import { Cta } from "@/components/cta";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { navItems } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
+export function Wordmark({ className, inverse }: { className?: string; inverse?: boolean }) {
+  return (
+    <span className={cn("block leading-none", className)}>
+      <span className={cn("block font-display text-[1.45rem] tracking-[-0.01em]", inverse ? "text-linen" : "text-ink")}>
+        Kapliczka Gietrzwałdzka
+      </span>
+      <span className={cn("mt-1 block text-[0.75rem] tracking-[0.06em]", inverse ? "text-linen/60" : "text-muted-ink")}>
+        Parafia Morasko · Poznań
+      </span>
+    </span>
+  );
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/25 bg-lapis-deep/95 text-ivory backdrop-blur supports-backdrop-filter:bg-lapis-deep/85">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <Monogram className="h-10 w-9 shrink-0" />
-          <span className="leading-tight">
-            <span className="block font-display text-[0.95rem] tracking-wider text-ivory">
-              Kaplica Gietrzwałdzka
-            </span>
-            <span className="block text-xs text-gold-light/90">Parafia Morasko · Poznań</span>
-          </span>
+    <header className="sticky top-0 z-40 border-b border-line bg-linen/90 backdrop-blur-md">
+      <div className="container-page grid h-[4.5rem] grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" className="w-fit" onClick={() => setOpen(false)} aria-label="Kapliczka Gietrzwałdzka, strona główna">
+          <Wordmark />
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Główna nawigacja">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Główna nawigacja">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-2 font-display text-[0.8rem] tracking-[0.12em] uppercase transition-colors hover:text-gold-light",
-                isActive(item.href) ? "text-gold-light" : "text-ivory/85",
+                "rounded-full px-4 py-2.5 text-[0.9375rem] transition-colors hover:text-ink",
+                isActive(item.href) ? "text-ink" : "text-muted-ink",
               )}
             >
-              {item.label}
+              <span className={cn("link-draw pb-0.5", isActive(item.href) && "bg-[length:100%_1px]")}>{item.label}</span>
             </Link>
           ))}
-          <Link href="/wplac" className={cn(buttonVariants({ variant: "gold", size: "lg" }), "ml-3 px-5 font-display tracking-widest uppercase")}>
-            Wpłać datek
-          </Link>
         </nav>
+
+        <div className="hidden justify-end lg:flex">
+          <Cta href="/wplac" className="h-11">
+            Wpłać datek
+          </Cta>
+        </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
-            className="inline-flex size-11 items-center justify-center rounded-md text-ivory hover:bg-ivory/10 md:hidden"
+            className="inline-flex size-11 items-center justify-center justify-self-end rounded-full text-ink hover:bg-ink/5 lg:hidden"
             aria-label="Otwórz menu"
           >
             <MenuIcon className="size-6" />
           </SheetTrigger>
-          <SheetContent side="right" className="w-[85%] border-gold/30 bg-lapis-deep text-ivory tracery-bg-light">
-            <SheetTitle className="px-6 pt-6 font-display text-lg tracking-wider text-gold-light">Menu</SheetTitle>
-            <nav className="flex flex-col gap-1 px-4" aria-label="Menu mobilne">
-              <Link href="/" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-lg hover:bg-ivory/10">
-                Strona główna
-              </Link>
-              {navItems.map((item) => (
+          <SheetContent side="right" className="w-[88%] max-w-sm border-line bg-linen">
+            <SheetTitle className="px-6 pt-6">
+              <Wordmark />
+            </SheetTitle>
+            <nav className="flex flex-col px-6 pt-4" aria-label="Menu mobilne">
+              {[{ href: "/", label: "Strona główna" }, ...navItems].map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "rounded-md px-3 py-3 text-lg hover:bg-ivory/10",
-                    isActive(item.href) && "text-gold-light",
+                    "border-b border-line py-4 font-display text-[1.75rem] leading-none",
+                    isActive(item.href) || (item.href === "/" && pathname === "/") ? "text-harbour" : "text-ink",
                   )}
                 >
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href="/wplac"
-                onClick={() => setOpen(false)}
-                className={cn(buttonVariants({ variant: "gold", size: "xl" }), "mt-4 font-display uppercase")}
-              >
-                Wpłać datek
-              </Link>
+              <div className="mt-8 grid gap-3" onClick={() => setOpen(false)}>
+                <Cta href="/wplac" className="w-full">
+                  Wpłać datek
+                </Cta>
+                <Cta href="/talenty" variant="outline" className="w-full">
+                  Podziel się talentem
+                </Cta>
+              </div>
             </nav>
           </SheetContent>
         </Sheet>

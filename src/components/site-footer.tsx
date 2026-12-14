@@ -1,58 +1,71 @@
 import Link from "next/link";
 
-import { navItems } from "@/lib/nav";
 import { NewsletterForm } from "@/components/newsletter-form";
-import { Monogram, OrnamentDivider } from "@/components/ornaments";
-import { parish } from "@/lib/data";
+import { Wordmark } from "@/components/site-header";
+import { navItems } from "@/lib/nav";
+import { parish, photoCredits } from "@/lib/data";
 
 export function SiteFooter() {
   return (
-    <footer id="newsletter" className="relative mt-auto overflow-hidden bg-lapis-deep text-ivory tracery-bg-light">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-display text-xs tracking-[0.3em] text-gold-light uppercase">Newsletter</p>
-          <h2 className="mt-3 text-2xl sm:text-3xl">Bądź z nami na każdym etapie budowy</h2>
-          <p className="mt-3 text-sky/85">
-            Raz w miesiącu: ile zebraliśmy, co się wydarzyło i gdzie najbardziej potrzebna jest pomoc.
+    <footer id="newsletter" className="mt-auto bg-ink text-linen">
+      <div className="container-page grid gap-14 py-20 lg:grid-cols-12 lg:py-24">
+        <div className="lg:col-span-6">
+          <h2 className="font-display text-[2.5rem] leading-[1.05] tracking-[-0.01em] sm:text-[3.25rem]">
+            Raz w miesiącu: <span className="italic text-linen/70">ile zebraliśmy i co dalej.</span>
+          </h2>
+          <p className="mt-5 max-w-md text-linen/70">
+            Krótki list o postępach przy kapliczce, nowych talentach i tym, gdzie najbardziej potrzebna jest pomoc.
           </p>
-          <div className="mt-6 text-left">
-            <NewsletterForm tone="light" />
+          <div className="mt-8 max-w-lg">
+            <NewsletterForm tone="inverse" />
           </div>
         </div>
 
-        <OrnamentDivider tone="light" className="my-12" />
-
-        <div className="grid gap-10 text-sm sm:grid-cols-3">
-          <div className="flex gap-3">
-            <Monogram className="h-12 w-10 shrink-0" />
-            <div>
-              <p className="font-display tracking-wider">Kaplica Matki Bożej Gietrzwałdzkiej</p>
-              <p className="mt-1 text-sky/75">
-                {parish.name}
-                <br />
-                {parish.place}
-              </p>
-            </div>
-          </div>
-          <nav aria-label="Stopka" className="flex flex-col gap-2">
+        <div className="grid gap-10 sm:grid-cols-2 lg:col-span-5 lg:col-start-8">
+          <nav aria-label="Stopka" className="flex flex-col gap-3 text-[0.9375rem]">
+            <p className="eyebrow text-linen/50!">Strona</p>
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} className="text-sky/85 hover:text-gold-light">
-                {item.label}
+              <Link key={item.href} href={item.href} className="w-fit text-linen/85 hover:text-linen">
+                <span className="link-draw pb-0.5">{item.label}</span>
               </Link>
             ))}
-            <Link href="/wplac" className="text-sky/85 hover:text-gold-light">
-              Wpłać datek
+            <Link href="/wplac" className="w-fit text-linen/85 hover:text-linen">
+              <span className="link-draw pb-0.5">Wpłać datek</span>
             </Link>
           </nav>
-          <div className="flex flex-col gap-2">
-            <a href={parish.url} target="_blank" rel="noreferrer" className="text-sky/85 hover:text-gold-light">
-              Strona parafii ↗
+          <div className="flex flex-col gap-3 text-[0.9375rem]">
+            <p className="eyebrow text-linen/50!">Parafia</p>
+            <p className="text-linen/85">
+              {parish.name}
+              <br />
+              {parish.place}
+            </p>
+            <a href={parish.url} target="_blank" rel="noreferrer" className="w-fit text-linen/85 hover:text-linen">
+              <span className="link-draw pb-0.5">parafiamorasko.pl ↗</span>
             </a>
-            <Link href="/panel" className="text-sky/85 hover:text-gold-light">
-              Panel administratora (podgląd)
+            <Link href="/panel" className="w-fit text-linen/85 hover:text-linen">
+              <span className="link-draw pb-0.5">Panel administratora (podgląd)</span>
             </Link>
-            <p className="mt-2 text-sky/60">„Życzę sobie, abyście codziennie odmawiali różaniec” — Gietrzwałd 1877</p>
           </div>
+        </div>
+      </div>
+
+      <div className="border-t border-line-inverse">
+        <div className="container-page flex flex-col gap-4 py-8 text-[0.8125rem] text-linen/55 lg:flex-row lg:items-end lg:justify-between">
+          <Wordmark inverse className="shrink-0" />
+          <p className="max-w-3xl lg:text-right">
+            Zdjęcia z Wikimedia Commons:{" "}
+            {photoCredits.map((c, i) => (
+              <span key={c.author}>
+                <a href={c.url} target="_blank" rel="noreferrer" className="underline-offset-2 hover:text-linen hover:underline">
+                  {c.author}
+                </a>{" "}
+                ({c.license}){i < photoCredits.length - 1 ? ", " : ". "}
+              </span>
+            ))}
+            Obraz Matki Bożej Gietrzwałdzkiej z bazyliki w Gietrzwałdzie. Kapliczka na zdjęciach to kapliczka MB
+            Swarzewskiej w Wejherowie, pokazana poglądowo.
+          </p>
         </div>
       </div>
     </footer>

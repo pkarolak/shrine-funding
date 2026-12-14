@@ -24,10 +24,10 @@ function CopyRow({ label, value, display }: { label: string; value: string; disp
     }
   };
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-gold/20 py-3 last:border-0">
+    <div className="flex items-center justify-between gap-3 border-b border-line py-3.5 last:border-0">
       <div className="min-w-0">
-        <p className="text-xs tracking-wider text-muted-foreground uppercase">{label}</p>
-        <p className="font-medium break-words text-ink">{display ?? value}</p>
+        <p className="text-[0.8125rem] text-muted-ink">{label}</p>
+        <p className="break-words text-ink">{display ?? value}</p>
       </div>
       <Button variant="ghost" size="icon-lg" onClick={copy} aria-label={`Kopiuj ${label.toLowerCase()}`}>
         <CopyIcon />
@@ -44,7 +44,7 @@ export function TransferDetails({ amount, title }: { amount: number; title: stri
     QRCode.toDataURL(zbpPayload(amount, title), {
       margin: 1,
       width: 320,
-      color: { dark: "#0f1e3d", light: "#fffcf5" },
+      color: { dark: "#1d2530", light: "#f8f7f3" },
     }).then((url) => active && setQr(url));
     return () => {
       active = false;
@@ -59,19 +59,19 @@ export function TransferDetails({ amount, title }: { amount: number; title: stri
         <CopyRow label="Kwota" value={String(amount)} display={formatPLN(amount)} />
         <CopyRow label="Tytuł przelewu" value={title} />
       </div>
-      <div className="flex flex-col items-center justify-start gap-2 rounded-lg border border-gold/30 bg-ivory p-4">
+      <div className="flex flex-col items-center justify-start gap-2 rounded-xl border border-line bg-card p-4">
         {qr ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={qr} alt="Kod QR do przelewu" className="size-40" />
         ) : (
-          <div className="size-40 animate-pulse rounded bg-muted" />
+          <div className="size-40 animate-pulse rounded bg-surface" />
         )}
-        <p className="max-w-40 text-center text-xs text-muted-foreground">
+        <p className="max-w-40 text-center text-xs text-muted-ink">
           Zeskanuj w aplikacji banku — dane wypełnią się same
         </p>
       </div>
-      <p className="text-sm text-muted-foreground sm:col-span-2">
-        Numer konta w wersji pokazowej jest fikcyjny. Docelowo podamy rachunek parafii przeznaczony na budowę.
+      <p className="text-sm text-muted-ink sm:col-span-2">
+        Numer konta w wersji pokazowej jest fikcyjny. Docelowo podamy rachunek parafii przeznaczony na kapliczkę.
       </p>
     </div>
   );

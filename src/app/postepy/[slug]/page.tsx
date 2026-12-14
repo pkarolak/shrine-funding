@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeftIcon } from "lucide-react";
 
-import { OrnamentDivider } from "@/components/ornaments";
-import { buttonVariants } from "@/components/ui/button";
+import { Cta } from "@/components/cta";
 import { formatDate, posts } from "@/lib/data";
-import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -21,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/postepy/[slug]">)
 
 export default function PostPage({ params }: PageProps<"/postepy/[slug]">) {
   return (
-    <Suspense fallback={<div className="h-[60vh] animate-pulse stained-glass opacity-60" />}>
+    <Suspense fallback={<div className="h-[60vh] animate-pulse bg-surface/60" />}>
       <PostDetails params={params} />
     </Suspense>
   );
@@ -33,43 +32,36 @@ async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
   if (!post) notFound();
 
   return (
-    <article>
-      <header className="stained-glass py-14 text-ivory">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <Link href="/postepy" className="inline-flex items-center gap-2 text-sm text-gold-light hover:underline">
-            <ArrowLeftIcon className="size-4" /> Kronika budowy
-          </Link>
-          <p className="mt-6 font-display text-xs tracking-[0.25em] text-gold-light uppercase">
+    <article className="pt-10 pb-24 lg:pt-14 lg:pb-32">
+      <div className="container-page">
+        <Link href="/postepy" className="group inline-flex items-center gap-2 text-[0.9375rem] text-muted-ink hover:text-ink">
+          <ArrowLeftIcon className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
+          <span className="link-draw pb-0.5">Wszystkie wpisy</span>
+        </Link>
+        <header className="mx-auto mt-10 max-w-3xl animate-enter">
+          <p className="eyebrow">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {post.milestone && ` · ${post.milestone}`}
           </p>
-          <h1 className="mt-2 text-3xl sm:text-5xl">{post.title}</h1>
+          <h1 className="mt-6 font-display text-[2.5rem] leading-[1.04] tracking-[-0.02em] text-ink sm:text-[3.5rem]">
+            {post.title}
+          </h1>
+        </header>
+        <div className="relative mx-auto mt-12 aspect-[16/9] max-w-5xl overflow-hidden rounded-xl bg-surface">
+          <Image src={post.image} alt={post.imageAlt} fill priority sizes="(min-width: 1024px) 64rem, 92vw" className="object-cover" />
         </div>
-      </header>
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <div className="space-y-5 text-xl leading-relaxed text-ink/90">
+        <div className="mx-auto mt-12 max-w-2xl space-y-5 text-[1.1875rem] leading-[1.7] text-ink-soft">
           {post.body.map((p, i) => (
-            <p
-              key={i}
-              className={cn(
-                i === 0 &&
-                  "first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-brick",
-              )}
-            >
-              {p}
-            </p>
+            <p key={i}>{p}</p>
           ))}
         </div>
-        <OrnamentDivider className="my-12" />
-        <div className="rounded-lg border border-gold/40 bg-card p-6 text-center">
-          <p className="font-display text-xl text-lapis-deep">Pomóż nam dojść do kolejnego etapu</p>
-          <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/wplac" className={cn(buttonVariants({ variant: "gold", size: "xl" }), "font-display uppercase")}>
-              Wpłać datek
-            </Link>
-            <Link href="/cegielki" className={cn(buttonVariants({ variant: "outline", size: "xl" }), "font-display uppercase")}>
-              Kup cegiełkę
-            </Link>
+        <div className="mx-auto mt-16 max-w-2xl border-t border-line pt-10">
+          <p className="font-display text-[1.75rem] leading-tight text-ink">Pomóż nam dojść do kolejnego kroku</p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Cta href="/wplac">Wpłać datek</Cta>
+            <Cta href="/talenty" variant="outline">
+              Podziel się talentem
+            </Cta>
           </div>
         </div>
       </div>

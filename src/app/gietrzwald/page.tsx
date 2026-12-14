@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 
-import { OrnamentDivider, RoseWindow, SectionHeading, StarCrown } from "@/components/ornaments";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Cta } from "@/components/cta";
 
 export const metadata: Metadata = {
-  title: "Gietrzwałd 1877 — historia objawień",
-  description: "Historia objawień Matki Bożej w Gietrzwałdzie w 1877 roku.",
+  title: "Gietrzwałd 1877: historia objawień",
+  description: "Historia objawień Matki Bożej w Gietrzwałdzie w 1877 roku, jedynych objawień maryjnych w Polsce uznanych przez Kościół.",
 };
 
 const timeline = [
@@ -17,9 +15,9 @@ const timeline = [
     text: "Trzynastoletnia Justyna Szafryńska wraca z egzaminu przed Pierwszą Komunią. Przy kościele, na klonie, widzi jasną postać. Następnego dnia Pannę widzi także dwunastoletnia Barbara Samulowska.",
   },
   {
-    date: "lato 1877",
+    date: "Lato 1877",
     title: "„Jestem Najświętsza Panna Maryja Niepokalanie Poczęta”",
-    text: "Na pytanie dziewcząt Pani przedstawia się i prosi: „Życzę sobie, abyście codziennie odmawiali różaniec”. Mówi po polsku — w języku, którego zaborca zakazywał w szkołach i urzędach.",
+    text: "Na pytanie dziewcząt Pani przedstawia się i prosi o codzienny różaniec. Mówi po polsku, w języku, którego zaborca zakazywał w szkołach i urzędach.",
   },
   {
     date: "8 września 1877",
@@ -29,7 +27,7 @@ const timeline = [
   {
     date: "16 września 1877",
     title: "Ostatnie objawienie",
-    text: "Po blisko trzech miesiącach i około 160 objawieniach Maryja żegna się z widzącymi. Do Gietrzwałdu przybyły w tym czasie setki tysięcy ludzi — Polaków i Niemców, katolików z Warmii, Mazur i dalekich stron.",
+    text: "Po blisko trzech miesiącach i około 160 objawieniach Maryja żegna się z widzącymi. Do Gietrzwałdu przybyły w tym czasie setki tysięcy ludzi z Warmii, Mazur i dalekich stron.",
   },
   {
     date: "1967",
@@ -39,78 +37,99 @@ const timeline = [
   {
     date: "2 września 1977",
     title: "Uznanie przez Kościół",
-    text: "W setną rocznicę biskup warmiński Józef Drzazga oficjalnie zatwierdza kult objawień. To jedyne objawienia maryjne w Polsce uznane przez Kościół.",
+    text: "W setną rocznicę biskup warmiński Józef Drzazga zatwierdza kult objawień. To jedyne objawienia maryjne w Polsce uznane przez Kościół.",
   },
   {
     date: "2027",
     title: "150-lecie objawień",
-    text: "Jubileusz chcemy uczcić kaplicą na Morasku — cząstką Gietrzwałdu w Poznaniu.",
+    text: "Jubileusz chcemy uczcić przydrożną kapliczką z kopią obrazu na Morasku: cząstką Gietrzwałdu w Poznaniu.",
   },
 ];
 
 export default function GietrzwaldPage() {
   return (
     <>
-      <section className="relative overflow-hidden stained-glass py-20 text-ivory">
-        <div className="absolute inset-0 tracery-bg-light opacity-60" aria-hidden="true" />
-        <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 text-center sm:px-6">
-          <div className="relative">
-            <StarCrown className="absolute -inset-8 text-gold-light/70" />
-            <RoseWindow className="size-40 animate-glow sm:size-48" />
+      <section className="pt-10 pb-20 sm:pt-14 lg:pt-16 lg:pb-28">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-0">
+          <div className="animate-enter lg:col-span-5">
+            <p className="eyebrow">Warmia · 27 czerwca – 16 września 1877</p>
+            <h1 className="mt-6 font-display text-[2.5rem] leading-[1.02] tracking-[-0.02em] text-ink sm:text-[3.5rem] xl:text-[4.5rem]">
+              Objawienia <span className="text-muted-ink italic">w Gietrzwałdzie</span>
+            </h1>
+            <p className="mt-7 max-w-[34rem] text-lg text-ink-soft">
+              Latem 1877 roku, w czasie zaborów i Kulturkampfu, Matka Boża przemówiła po polsku do dwóch warmińskich
+              dziewczynek. To jedyne objawienia maryjne w Polsce uznane przez Kościół.
+            </p>
           </div>
-          <p className="mt-10 font-display text-xs tracking-[0.3em] text-gold-light uppercase">Warmia · 1877</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl">Objawienia w Gietrzwałdzie</h1>
-          <p className="mt-6 max-w-2xl text-lg text-sky/90 sm:text-xl">
-            Latem 1877 roku, w czasie zaborów i Kulturkampfu, Matka Boża przemówiła do dwóch warmińskich dziewczynek
-            po polsku. Jej prośba o codzienny różaniec jest aktualna do dziś.
-          </p>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface lg:col-span-6 lg:col-start-7">
+            <Image
+              src="/images/bazylika-zewnatrz.webp"
+              alt="Ceglana neogotycka bazylika Narodzenia NMP w Gietrzwałdzie"
+              fill
+              priority
+              sizes="(min-width: 1024px) 46vw, 92vw"
+              className="animate-develop object-cover"
+            />
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-        <p className="text-xl leading-relaxed first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-brick">
-          Gietrzwałd to niewielka wieś pod Olsztynem. Jej gotycki kościół Narodzenia Najświętszej Maryi Panny,
-          rozbudowany w XIX wieku w duchu neogotyku i wypełniony renesansowym i barokowym wyposażeniem, od wieków
-          gromadził Warmiaków na modlitwie. W 1877 roku stał się miejscem, o którym usłyszała cała Europa.
-        </p>
-
-        <OrnamentDivider className="my-14" />
-
-        <ol className="relative space-y-10 border-l-2 border-gold/40 pl-8 sm:pl-10">
-          {timeline.map((item, i) => (
-            <li key={item.date} className="relative">
-              <span className="absolute top-1 -left-[2.65rem] flex size-8 items-center justify-center rounded-full border-2 border-gold bg-lapis font-display text-xs text-gold-light sm:-left-[3.15rem]">
-                {i + 1}
-              </span>
-              <p className="font-display text-sm tracking-[0.2em] text-gold-deep uppercase">{item.date}</p>
-              <h2 className="mt-1 text-2xl text-lapis-deep">{item.title}</h2>
-              <p className="mt-2 text-lg text-ink/85">{item.text}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="bg-surface py-24 lg:py-32">
+        <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-0">
+          <div className="lg:col-span-4">
+            <p className="eyebrow">Kalendarium</p>
+            <h2 className="mt-5 font-display text-[2.5rem] leading-[1.04] tracking-[-0.015em] text-ink sm:text-[3.5rem]">
+              Sto pięćdziesiąt lat <span className="text-muted-ink italic">w siedmiu datach</span>
+            </h2>
+            <p className="mt-6 max-w-sm text-ink-soft">
+              Gietrzwałd to niewielka wieś pod Olsztynem. Jej gotycki kościół, rozbudowany w XIX wieku w duchu neogotyku,
+              w 1877 roku stał się miejscem, o którym usłyszała cała Europa.
+            </p>
+          </div>
+          <ol className="lg:col-span-7 lg:col-start-6">
+            {timeline.map((item) => (
+              <li key={item.date} className="grid gap-2 border-t border-line py-8 sm:grid-cols-[11rem_1fr] sm:gap-8">
+                <p className="font-display text-[1.5rem] leading-tight text-muted-ink italic">{item.date}</p>
+                <div>
+                  <h3 className="text-[1.3125rem] leading-snug font-medium tracking-[-0.01em] text-ink">{item.title}</h3>
+                  <p className="mt-2 text-ink-soft">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <section className="bg-lapis-deep py-20 text-ivory tracery-bg-light">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <SectionHeading eyebrow="Orędzie" title="Różaniec — prośba Matki Bożej" tone="light" />
-          <blockquote className="font-quote text-3xl leading-snug text-ivory italic sm:text-4xl">
-            „Życzę sobie, abyście codziennie odmawiali różaniec.”
-          </blockquote>
-          <p className="mt-6 text-lg text-sky/85">
-            Nasza kaplica ma być miejscem, gdzie to wezwanie będzie żywe: na wspólny różaniec, cichą adorację i
-            modlitwę w intencjach, które zapisujecie na cegiełkach.
-          </p>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/cegielki" className={cn(buttonVariants({ variant: "gold", size: "xl" }), "font-display uppercase")}>
-              Dodaj cegiełkę z intencją
-            </Link>
-            <Link href="/wplac" className={cn(buttonVariants({ variant: "outline-light", size: "xl" }), "font-display uppercase")}>
-              Wpłać datek
-            </Link>
+      <section className="py-24 lg:py-32">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-0">
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-xl lg:col-span-5">
+            <Image
+              src="/images/bazylika-sklepienie.webp"
+              alt="Neogotyckie sklepienie bazyliki w Gietrzwałdzie z polichromią Matki Bożej z Dzieciątkiem"
+              fill
+              sizes="(min-width: 1024px) 40vw, 92vw"
+              className="object-cover object-[50%_45%] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
           </div>
-          <p className="mt-10 text-sm text-sky/60">
-            Tekst roboczy na potrzeby wersji pokazowej — do weryfikacji przez duszpasterzy.
-          </p>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="eyebrow">Orędzie</p>
+            <p className="mt-6 font-display text-[2.5rem] leading-[1.08] tracking-[-0.015em] text-ink italic sm:text-[3.5rem]">
+              „Życzę sobie, abyście codziennie odmawiali różaniec.”
+            </p>
+            <p className="mt-8 max-w-xl text-lg text-ink-soft">
+              Nasza kapliczka ma być miejscem, gdzie to wezwanie będzie żywe: na wspólny różaniec w maju i październiku,
+              na krótką modlitwę w drodze i na intencje, które przyniesiemy Matce Bożej.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Cta href="/wplac">Wpłać datek</Cta>
+              <Cta href="/talenty" variant="outline">
+                Podziel się talentem
+              </Cta>
+            </div>
+            <p className="mt-10 text-sm text-muted-ink">
+              Tekst roboczy na potrzeby wersji pokazowej, do weryfikacji przez duszpasterzy.
+            </p>
+          </div>
         </div>
       </section>
     </>

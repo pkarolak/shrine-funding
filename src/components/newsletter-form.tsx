@@ -1,49 +1,42 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2Icon, MailIcon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export function NewsletterForm({ tone = "default" }: { tone?: "default" | "inverse" }) {
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const inverse = tone === "inverse";
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setError("Podaj poprawny adres e-mail.");
-      return;
-    }
-    if (!consent) {
-      setError("Zaznacz zgodę, abyśmy mogli wysyłać wiadomości.");
-      return;
-    }
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setError("Podaj poprawny adres e-mail.");
+    if (!consent) return setError("Zaznacz zgodę, abyśmy mogli wysyłać wiadomości.");
     setError(null);
     setDone(true);
   };
-
-  const light = tone === "light";
 
   if (done) {
     return (
       <div
         role="status"
         className={cn(
-          "flex items-start gap-3 rounded-lg border p-4",
-          light ? "border-gold-light/40 bg-ivory/5 text-ivory" : "border-gold/40 bg-ivory text-ink",
+          "flex items-start gap-3 rounded-xl border p-5",
+          inverse ? "border-line-inverse text-linen" : "border-line bg-card",
         )}
       >
-        <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-gold" />
+        <CheckIcon className="mt-1 size-5 shrink-0" />
         <p>
-          Dziękujemy! Na adres <strong>{email}</strong> wysłaliśmy link potwierdzający zapis.
-          <span className={cn("mt-1 block text-sm", light ? "text-sky/70" : "text-muted-foreground")}>
-            (W wersji pokazowej wiadomość nie jest wysyłana.)
+          Dziękujemy! Na adres <strong className="font-medium">{email}</strong> wysłaliśmy link potwierdzający zapis.
+          <span className={cn("mt-1 block text-sm", inverse ? "text-linen/60" : "text-muted-ink")}>
+            W wersji pokazowej wiadomość nie jest wysyłana.
           </span>
         </p>
       </div>
@@ -51,44 +44,39 @@ export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-3">
-      <div className="flex flex-col gap-2 sm:flex-row">
+    <form onSubmit={onSubmit} noValidate className="space-y-4">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <label htmlFor={`nl-${tone}`} className="sr-only">
           Adres e-mail
         </label>
-        <div className="relative flex-1">
-          <MailIcon className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-gold" />
-          <Input
-            id={`nl-${tone}`}
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            placeholder="twoj@email.pl"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={!!error}
-            className={cn(
-              "h-12 pl-10 text-base",
-              light ? "border-gold-light/40 bg-ivory/10 text-ivory placeholder:text-sky/50" : "bg-ivory",
-            )}
-          />
-        </div>
-        <Button type="submit" variant="gold" size="xl" className="font-display uppercase">
+        <Input
+          id={`nl-${tone}`}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          placeholder="twoj@email.pl"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          aria-invalid={!!error}
+          className={cn(
+            "h-12 flex-1 rounded-full px-5 text-base",
+            inverse ? "border-line-inverse bg-transparent text-linen placeholder:text-linen/40" : "bg-card",
+          )}
+        />
+        <Button type="submit" variant={inverse ? "inverse" : "default"} size="xl">
           Zapisz się
         </Button>
       </div>
-      <label className={cn("flex items-start gap-3 text-sm", light ? "text-sky/85" : "text-muted-foreground")}>
+      <label className={cn("flex items-start gap-3 text-sm", inverse ? "text-linen/70" : "text-muted-ink")}>
         <Checkbox
           checked={consent}
           onCheckedChange={(v) => setConsent(v === true)}
-          className={cn("mt-0.5", light && "border-gold-light/60")}
+          className={cn("mt-0.5", inverse && "border-linen/40")}
         />
-        <span>
-          Chcę otrzymywać informacje o postępach budowy i prośby o wsparcie. Mogę wypisać się w każdej chwili.
-        </span>
+        <span>Chcę dostawać wieści o kapliczce i prośby o wsparcie. Mogę wypisać się w każdej chwili.</span>
       </label>
       {error && (
-        <p role="alert" className={cn("text-sm", light ? "text-gold-light" : "text-brick")}>
+        <p role="alert" className={cn("text-sm", inverse ? "text-[#f0b8ad]" : "text-destructive")}>
           {error}
         </p>
       )}
