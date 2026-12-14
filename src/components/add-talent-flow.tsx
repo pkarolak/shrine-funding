@@ -23,7 +23,7 @@ function LoginCard() {
     return (
       <div className="rounded-sm border border-line bg-card p-8 text-center">
         <MailCheckIcon className="mx-auto size-8 text-muted-ink" strokeWidth={1.5} />
-        <p className="mt-4 font-light text-[1.75rem] text-ink">Sprawdź skrzynkę</p>
+        <p className="mt-4 font-medium text-[1.75rem] text-ink">Sprawdź skrzynkę</p>
         <p className="mt-2 text-muted-ink">
           Wysłaliśmy link logowania na <strong>{email}</strong>. Bez haseł — wystarczy kliknąć.
         </p>
@@ -51,7 +51,7 @@ function LoginCard() {
       className="space-y-5 rounded-sm border border-line bg-card p-6 sm:p-8"
     >
       <div>
-        <p className="font-light text-[1.75rem] leading-tight text-ink">Zaloguj się, aby dodać talent</p>
+        <p className="font-medium text-[1.75rem] leading-tight text-ink">Zaloguj się, aby dodać talent</p>
         <p className="mt-1 text-muted-ink">
           Logowanie pozwala nam wiedzieć, kto stoi za ofertą, i chroni przed spamem. Twoje dane kontaktowe nie będą
           publiczne.
@@ -185,7 +185,7 @@ export function AddTalentFlow() {
 
       {mine.length > 0 && (
         <div>
-          <h2 className="font-light text-[1.75rem] text-ink">Moje zgłoszenia</h2>
+          <h2 className="font-medium text-[1.75rem] text-ink">Moje zgłoszenia</h2>
           <ul className="mt-3 divide-y divide-line rounded-sm border border-line bg-card">
             {mine.map((t) => (
               <li key={t.code} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">

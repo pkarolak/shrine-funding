@@ -10,8 +10,8 @@ export function SiteFooter() {
       <div className="bg-paper">
         <div className="container-page flex flex-col items-center py-16 text-center">
           <Mark className="w-28" />
-          <p className="mt-4 font-serif text-[1.375rem] font-semibold tracking-[0.04em] text-ink">Kapliczka Gietrzwałdzka</p>
-          <p className="mt-1 font-serif text-xs font-bold tracking-[0.26em] text-clay uppercase [font-variant-numeric:lining-nums]">
+          <p className="mt-4 font-heading text-[1.25rem] font-semibold tracking-[-0.02em] text-ink">Kapliczka Gietrzwałdzka</p>
+          <p className="mt-1 text-[0.6875rem] font-semibold tracking-[0.14em] text-clay uppercase">
             Morasko · 1877–2027
           </p>
           <nav aria-label="Stopka" className="mt-10 w-full max-w-xs text-[1rem]">

@@ -66,7 +66,7 @@ export function TalentsCatalog() {
       ) : (
         <div className="mt-10 flex flex-col items-center rounded-sm border border-dashed border-line-strong px-6 py-16 text-center">
           <SearchXIcon className="size-8 text-muted-ink" strokeWidth={1.5} />
-          <p className="mt-4 font-light text-[1.75rem] text-ink">Nie ma jeszcze takiego talentu</p>
+          <p className="mt-4 font-medium text-[1.75rem] text-ink">Nie ma jeszcze takiego talentu</p>
           <p className="mt-2 max-w-md text-muted-ink">
             Może to Ty masz umiejętność, której szukasz? Zgłoś ją — po akceptacji pojawi się w katalogu.
           </p>

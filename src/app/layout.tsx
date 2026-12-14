@@ -1,22 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Figtree } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600", "700"],
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -34,9 +31,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className={`${figtree.variable} ${cormorant.variable} h-full antialiased`}>
+    <html lang="pl" className={`${inter.variable} ${interTight.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <div className="bg-royal-deep px-4 py-2 text-center text-[0.8125rem] tracking-[0.02em] text-gilt-light/85">
+        <div className="bg-royal-deep px-4 py-2 text-center text-[0.8125rem] text-gilt-light/85">
           Wersja pokazowa: kwoty, talenty i wpisy są przykładowe, a formularze niczego nie wysyłają.
         </div>
         <SiteHeader />

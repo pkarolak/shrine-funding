@@ -44,7 +44,7 @@ async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {post.milestone && ` · ${post.milestone}`}
           </p>
-          <h1 className="mt-6 font-light text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
+          <h1 className="mt-6 font-medium text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
             {post.title}
           </h1>
         </header>
@@ -57,7 +57,7 @@ async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
           ))}
         </div>
         <div className="mx-auto mt-16 max-w-2xl border-t border-line pt-10">
-          <p className="font-light text-[1.75rem] leading-tight text-ink">Pomóż nam dojść do kolejnego kroku</p>
+          <p className="font-medium text-[1.75rem] leading-tight text-ink">Pomóż nam dojść do kolejnego kroku</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Cta href="/wplac">Wpłać datek</Cta>
             <Cta href="/talenty" variant="outline">

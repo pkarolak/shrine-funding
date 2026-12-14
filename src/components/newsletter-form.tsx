@@ -97,7 +97,7 @@ export function ProgressSignup({ tone = "default", className }: { tone?: "defaul
     >
       <div>
         <p className={cn("eyebrow", inverse && "text-gilt-light!")}>Wieści o postępach · raz w miesiącu</p>
-        <h2 className={cn("mt-4 text-[2rem] leading-[1.1] font-light sm:text-[2.5rem]", inverse ? "text-paper" : "text-ink")}>
+        <h2 className={cn("mt-4 text-[2rem] leading-[1.1] font-medium sm:text-[2.5rem]", inverse ? "text-paper" : "text-ink")}>
           Chcesz wiedzieć, <span className={cn("script text-[1.3em]", inverse ? "text-gilt-light" : "text-clay")}>co dalej?</span>
         </h2>
         <p className={cn("mt-4 max-w-md", inverse ? "text-paper/75" : "text-ink-soft")}>

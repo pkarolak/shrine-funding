@@ -29,7 +29,7 @@ export function PageIntro({
       />
       <div className="container-page animate-enter xl:pr-[calc(24vw-max(0px,(100vw-80rem)/2)+1.5rem)]">
         <p className="eyebrow text-gilt-light!">{eyebrow}</p>
-        <h1 className="mt-5 max-w-4xl text-[2.5rem] leading-[1.08] font-light sm:text-[3.5rem] xl:text-[4rem]">
+        <h1 className="mt-5 max-w-4xl text-[2.5rem] leading-[1.08] font-medium sm:text-[3.5rem] xl:text-[4rem]">
           {title}
           {accent && <span className="script mt-1 block text-[3.75rem] text-gilt-light sm:text-[5rem]">{accent}</span>}
         </h1>

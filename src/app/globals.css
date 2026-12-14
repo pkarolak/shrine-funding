@@ -8,11 +8,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-figtree);
-  --font-heading: var(--font-cormorant);
-  --font-display: var(--font-cormorant);
-  --font-serif: var(--font-cormorant);
-  --font-script: var(--font-cormorant);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter-tight);
+  --font-display: var(--font-inter-tight);
+  --font-serif: var(--font-inter-tight);
+  --font-script: var(--font-inter-tight);
 
   --color-paper: #f4efe6;
   --color-paper-light: #faf7f1;
@@ -93,16 +93,16 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.65;
+    letter-spacing: -0.006em;
   }
   h1,
   h2,
   h3 {
     text-wrap: balance;
-    font-family: var(--font-cormorant);
-    font-size-adjust: 0.47;
-    letter-spacing: -0.005em;
+    font-family: var(--font-inter-tight);
+    letter-spacing: -0.035em;
   }
   p {
     text-wrap: pretty;
@@ -140,26 +140,14 @@
   }
 }
 
-/* spaced serif small caps, the site's voice for labels */
 @utility eyebrow {
-  font-family: var(--font-cormorant);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: 0.28em;
+  font-family: var(--font-inter);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-clay);
   line-height: 1.5;
-  font-variant-numeric: lining-nums;
-  &::before {
-    content: "";
-    display: inline-block;
-    width: 0.8em;
-    height: 0.8em;
-    margin-right: 0.85em;
-    vertical-align: -0.05em;
-    background: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpolygon points='10.0,0.0 11.4,6.7 17.1,2.9 13.3,8.6 20.0,10.0 13.3,11.4 17.1,17.1 11.4,13.3 10.0,20.0 8.6,13.3 2.9,17.1 6.7,11.4 0.0,10.0 6.7,8.6 2.9,2.9 8.6,6.7'/%3E%3C/svg%3E") center / contain no-repeat;
-  }
 }
 
 /* painted vault textures: gilded stars on ultramarine plaster, or on ivory lime plaster.
@@ -189,12 +177,12 @@
   }
 }
 
+/* accent words inside headings; sizes in markup are tuned for this x-height */
 @utility script {
-  font-family: var(--font-cormorant);
-  font-style: italic;
-  font-weight: 500;
+  font-family: var(--font-inter-tight);
+  font-style: normal;
   font-size-adjust: 0.36;
-  letter-spacing: 0;
+  letter-spacing: -0.035em;
   line-height: 0.95;
 }
 

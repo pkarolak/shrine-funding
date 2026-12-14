@@ -42,4 +42,4 @@ Inne polecenia: `npm run build` (build produkcyjny), `npm run lint`.
 ## Technologia
 
 Next.js 16 (App Router, TypeScript), Tailwind CSS 4, shadcn/ui (Base UI), lucide-react, qrcode.
-Kroje: Cormorant Garamond (nagłówki, kursywne akcenty, kapitaliki) i Figtree (tekst), przez `next/font`. Styl „królewski”: kość słoniowa, królewski granat i antyczne złoto, wzór ośmioramiennych gwiazd (`stars`, `stars-light` w `globals.css`), monogram maryjny i logo w `src/components/brand.tsx`, ryciny w `public/images/ryciny/`.
+Kroje: Inter Tight (nagłówki i akcenty) i Inter (tekst), przez `next/font`. Kolory: kość słoniowa, królewski granat i antyczne złoto. Malowane sklepienie z gwiazdami (`stars`, `stars-light` w `globals.css`) służy tylko jako dekoracja, nigdy pod tekstem. Znak (kapliczka z sylwetką Matki Bożej Gietrzwałdzkiej) i logo są w `src/components/brand.tsx`, ryciny w `public/images/ryciny/`.

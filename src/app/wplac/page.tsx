@@ -31,7 +31,7 @@ export default function DonatePage() {
           </div>
           <aside className="h-fit rounded-sm border border-line bg-card p-6 lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9">
             <CampaignProgress />
-            <p className="mt-6 border-t border-line pt-5 font-serif text-[1.5rem] leading-snug font-medium text-ink italic">
+            <p className="mt-6 border-t border-line pt-5 font-serif text-[1.5rem] leading-snug font-medium text-ink">
               Bóg zapłać! Wszystkich darczyńców polecamy Matce Bożej w comiesięcznej Mszy Świętej.
             </p>
           </aside>

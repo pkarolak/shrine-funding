@@ -61,10 +61,10 @@ export function Logo({ className, inverse = false }: { className?: string; inver
     <span className={cn("flex items-center gap-3", className)}>
       <Mark className="-my-1 w-11 shrink-0" />
       <span className="flex flex-col leading-none">
-        <span className={cn("font-serif text-[1.1875rem] font-semibold tracking-[0.04em]", inverse ? "text-paper" : "text-ink")}>
+        <span className={cn("font-heading text-[1.0625rem] font-semibold tracking-[-0.02em]", inverse ? "text-paper" : "text-ink")}>
           Kapliczka Gietrzwałdzka
         </span>
-        <span className={cn("mt-1.5 font-serif text-[0.6875rem] font-bold tracking-[0.26em] uppercase [font-variant-numeric:lining-nums]", inverse ? "text-clay-light" : "text-clay")}>
+        <span className={cn("mt-1 text-[0.625rem] font-semibold tracking-[0.14em] uppercase", inverse ? "text-clay-light" : "text-clay")}>
           Morasko · 1877–2027
         </span>
       </span>

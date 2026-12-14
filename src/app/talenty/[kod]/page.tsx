@@ -53,7 +53,7 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
                 <Icon className="size-4" strokeWidth={1.5} aria-hidden="true" />
                 {talent.category} · {talent.code}
               </p>
-              <h1 className="mt-6 font-light text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
+              <h1 className="mt-6 font-medium text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
                 {talent.title}
               </h1>
               <div className="mt-8 max-w-2xl space-y-4 text-lg text-ink-soft">
@@ -72,7 +72,7 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
             </div>
             <aside className="h-fit rounded-sm border border-line bg-card p-6 sm:p-8 lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9">
               <p className="text-[0.8125rem] text-muted-ink">Sugerowany datek</p>
-              <p className="mt-2 font-light text-[3rem] leading-none text-ink">{formatPLN(talent.suggested)}</p>
+              <p className="mt-2 font-medium text-[3rem] leading-none text-ink">{formatPLN(talent.suggested)}</p>
               <p className="mt-2 text-muted-ink">{talent.unit}</p>
               <div className="mt-8">
                 <TalentContact talent={talent} />
@@ -88,7 +88,7 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
 
       <section className="bg-sand py-20 lg:py-28">
         <div className="container-page">
-          <h2 className="font-light text-[2.25rem] leading-tight text-ink sm:text-[2.75rem]">
+          <h2 className="font-medium text-[2.25rem] leading-tight text-ink sm:text-[2.75rem]">
             Zobacz też
           </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

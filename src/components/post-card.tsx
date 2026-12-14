@@ -22,7 +22,7 @@ export function PostCard({ post }: { post: Post }) {
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         {post.milestone && <> · {post.milestone}</>}
       </p>
-      <h3 className="mt-2 font-light text-[1.75rem] leading-[1.1] text-ink">
+      <h3 className="mt-2 font-medium text-[1.75rem] leading-[1.1] text-ink">
         <span className="link-draw pb-0.5 group-hover:bg-[length:100%_1px]">{post.title}</span>
       </h3>
       <p className="mt-3 line-clamp-3 text-[0.9375rem] text-muted-ink">{post.excerpt}</p>
@@ -40,7 +40,7 @@ export function PostRow({ post }: { post: Post }) {
         <time dateTime={post.date}>{formatDate(post.date)}</time>
       </p>
       <div>
-        <h3 className="font-light text-[1.75rem] leading-[1.1] text-ink">
+        <h3 className="font-medium text-[1.75rem] leading-[1.1] text-ink">
           <span className="link-draw pb-0.5 group-hover:bg-[length:100%_1px] group-focus-visible:bg-[length:100%_1px]">{post.title}</span>
         </h3>
         <p className="mt-2 max-w-2xl text-[0.9375rem] text-muted-ink">{post.excerpt}</p>

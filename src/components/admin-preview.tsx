@@ -52,7 +52,7 @@ export function AdminPreview() {
         {stats.map((s) => (
           <div key={s.label} className="bg-card p-5">
             <dt className="text-sm text-muted-ink">{s.label}</dt>
-            <dd className="mt-1 font-light text-[2rem] leading-none text-ink tabular-nums">{s.value}</dd>
+            <dd className="mt-1 font-medium text-[2rem] leading-none text-ink tabular-nums">{s.value}</dd>
           </div>
         ))}
       </dl>

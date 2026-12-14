@@ -53,7 +53,7 @@ export default function GietrzwaldPage() {
         <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-0">
           <div className="animate-enter lg:col-span-5">
             <p className="eyebrow">Warmia · 27 czerwca – 16 września 1877</p>
-            <h1 className="mt-6 font-light text-[2.5rem] leading-[1.02] text-ink sm:text-[3.5rem] xl:text-[4.5rem]">
+            <h1 className="mt-6 font-medium text-[2.5rem] leading-[1.02] text-ink sm:text-[3.5rem] xl:text-[4.5rem]">
               Objawienia <span className="script text-[1.4em] leading-none text-clay">w Gietrzwałdzie</span>
             </h1>
             <p className="mt-7 max-w-[34rem] text-lg text-ink-soft">
@@ -78,7 +78,7 @@ export default function GietrzwaldPage() {
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-0">
           <div className="lg:col-span-4">
             <p className="eyebrow">Kalendarium</p>
-            <h2 className="mt-5 font-light text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
+            <h2 className="mt-5 font-medium text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
               Sto pięćdziesiąt lat <span className="script text-[1.4em] leading-none text-clay">w siedmiu datach</span>
             </h2>
             <p className="mt-6 max-w-sm text-ink-soft">
@@ -113,7 +113,7 @@ export default function GietrzwaldPage() {
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="eyebrow">Orędzie</p>
-            <p className="mt-6 font-serif text-[2.25rem] leading-[1.15] font-medium text-ink italic sm:text-[3rem]">
+            <p className="mt-6 font-serif text-[2.25rem] leading-[1.15] font-medium text-ink sm:text-[3rem]">
               „Życzę sobie, abyście codziennie odmawiali różaniec.”
             </p>
             <p className="mt-8 max-w-xl text-lg text-ink-soft">

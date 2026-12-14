@@ -57,7 +57,7 @@ function SectionTitle({ eyebrow, title, accent, className }: { eyebrow: string; 
   return (
     <div className={className}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-4 text-[2.25rem] leading-[1.1] font-light text-ink sm:text-[3rem]">
+      <h2 className="mt-4 text-[2.25rem] leading-[1.1] font-medium text-ink sm:text-[3rem]">
         {title}
         {accent && <span className="script mt-1 block text-[3.5rem] leading-[0.95] text-clay sm:text-[4.5rem]">{accent}</span>}
       </h2>
@@ -74,7 +74,7 @@ export default function HomePage() {
         <div className="container-page grid items-center gap-12 lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-12 lg:gap-0">
           <div className="animate-enter lg:col-span-6">
             <p className="eyebrow">150 lat objawień w Gietrzwałdzie</p>
-            <h1 className="mt-3 text-[2.5rem] leading-[1.05] font-light text-ink sm:text-[3.25rem] xl:text-[3.5rem]">
+            <h1 className="mt-3 text-[2.5rem] leading-[1.05] font-medium text-ink sm:text-[3.25rem] xl:text-[3.5rem]">
               Kapliczka Matki Bożej Gietrzwałdzkiej
               <span className="script mt-1 block text-[3.75rem] leading-[0.9] text-clay sm:text-[4.75rem] xl:text-[5rem]">
                 na Morasku
@@ -114,7 +114,7 @@ export default function HomePage() {
         <div className="container-page">
           <div className="mx-auto max-w-4xl border-t border-line pt-16 text-center">
             <p className="eyebrow">Gietrzwałd, 1877</p>
-            <p className="mt-4 font-serif text-[2rem] leading-[1.2] font-medium text-ink italic sm:text-[2.75rem]">
+            <p className="mt-4 font-serif text-[2rem] leading-[1.2] font-medium text-ink sm:text-[2.75rem]">
               „Życzę sobie, abyście codziennie odmawiali różaniec.”
             </p>
             <p className="mt-3 text-muted-ink">Słowa Matki Bożej do Justyny Szafryńskiej i Barbary Samulowskiej</p>
@@ -136,7 +136,7 @@ export default function HomePage() {
               <div className="absolute inset-x-0 bottom-0 z-[2] p-7 text-paper sm:p-10">
                 <p className="eyebrow text-clay-light!">Historia objawień</p>
                 <p className="script mt-1 text-[4rem] leading-none sm:text-[5.5rem]">Gietrzwałd</p>
-                <p className="mt-2 inline-flex items-center gap-1 font-serif text-xl italic">
+                <p className="mt-2 inline-flex items-center gap-1 font-serif text-xl">
                   Poznaj historię <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </p>
               </div>
@@ -151,7 +151,7 @@ export default function HomePage() {
                 className="w-40 transition-transform duration-500 group-hover:rotate-[-4deg]"
               />
               <p className="mt-6 text-[1.75rem] leading-tight font-semibold text-ink">Wpłać datek</p>
-              <p className="mt-1 inline-flex items-center gap-1 font-serif text-lg text-ink-soft italic">
+              <p className="mt-1 inline-flex items-center gap-1 font-serif text-lg text-ink-soft">
                 Dołóż się do kapliczki <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
               </p>
             </Link>
@@ -169,7 +169,7 @@ export default function HomePage() {
               <div className="absolute inset-0 z-[1] bg-royal-deep/50" />
               <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center p-8 text-center text-paper">
                 <p className="text-[1.75rem] leading-tight font-semibold">Podziel się talentem</p>
-                <p className="mt-1 inline-flex items-center gap-1 font-serif text-lg italic">
+                <p className="mt-1 inline-flex items-center gap-1 font-serif text-lg">
                   Zobacz giełdę talentów <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </p>
               </div>
@@ -195,8 +195,8 @@ export default function HomePage() {
               alt="Rycina: drewniana kapliczka przydrożna na słupie z obrazem Matki Bożej, ławką i dzikimi różami"
               className="mx-auto w-[85%]"
             />
-            <p className="script -mt-2 rotate-[-4deg] text-center text-[2.5rem] text-clay sm:text-[3rem]">
-              tak ją sobie wyobrażamy
+            <p className="mt-3 text-center text-sm text-muted-ink">
+              Tak ją sobie wyobrażamy
             </p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
@@ -215,7 +215,7 @@ export default function HomePage() {
               ))}
               <div className="flex items-baseline justify-between gap-6 border-t border-ink/50 pt-4">
                 <dt className="eyebrow">Razem</dt>
-                <dd className="text-[2rem] leading-none font-light text-ink tabular-nums">{formatPLN(total)}</dd>
+                <dd className="text-[2rem] leading-none font-medium text-ink tabular-nums">{formatPLN(total)}</dd>
               </div>
             </dl>
           </div>
@@ -237,7 +237,7 @@ export default function HomePage() {
                     <Image src={w.image} alt="" fill sizes="96px" className="object-cover" />
                   </div>
                   <div>
-                    <p className="script -ml-8 text-[3.25rem] whitespace-nowrap text-clay sm:-ml-10 sm:text-[3.75rem]">{w.word}</p>
+                    <p className="script text-[3.25rem] whitespace-nowrap text-clay sm:text-[3.75rem]">{w.word}</p>
                     <p className="mt-2 max-w-md text-ink-soft">{w.text}</p>
                     <Cta href={w.href} variant="outline" className="mt-5 h-11">
                       {w.action}
@@ -254,11 +254,6 @@ export default function HomePage() {
             <div className="archival absolute top-[38%] right-0 aspect-[3/4] w-[62%] shadow-[0_30px_60px_-30px_rgb(42_35_33/0.7)]">
               <Image src="/images/bazylika-oltarz-swiece.webp" alt="" fill sizes="25vw" className="object-cover" />
             </div>
-            <p className="script absolute top-[62%] left-0 rotate-[-6deg] text-[3.75rem] leading-[0.85] text-ink">
-              Bóg
-              <br />
-              <span className="pl-6">zapłać</span>
-            </p>
           </div>
         </div>
       </section>
@@ -348,7 +343,7 @@ export default function HomePage() {
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="eyebrow text-clay-light!">Jubileusz 150-lecia · lato 2027</p>
-            <h2 className="mt-5 text-[2.25rem] leading-[1.12] font-light sm:text-[3rem]">
+            <h2 className="mt-5 text-[2.25rem] leading-[1.12] font-medium sm:text-[3rem]">
               Postawmy razem kapliczkę, przy której będzie można
               <span className="script ml-2 text-[3.5rem] text-clay-light sm:text-[4.25rem]">przystanąć</span>
             </h2>

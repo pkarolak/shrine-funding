@@ -35,7 +35,7 @@ export function DonateFlow() {
       )}
 
       <fieldset>
-        <legend className="font-light text-[1.75rem] leading-tight text-ink">
+        <legend className="font-medium text-[1.75rem] leading-tight text-ink">
           <span className="script text-[1.4em] leading-none text-clay">1.</span> Wybierz kwotę
         </legend>
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -80,7 +80,7 @@ export function DonateFlow() {
       </fieldset>
 
       <div>
-        <h2 className="font-light text-[1.75rem] leading-tight text-ink">
+        <h2 className="font-medium text-[1.75rem] leading-tight text-ink">
           <span className="script text-[1.4em] leading-none text-clay">2.</span> Wybierz sposób wpłaty
         </h2>
         <Tabs defaultValue="przelew" className="mt-5">

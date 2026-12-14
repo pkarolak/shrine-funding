@@ -44,7 +44,7 @@ export function TalentContact({ talent }: { talent: Talent }) {
         {sent ? (
           <div className="space-y-4 py-2">
             <span className="flex size-11 items-center justify-center rounded-full bg-clay text-white"><CheckIcon className="size-5" /></span>
-            <DialogTitle className="font-light text-[1.75rem] font-normal text-ink">Wiadomość przekazana</DialogTitle>
+            <DialogTitle className="font-medium text-[1.75rem] text-ink">Wiadomość przekazana</DialogTitle>
             <DialogDescription className="text-base">
               {talent.author} otrzyma Twoją wiadomość e-mailem i skontaktuje się, żeby ustalić termin. Po wykonaniu
               usługi wpłać datek z kodem <strong>{talent.code}</strong> w tytule.
@@ -57,7 +57,7 @@ export function TalentContact({ talent }: { talent: Talent }) {
         ) : (
           <form onSubmit={submit} noValidate className="space-y-4">
             <DialogHeader>
-              <DialogTitle className="font-light text-[1.75rem] font-normal text-ink">Napisz do autora</DialogTitle>
+              <DialogTitle className="font-medium text-[1.75rem] text-ink">Napisz do autora</DialogTitle>
               <DialogDescription className="text-base">
                 Twoje dane trafią tylko do autora talentu „{talent.title}”.
               </DialogDescription>

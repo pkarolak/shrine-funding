@@ -37,7 +37,7 @@ export function TalentCard({ talent }: { talent: Talent }) {
         </span>
         <span className="text-xs tracking-[0.06em] text-muted-ink tabular-nums">{talent.code}</span>
       </div>
-      <h3 className="mt-5 font-light text-[1.625rem] leading-[1.12] text-ink">{talent.title}</h3>
+      <h3 className="mt-5 font-medium text-[1.625rem] leading-[1.12] text-ink">{talent.title}</h3>
       <p className="mt-3 line-clamp-3 text-[0.9375rem] text-muted-ink">{talent.summary}</p>
       <div className="mt-auto flex items-end justify-between gap-4 pt-6">
         <p className="text-sm text-muted-ink">
