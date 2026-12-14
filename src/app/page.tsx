@@ -225,7 +225,7 @@ export default function HomePage() {
       <section className="py-24 lg:py-32">
         <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-0">
           <div className="lg:col-span-6">
-            <SectionTitle eyebrow="Jak możesz pomóc" title="Dwie drogi" accent="do jednej kapliczki" />
+            <SectionTitle eyebrow="Jak możesz pomóc" title="Wiele dróg" accent="prowadzi do naszej kapliczki" />
             <p className="mt-6 max-w-lg text-ink-soft">
               Nie każdy może dać pieniądze, ale każdy ma coś, czym może się podzielić. Wybierz drogę, która jest Ci bliższa.
             </p>
