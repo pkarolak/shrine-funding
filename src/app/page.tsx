@@ -1,12 +1,13 @@
 import Image from "next/image";
 
-import { Etching, Star } from "@/components/brand";
+import { Etching } from "@/components/brand";
 import { CampaignProgress } from "@/components/campaign-progress";
 import { Cta } from "@/components/cta";
 import { Milestones } from "@/components/milestones";
 import { ProgressSignup } from "@/components/newsletter-form";
 import { PinnedChapters, type Chapter } from "@/components/pinned-chapters";
 import { PostCard } from "@/components/post-card";
+import { QuoteDay } from "@/components/quote-day";
 import { TalentsCarousel } from "@/components/talents-carousel";
 import { budget, formatPLN, posts } from "@/lib/data";
 
@@ -139,20 +140,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* quote */}
-      <section className="stars py-20 [--vault-shade:0.15] sm:py-28 lg:py-36">
-        <div className="container-page">
-          <figure className="plaque mx-auto max-w-3xl bg-paper px-6 py-12 text-center sm:px-14 sm:py-16">
-            <Star className="mx-auto size-5 text-gilt" />
-            <p className="eyebrow mt-5">Gietrzwałd, 1877</p>
-            <blockquote className="mt-5 text-[1.875rem] leading-[1.15] tracking-[-0.022em] text-ink sm:text-[2.5rem]">
-              „Życzę sobie, abyście codziennie odmawiali{" "}
-              <span className="script script-inline text-clay">różaniec</span>.”
-            </blockquote>
-            <figcaption className="mt-6 text-muted-ink">Słowa Matki Bożej do Justyny Szafryńskiej i Barbary Samulowskiej</figcaption>
-          </figure>
-        </div>
-      </section>
+      <QuoteDay />
 
       <PinnedChapters
         header={
