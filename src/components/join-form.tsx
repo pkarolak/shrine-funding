@@ -185,21 +185,21 @@ export function JoinForm() {
         </HelpOption>
 
         <HelpOption
-          name="newsletter"
-          icon={MailOpenIcon}
-          checked={checks.newsletter}
-          onChange={check("newsletter")}
-          title="Chcę dostawać wieści o postępach"
-          description="E-mail z podsumowaniem kluczowych prac wyślemy, kiedy będą kluczowe postępy, niekoniecznie raz na miesiąc. Wypiszesz się jednym kliknięciem."
-        />
-
-        <HelpOption
           name="financial"
           icon={HandCoinsIcon}
           checked={checks.financial}
           onChange={check("financial")}
           title="Pomogę finansowo"
           description="Wpłaty można już dokonać na konto parafii z dopiskiem „Na Kapliczkę Matki Bożej”."
+        />
+
+        <HelpOption
+          name="newsletter"
+          icon={MailOpenIcon}
+          checked={checks.newsletter}
+          onChange={check("newsletter")}
+          title="Chcę dostawać wieści o postępach"
+          description="E-mail z podsumowaniem kluczowych prac wyślemy, kiedy będą kluczowe postępy, niekoniecznie raz na miesiąc. Wypiszesz się jednym kliknięciem."
         />
 
         {errors.help && <FieldError id="help-error">{errors.help}</FieldError>}
