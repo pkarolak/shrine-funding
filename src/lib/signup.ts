@@ -1,7 +1,7 @@
 export const controller = {
   name: "Parafia Rzymskokatolicka pw. Ścięcia św. Jana Chrzciciela w Poznaniu",
   address: "ul. Sióstr Misjonarek 8, 61-680 Poznań",
-  email: "proboszcz@parafiamorasko.pl",
+  email: "kontakt@kapliczkamorasko.pl",
   phone: "697 002 333",
 };
 
