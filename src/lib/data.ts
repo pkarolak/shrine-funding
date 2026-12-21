@@ -263,7 +263,7 @@ export const posts: Post[] = [
       "Ogłosiliśmy zbiórkę na przydrożną kapliczkę z figurą Matki Bożej. Można wpłacić datek albo podzielić się talentem.",
     body: [
       "W niedzielę 8 listopada ogłosiliśmy zbiórkę na przydrożną kapliczkę Matki Bożej Gietrzwałdzkiej na Morasku.",
-      "Chcemy, żeby kapliczka stanęła na jubileusz 150-lecia objawień, który przypada latem 2027 roku. Potrzebujemy około 45\u00a0000\u00a0zł: na figurę Matki Bożej, samą kapliczkę, oświetlenie i zieleń wokół.",
+      "Chcemy poświęcić kapliczkę 9 maja 2027 roku, w roku jubileuszu 150-lecia objawień. Potrzebujemy około 45\u00a0000\u00a0zł: na figurę Matki Bożej, samą kapliczkę, oświetlenie i zieleń wokół.",
       "Pomóc można na dwa sposoby: wpłacić datek albo zaoferować swój talent innym parafianom.",
     ],
     image: "/images/bazylika-nawa.webp",
@@ -289,8 +289,8 @@ export const milestones = [
   { label: "Start zbiórki", date: "listopad 2026", done: true },
   { label: "Wybór miejsca i wzoru", date: "grudzień 2026", done: true },
   { label: "Wykonanie figury", date: "marzec 2027", done: false },
-  { label: "Ustawienie kapliczki", date: "czerwiec 2027", done: false },
-  { label: "Poświęcenie", date: "lato 2027", done: false },
+  { label: "Ustawienie kapliczki", date: "kwiecień 2027", done: false },
+  { label: "Poświęcenie", date: "9 maja 2027", done: false },
 ];
 
 export const budget = [

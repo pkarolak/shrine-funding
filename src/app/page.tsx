@@ -28,7 +28,7 @@ const chapters: Chapter[] = [
     etching: true,
   },
   {
-    kicker: "Morasko, lato 2027",
+    kicker: "Morasko, 9 maja 2027",
     title: "Cząstka Gietrzwałdu nad naszą parafią",
     text: "Na 150-lecie objawień stawiamy na wzniesieniu przy cmentarzu parafialnym kapliczkę z figurą Matki Bożej: miejsce, gdzie można przystanąć, zapalić znicz i odmówić dziesiątek.",
     image: "/images/swiece-wotywne.webp",
@@ -86,8 +86,8 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mt-4 max-w-[33rem] text-ink-soft">
-              Na jubileusz objawień, latem 2027 roku, chcemy postawić przy cmentarzu parafialnym na Morasku kapliczkę
-              z figurą Matki Bożej Gietrzwałdzkiej Królowej Polski. Możesz wpłacić datek albo skorzystać z usług parafian
+              Na 150-lecie objawień chcemy postawić przy cmentarzu parafialnym na Morasku kapliczkę z figurą Matki
+              Bożej Gietrzwałdzkiej Królowej Polski i poświęcić ją 9 maja 2027 roku. Możesz wpłacić datek albo skorzystać z usług parafian
               w giełdzie talentów.
             </p>
             <CampaignProgress compact className="mt-6 max-w-[30rem]" />
@@ -266,7 +266,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-7">
-              <p className="eyebrow">Jubileusz 150-lecia · lato 2027</p>
+              <p className="eyebrow">Poświęcenie · 9 maja 2027</p>
               <h2 className="mt-5 text-[2.25rem] leading-[1.12] font-normal text-ink sm:text-[3rem]">
                 Postawmy razem kapliczkę, przy której będzie można{" "}
                 <span className="script script-inline text-clay">przystanąć</span>
