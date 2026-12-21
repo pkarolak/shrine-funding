@@ -6,7 +6,6 @@ import { writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import QRCode from "qrcode";
-import sharp from "sharp";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../..");
@@ -14,6 +13,8 @@ const asset = (p) => pathToFileURL(join(root, p)).href;
 
 const url = "https://kapliczkamorasko.pl/pomoc";
 const shownUrl = "kapliczkamorasko.pl/pomoc";
+const account = "22 1020 4027 0000 1902 1266 5271";
+const transferTitle = "Na Kapliczkę Matki Bożej";
 
 const qr = await QRCode.toString(url, {
   type: "svg",
@@ -21,38 +22,6 @@ const qr = await QRCode.toString(url, {
   margin: 0,
   color: { dark: "#1a2036", light: "#0000" },
 });
-
-// the vault texture is only a backdrop: ~300 dpi at the band's 95 mm width is plenty and keeps the PDF small
-const vault = await sharp(join(root, "public/images/tla/sklepienie.webp"))
-  .resize({ width: 1400 })
-  .jpeg({ quality: 78 })
-  .toBuffer();
-const vaultUrl = `data:image/jpeg;base64,${vault.toString("base64")}`;
-
-const icon = (paths) =>
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
-
-const icons = {
-  build: icon(
-    '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 9v6M16 15v6M16 3v6M3 15h18M3 9h18M8 15v6M8 3v6"/>',
-  ),
-  talents: icon(
-    '<path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/>',
-  ),
-  news: icon(
-    '<path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/>',
-  ),
-  money: icon(
-    '<path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/>',
-  ),
-};
-
-const ways = [
-  ["build", "Przy budowie", "fundamenty, murowanie z cegły, elektryka"],
-  ["talents", "Giełda talentów", "Twoja usługa za datek na kapliczkę"],
-  ["money", "Finansowo", "wpłata na konto parafii"],
-  ["news", "Wieści o postępach", "e-mail przy kluczowych pracach"],
-];
 
 const mark = `<svg viewBox="16 4 88 108" aria-hidden="true">
   <g fill="#b8955a" fill-rule="evenodd">
@@ -79,7 +48,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <title>Kapliczka na Morasku – kartka A6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500&display=block&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500&display=block&subset=latin-ext" rel="stylesheet">
 <style>
   @font-face { font-family: "Poltawski"; font-style: italic; src: url("${asset("src/fonts/antykwa-poltawskiego/antpolt-italic.otf")}"); }
   @page { size: 105mm 148mm; margin: 0; }
@@ -87,76 +56,54 @@ const html = `<!doctype html>
   html, body { width: 105mm; height: 148mm; background: #fff; }
   body { font-family: Inter, sans-serif; color: #1a2036; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-  /* 5 mm white safety margin on every edge */
-  .sheet { position: absolute; inset: 5mm; display: flex; flex-direction: column; background: #f4efe6; overflow: hidden; }
-  .top { position: relative; flex: 1; padding: 6mm 6mm 0; }
+  /* everything printed stays inside the 5 mm safety margin */
+  .sheet { position: absolute; inset: 5mm; padding: 4mm 4mm 3mm; display: flex; flex-direction: column; }
+  .script { font-family: Poltawski, serif; font-style: italic; font-weight: 400; color: #8a6a2e; }
 
   .logo { display: flex; align-items: center; gap: 2mm; }
   .logo svg { width: 8mm; height: auto; }
   .logo b { display: block; font: 500 8.5pt/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; }
-  .logo b i, .script { font-family: Poltawski, serif; font-style: italic; font-weight: 400; color: #8a6a2e; }
   .logo small { display: block; margin-top: 0.8mm; font-size: 5pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8a6a2e; }
 
-  .hero { display: grid; grid-template-columns: 1fr 35mm; gap: 2mm; }
-  .eyebrow { margin-top: 4.5mm; font-size: 5.6pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8a6a2e; }
-  h1 { margin-top: 2mm; font: 400 19pt/1.02 "Inter Tight", sans-serif; letter-spacing: -0.035em; }
-  h1 .script { display: block; font-size: 21pt; line-height: 1; letter-spacing: 0; }
-  .lead { margin-top: 3mm; font-size: 7.6pt; line-height: 1.45; color: #383d52; }
+  .hero { flex: 1; display: grid; grid-template-columns: 1fr 50mm; gap: 0; align-items: center; margin-right: -3mm; }
+  h1 { font: 400 19pt/1.02 "Inter Tight", sans-serif; letter-spacing: -0.035em; }
+  h1 .script { display: block; font-size: 19.5pt; line-height: 1.05; letter-spacing: 0; white-space: nowrap; }
+  .lead { margin-top: 4mm; font-size: 8pt; line-height: 1.45; color: #383d52; }
   .lead strong { font-weight: 600; color: #8a6a2e; }
-  .date { margin-top: 2.5mm; font-size: 7.6pt; line-height: 1.4; }
+  .date { margin-top: 3mm; font-size: 8pt; }
   .date strong { font-weight: 600; }
-  .etching { width: 35mm; height: 48mm; object-fit: contain; mix-blend-mode: multiply; align-self: start; margin-top: -2mm; }
+  .etching { width: 50mm; height: 84mm; object-fit: contain; }
 
-  .ways { margin-top: 3.5mm; }
-  .ways h2 { font-size: 5.6pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8a6a2e; padding-bottom: 2mm; border-bottom: 0.2mm solid rgb(26 32 54 / 0.16); }
-  .ways ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 3mm; margin-top: 2.6mm; }
-  .ways li { display: flex; gap: 1.8mm; align-items: flex-start; }
-  .ways .ic { flex: none; display: grid; place-items: center; width: 6.4mm; height: 6.4mm; border-radius: 50%; border: 0.2mm solid rgb(184 149 90 / 0.6); background: #ebe3d4; color: #8a6a2e; }
-  .ways .ic svg { width: 3.6mm; height: 3.6mm; }
-  .ways b { display: block; font-size: 7pt; font-weight: 600; line-height: 1.2; }
-  .ways span { display: block; margin-top: 0.4mm; font-size: 6pt; line-height: 1.3; color: #383d52; }
-
-  .cta { position: relative; display: grid; grid-template-columns: 21mm 1fr; gap: 4mm; align-items: center; margin-top: 4mm; padding: 4.5mm 6mm; color: #f4efe6;
-    background: linear-gradient(rgb(13 22 50 / 0.55), rgb(13 22 50 / 0.55)), url("${vaultUrl}") center / 160mm auto, #1b2d5c; }
-  .qr { width: 21mm; height: 21mm; padding: 1.6mm; background: #faf7f1; }
-  .qr svg { display: block; width: 100%; height: 100%; }
-  .cta p.k { font-size: 5.6pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #dcc48f; }
-  .cta p.url { margin-top: 1.2mm; font: 500 10.5pt/1.1 "Inter Tight", sans-serif; letter-spacing: -0.01em; color: #fff; }
-  .cta p.pay { margin-top: 2mm; font-size: 6.2pt; line-height: 1.4; color: rgb(244 239 230 / 0.85); }
-  .cta p.pay b { font-weight: 600; color: #dcc48f; }
-  .cta p.mail { margin-top: 1.2mm; font-size: 6.2pt; color: rgb(244 239 230 / 0.85); }
+  .cta { display: grid; grid-template-columns: 20mm 1fr; gap: 4mm; align-items: center; padding-top: 4mm; border-top: 0.25mm solid #b8955a; }
+  .qr svg { display: block; width: 20mm; height: 20mm; }
+  .k { font-size: 5.6pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8a6a2e; }
+  .url { margin-top: 1mm; font: 500 10.5pt/1.1 "Inter Tight", sans-serif; letter-spacing: -0.01em; color: #1b2d5c; }
+  .k.pay { margin-top: 3mm; }
+  .acc { margin-top: 1mm; font-size: 7.6pt; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+  .title { margin-top: 0.6mm; font-size: 6.6pt; color: #383d52; }
 </style>
 </head>
 <body>
   <main class="sheet">
-    <section class="top">
-      <div class="logo">${mark}<div><b>Kapliczka <i>Gietrzwałdzka</i></b><small>Morasko · 1877–2027</small></div></div>
+    <div class="logo">${mark}<div><b>Kapliczka <i class="script">Gietrzwałdzka</i></b><small>Morasko · 1877–2027</small></div></div>
 
-      <p class="eyebrow">150 lat objawień w Gietrzwałdzie</p>
-      <div class="hero">
-        <div>
-          <h1>Zbudujmy kapliczkę <span class="script">na Morasku</span></h1>
-          <p class="lead">Z okazji <strong>150-lecia objawień w Gietrzwałdzie</strong> chcemy postawić <strong>kapliczkę Matki Bożej</strong> przy cmentarzu na Morasku.</p>
-          <p class="date">Poświęcenie: <strong>9 maja 2027</strong></p>
-        </div>
-        <img class="etching" src="${asset("public/images/ryciny/kapliczka-figura.webp")}" alt="">
+    <section class="hero">
+      <div>
+        <h1>Zbudujmy kapliczkę <span class="script">na Morasku</span></h1>
+        <p class="lead">Na <strong>150-lecie objawień w Gietrzwałdzie</strong> stawiamy <strong>kapliczkę Matki Bożej</strong> przy cmentarzu na Morasku.</p>
+        <p class="date">Poświęcenie: <strong>9 maja 2027</strong></p>
       </div>
-
-      <div class="ways">
-        <h2>Jak możesz pomóc?</h2>
-        <ul>
-          ${ways.map(([k, t, d]) => `<li><span class="ic">${icons[k]}</span><div><b>${t}</b><span>${d}</span></div></li>`).join("\n          ")}
-        </ul>
-      </div>
+      <img class="etching" src="${asset("public/images/ryciny/kapliczka-figura.webp")}" alt="">
     </section>
 
     <section class="cta">
       <div class="qr">${qr}</div>
       <div>
-        <p class="k">Zgłoś się przez stronę</p>
+        <p class="k">Zgłoś się do pomocy</p>
         <p class="url">${shownUrl}</p>
-        <p class="pay">Wpłaty na konto parafii z dopiskiem <b>„Na Kapliczkę Matki Bożej”</b></p>
-        <p class="mail">kontakt@kapliczkamorasko.pl</p>
+        <p class="k pay">Wpłaty na konto parafii</p>
+        <p class="acc">${account}</p>
+        <p class="title">z dopiskiem „${transferTitle}”</p>
       </div>
     </section>
   </main>
