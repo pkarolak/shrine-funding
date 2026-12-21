@@ -190,7 +190,7 @@ export function JoinForm() {
           checked={checks.newsletter}
           onChange={check("newsletter")}
           title="Chcę dostawać wieści o postępach"
-          description="Krótki e-mail mniej więcej raz w miesiącu: co już zrobione, ile zebraliśmy i gdzie przyda się pomoc. Wypiszesz się jednym kliknięciem."
+          description="E-mail z podsumowaniem kluczowych prac wyślemy, kiedy będą kluczowe postępy, niekoniecznie raz na miesiąc. Wypiszesz się jednym kliknięciem."
         />
 
         <HelpOption
