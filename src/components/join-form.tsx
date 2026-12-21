@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { buildTasks, consents, parseSignup, type SignupField, type SignupState } from "@/lib/signup";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +25,7 @@ const fieldClass = "h-12 rounded-none bg-paper px-4 text-base md:text-base";
 
 export function JoinForm() {
   const [state, action, pending] = useActionState<SignupState, FormData>(submitSignup, { status: "idle" });
-  const [values, setValues] = useState({ firstName: "", lastName: "", email: "", phone: "", talent: "" });
+  const [values, setValues] = useState({ firstName: "", lastName: "", email: "", phone: "", talent: "", message: "" });
   const [checks, setChecks] = useState({
     build: false,
     talents: false,
@@ -70,9 +71,9 @@ export function JoinForm() {
       delete rest[field];
       return Object.keys(rest).length ? rest : null;
     });
-  const set = (key: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const set = (key: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));
-    if (key !== "talent") clear(key);
+    if (key !== "talent" && key !== "message") clear(key);
   };
   const check = (key: keyof typeof checks) => (v: boolean) => {
     setChecks((c) => ({ ...c, [key]: v }));
@@ -203,6 +204,19 @@ export function JoinForm() {
 
         {errors.help && <FieldError id="help-error">{errors.help}</FieldError>}
       </fieldset>
+
+      <Field id="message" label="Wiadomość" optional>
+        <Textarea
+          id="message"
+          name="message"
+          maxLength={2000}
+          rows={4}
+          placeholder="Np. kiedy możesz pomóc albo o co chcesz zapytać"
+          value={values.message}
+          onChange={set("message")}
+          className="min-h-28 rounded-none bg-paper px-4 py-3 text-base md:text-base"
+        />
+      </Field>
 
       <fieldset className="space-y-4">
         <legend className="eyebrow">Zgody</legend>

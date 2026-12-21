@@ -6,7 +6,7 @@ export const controller = {
 };
 
 /* bump whenever the consent wording or the privacy notice changes; stored with every submission */
-export const consentVersion = "2026-12-21.2";
+export const consentVersion = "2026-12-21.3";
 
 export const consents = {
   data: "Wyrażam zgodę na przetwarzanie moich danych osobowych podanych w formularzu przez Parafię pw. Ścięcia św. Jana Chrzciciela w Poznaniu w celu organizacji budowy kapliczki Matki Bożej Gietrzwałdzkiej i obsługi mojego zgłoszenia.",
@@ -39,12 +39,22 @@ export type Signup = {
   talent: string;
   newsletter: boolean;
   financial: boolean;
+  message: string;
   consentData: boolean;
   consentContact: boolean;
 };
 
 const text = (v: FormDataEntryValue | null, max: number) =>
   (typeof v === "string" ? v : "").replace(/\s+/g, " ").trim().slice(0, max);
+
+/* message keeps line breaks, collapses only runs of spaces */
+const multiline = (v: FormDataEntryValue | null, max: number) =>
+  (typeof v === "string" ? v : "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+    .slice(0, max);
 
 export function parseSignup(form: FormData): { data: Signup } | { errors: Partial<Record<SignupField, string>> } {
   const data: Signup = {
@@ -60,6 +70,7 @@ export function parseSignup(form: FormData): { data: Signup } | { errors: Partia
     talent: text(form.get("talent"), 300),
     newsletter: form.get("newsletter") === "on",
     financial: form.get("financial") === "on",
+    message: multiline(form.get("message"), 2000),
     consentData: form.get("consentData") === "on",
     consentContact: form.get("consentContact") === "on",
   };

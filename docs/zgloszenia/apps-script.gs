@@ -21,6 +21,7 @@ const COLUMNS = [
   ["talent", "Talent"],
   ["newsletter", "Wieści o postępach"],
   ["financial", "Pomoc finansowa"],
+  ["message", "Wiadomość"],
   ["consentData", "Zgoda na przetwarzanie danych"],
   ["consentContact", "Zgoda na kontakt"],
   ["consentVersion", "Wersja klauzuli"],
