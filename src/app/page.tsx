@@ -1,3 +1,4 @@
+import { MapPinIcon } from "lucide-react";
 import Image from "next/image";
 
 import { Etching } from "@/components/brand";
@@ -29,8 +30,8 @@ const chapters: Chapter[] = [
   },
   {
     kicker: "Morasko, lato 2027",
-    title: "Cząstka Gietrzwałdu przy naszej drodze",
-    text: "Na 150-lecie objawień stawiamy przydrożną kapliczkę z kopią obrazu: miejsce, gdzie można przystanąć, zapalić znicz i odmówić dziesiątek.",
+    title: "Cząstka Gietrzwałdu nad naszą parafią",
+    text: "Na 150-lecie objawień stawiamy na wzniesieniu przy cmentarzu parafialnym kapliczkę z figurą Matki Bożej: miejsce, gdzie można przystanąć, zapalić znicz i odmówić dziesiątek.",
     image: "/images/swiece-wotywne.webp",
     alt: "Zapalone świece wotywne w ciemności",
   },
@@ -86,8 +87,9 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mt-4 max-w-[33rem] text-ink-soft">
-              Na jubileusz objawień, latem 2027 roku, chcemy postawić przy drodze na Morasku przydrożną kapliczkę z ręcznie
-              malowaną kopią obrazu. Możesz wpłacić datek albo skorzystać z usług parafian w giełdzie talentów.
+              Na jubileusz objawień, latem 2027 roku, chcemy postawić przy cmentarzu parafialnym na Morasku kapliczkę
+              z figurą Matki Bożej Gietrzwałdzkiej Królowej Polski. Możesz wpłacić datek albo skorzystać z usług parafian
+              w giełdzie talentów.
             </p>
             <CampaignProgress compact className="mt-6 max-w-[30rem]" />
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -153,8 +155,8 @@ export default function HomePage() {
         <div className="container-page relative grid items-center gap-14 lg:grid-cols-12 lg:gap-0">
           <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <Etching
-              src="/images/ryciny/kapliczka.webp"
-              alt="Rycina: drewniana kapliczka przydrożna na słupie z obrazem Matki Bożej, ławką i dzikimi różami"
+              src="/images/ryciny/kapliczka-figura.webp"
+              alt="Rycina: murowana kapliczka z krzyżem na szczycie i figurą Matki Bożej Królowej Polski w przeszklonej, ostrołukowej wnęce"
               className="mx-auto w-[85%]"
             />
             <p className="mt-3 text-center text-sm text-muted-ink">
@@ -162,12 +164,35 @@ export default function HomePage() {
             </p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <SectionTitle eyebrow="Co chcemy postawić" title="Przydrożna kapliczka" accent="z kopią obrazu" />
+            <SectionTitle eyebrow="Co chcemy postawić" title="Przydrożna kapliczka" accent="z figurą Maryi" />
             <p className="mt-6 max-w-xl text-lg text-ink-soft">
-              Taka, jakich wiele przy wielkopolskich drogach: na słupie albo w niewielkiej wnęce, z obrazem za szybą,
-              ławką i różami wokół. Na krótką modlitwę w drodze do pracy, do szkoły i na cmentarz. Ostateczny kształt
-              i miejsce wybierzemy razem z księdzem proboszczem.
+              Smukły słup z czerwonej cegły na granitowym cokole, z krzyżem na szczycie i przeszkloną wnęką, a przed nim
+              ławka i róże. Stanie na wzniesieniu, żeby Matka Boża roztaczała swoją opiekę nad terenem całej parafii.
             </p>
+            <p className="mt-5 flex items-center gap-2.5 text-ink">
+              <MapPinIcon aria-hidden="true" className="size-5 shrink-0 text-clay" />
+              Przy cmentarzu parafialnym, ul. Morasko
+            </p>
+            <figure className="mt-8 flex max-w-xl items-center gap-6">
+              <Image
+                src="/images/figura-krolowa-polski.webp"
+                alt="Figura Matki Bożej Gietrzwałdzkiej Królowej Polski: Maryja w koronie, z berłem i jabłkiem królewskim, na tronie z napisem Ave Maria gratia plena"
+                width={341}
+                height={706}
+                sizes="6rem"
+                className="h-auto w-20 shrink-0 drop-shadow-[0_12px_14px_rgb(42_35_33/0.3)] sm:w-24"
+              />
+              <figcaption className="text-ink-soft">
+                We wnęce stanie figura Matki Bożej Gietrzwałdzkiej Królowej Polski: Maryja na tronie, w koronie, z berłem
+                i jabłkiem królewskim.
+                <span className="mt-1 block text-sm text-muted-ink">
+                  Zdjęcie:{" "}
+                  <a href="https://gietrzwald150.pl/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
+                    gietrzwald150.pl
+                  </a>
+                </span>
+              </figcaption>
+            </figure>
             <dl className="mt-10 max-w-xl">
               {budget.map((b) => (
                 <div key={b.label} className="flex items-baseline justify-between gap-6 border-t border-ink/20 py-3.5">
@@ -248,8 +273,8 @@ export default function HomePage() {
                 <span className="script script-inline text-clay">przystanąć</span>
               </h2>
               <p className="mt-6 max-w-lg text-ink-soft">
-                Każdy datek i każdy talent przybliża dzień, w którym przy drodze na Morasku stanie obraz Matki Bożej
-                Gietrzwałdzkiej. Polecamy wszystkich darczyńców Jej opiece.
+                Każdy datek i każdy talent przybliża dzień, w którym na wzniesieniu przy cmentarzu parafialnym stanie figura
+                Matki Bożej Gietrzwałdzkiej. Polecamy wszystkich darczyńców Jej opiece.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Cta href="/wplac">Wpłać datek</Cta>

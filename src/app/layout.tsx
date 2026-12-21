@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s · Kapliczka Gietrzwałdzka na Morasku",
   },
   description:
-    "Na 150-lecie objawień w Gietrzwałdzie parafia na Morasku stawia przydrożną kapliczkę z kopią obrazu Matki Bożej. Wpłać datek albo podziel się talentem.",
+    "Na 150-lecie objawień w Gietrzwałdzie parafia na Morasku stawia przydrożną kapliczkę z figurą Matki Bożej. Wpłać datek albo podziel się talentem.",
 };
 
 export const viewport: Viewport = {

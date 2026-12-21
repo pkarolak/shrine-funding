@@ -40,8 +40,11 @@ export function SiteFooter() {
                 ({c.license}){i < photoCredits.length - 1 ? ", " : ". "}
               </span>
             ))}
-            Obraz Matki Bożej Gietrzwałdzkiej z bazyliki w Gietrzwałdzie. Kapliczka na zdjęciu we wpisie to kapliczka MB
-            Swarzewskiej w Wejherowie, pokazana poglądowo. Ryciny przygotowane na potrzeby wersji pokazowej.
+            Obraz Matki Bożej Gietrzwałdzkiej z bazyliki w Gietrzwałdzie. Zdjęcie figury Matki Bożej Królowej Polski:{" "}
+            <a href="https://gietrzwald150.pl/" target="_blank" rel="noreferrer" className="underline-offset-2 hover:text-ink hover:underline">
+              gietrzwald150.pl
+            </a>
+            . Ryciny przygotowane na potrzeby wersji pokazowej.
           </p>
         </div>
       </div>

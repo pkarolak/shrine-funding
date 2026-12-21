@@ -245,14 +245,14 @@ export const posts: Post[] = [
     date: "2026-11-22",
     milestone: "Pierwsze szkice",
     excerpt:
-      "Rada parafialna obejrzała pierwsze propozycje: kapliczka szafkowa na słupie albo murowany słupek z wnęką, w środku kopia obrazu za szybą.",
+      "Rada parafialna wybrała wzór: murowany słup z przeszkloną wnęką i krzyżem, a w środku figura Matki Bożej Gietrzwałdzkiej Królowej Polski.",
     body: [
-      "Rada parafialna obejrzała pierwsze propozycje przydrożnej kapliczki. Rozważamy dwie formy, dobrze znane w Wielkopolsce: drewnianą kapliczkę szafkową na słupie albo niewielki słupek z wnęką i daszkiem.",
-      "W obu wariantach w środku, za szybą, znajdzie się ręcznie malowana kopia obrazu Matki Bożej Gietrzwałdzkiej. Przed kapliczką chcemy postawić ławkę i posadzić róże, żeby można było przystanąć na dziesiątek różańca.",
-      "Ostateczny kształt i miejsce ustalimy z księdzem proboszczem. Jeśli znasz piękną kapliczkę w okolicy, przyślij nam jej zdjęcie.",
+      "Rada parafialna obejrzała propozycje i wybrała wzór kapliczki: smukły słup z czerwonej cegły na granitowym cokole, z dwuspadowym daszkiem i krzyżem na szczycie.",
+      "W ostrołukowej, przeszklonej wnęce stanie figura Matki Bożej Gietrzwałdzkiej Królowej Polski: Maryja na tronie, w koronie, z berłem i jabłkiem królewskim. Pod wnęką zawiśnie tablica na pamiątkę 150-lecia objawień.",
+      "Kapliczka stanie przy cmentarzu parafialnym przy ulicy Morasko, na wzniesieniu, żeby Matka Boża roztaczała swoją opiekę nad terenem całej parafii. Przed nią chcemy postawić ławkę i posadzić róże, żeby można było przystanąć na dziesiątek różańca.",
     ],
-    image: "/images/kapliczka-obraz.webp",
-    imageAlt: "Przydrożna kapliczka z obrazem Matki Bożej za szybą, wśród drzew",
+    image: "/images/ryciny/kapliczka-figura.webp",
+    imageAlt: "Rycina: murowana kapliczka z figurą Matki Bożej Królowej Polski w przeszklonej wnęce",
   },
   {
     slug: "startujemy-ze-zbiorka",
@@ -260,10 +260,10 @@ export const posts: Post[] = [
     date: "2026-11-08",
     milestone: "Start zbiórki",
     excerpt:
-      "Ogłosiliśmy zbiórkę na przydrożną kapliczkę z kopią obrazu Matki Bożej. Można wpłacić datek albo podzielić się talentem.",
+      "Ogłosiliśmy zbiórkę na przydrożną kapliczkę z figurą Matki Bożej. Można wpłacić datek albo podzielić się talentem.",
     body: [
       "W niedzielę 8 listopada ogłosiliśmy zbiórkę na przydrożną kapliczkę Matki Bożej Gietrzwałdzkiej na Morasku.",
-      "Chcemy, żeby kapliczka stanęła na jubileusz 150-lecia objawień, który przypada latem 2027 roku. Potrzebujemy około 45\u00a0000\u00a0zł: na kopię obrazu, samą kapliczkę, oświetlenie i zieleń wokół.",
+      "Chcemy, żeby kapliczka stanęła na jubileusz 150-lecia objawień, który przypada latem 2027 roku. Potrzebujemy około 45\u00a0000\u00a0zł: na figurę Matki Bożej, samą kapliczkę, oświetlenie i zieleń wokół.",
       "Pomóc można na dwa sposoby: wpłacić datek albo zaoferować swój talent innym parafianom.",
     ],
     image: "/images/bazylika-nawa.webp",
@@ -287,22 +287,21 @@ export const posts: Post[] = [
 export const milestones = [
   { label: "Pielgrzymka i pomysł", date: "wrzesień 2026", done: true },
   { label: "Start zbiórki", date: "listopad 2026", done: true },
-  { label: "Wybór miejsca i formy", date: "luty 2027", done: false },
-  { label: "Kopia obrazu u malarza", date: "marzec 2027", done: false },
+  { label: "Wybór miejsca i wzoru", date: "grudzień 2026", done: true },
+  { label: "Wykonanie figury", date: "marzec 2027", done: false },
   { label: "Ustawienie kapliczki", date: "czerwiec 2027", done: false },
   { label: "Poświęcenie", date: "lato 2027", done: false },
 ];
 
 export const budget = [
-  { label: "Ręcznie malowana kopia obrazu", amount: 14_000 },
-  { label: "Kapliczka od rzemieślnika", amount: 21_000 },
+  { label: "Figura Matki Bożej Królowej Polski", amount: 14_000 },
+  { label: "Murowana kapliczka z przeszkloną wnęką", amount: 21_000 },
   { label: "Oświetlenie i tabliczka", amount: 4_000 },
   { label: "Ławka, róże i zieleń", amount: 6_000 },
 ];
 
 export const photoCredits = [
   { author: "Krzysztof Popławski", license: "CC BY 4.0 / CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Bazylika_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Gietrzwa%C5%82dzie,_2025,_KsP_007.jpg" },
-  { author: "Almondox", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Wejherowo,_kapliczka_MB_Swarzewskiej_-_panoramio.jpg" },
   { author: "Dietmar Rabich", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche,_Innenansicht,_Opferkerzen_--_2018_--_0626.jpg" },
 ];
 

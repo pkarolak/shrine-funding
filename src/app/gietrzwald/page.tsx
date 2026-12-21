@@ -42,7 +42,7 @@ const timeline = [
   {
     date: "2027",
     title: "150-lecie objawień",
-    text: "Jubileusz chcemy uczcić przydrożną kapliczką z kopią obrazu na Morasku: cząstką Gietrzwałdu w Poznaniu.",
+    text: "Jubileusz chcemy uczcić przydrożną kapliczką z figurą Matki Bożej na Morasku: cząstką Gietrzwałdu w Poznaniu.",
   },
 ];
 
