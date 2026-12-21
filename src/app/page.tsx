@@ -1,4 +1,3 @@
-import { MapPinIcon } from "lucide-react";
 import Image from "next/image";
 
 import { Etching } from "@/components/brand";
@@ -166,12 +165,9 @@ export default function HomePage() {
           <div className="lg:col-span-6 lg:col-start-7">
             <SectionTitle eyebrow="Co chcemy postawić" title="Przydrożna kapliczka" accent="z figurą Maryi" />
             <p className="mt-6 max-w-xl text-lg text-ink-soft">
-              Smukły słup z czerwonej cegły na granitowym cokole, z krzyżem na szczycie i przeszkloną wnęką, a przed nim
-              ławka i róże. Stanie na wzniesieniu, żeby Matka Boża roztaczała swoją opiekę nad terenem całej parafii.
-            </p>
-            <p className="mt-5 flex items-center gap-2.5 text-ink">
-              <MapPinIcon aria-hidden="true" className="size-5 shrink-0 text-clay" />
-              Przy cmentarzu parafialnym, ul. Morasko
+              Ceglany słup z krzyżem i przeszkloną wnęką stanie{" "}
+              <strong className="font-semibold text-ink">na wzniesieniu przy cmentarzu parafialnym przy ul. Morasko</strong>,
+              żeby Matka Boża roztaczała opiekę nad całą parafią.
             </p>
             <figure className="mt-8 flex max-w-xl items-center gap-6">
               <Image
@@ -183,8 +179,7 @@ export default function HomePage() {
                 className="h-auto w-20 shrink-0 drop-shadow-[0_12px_14px_rgb(42_35_33/0.3)] sm:w-24"
               />
               <figcaption className="text-ink-soft">
-                We wnęce stanie figura Matki Bożej Gietrzwałdzkiej Królowej Polski: Maryja na tronie, w koronie, z berłem
-                i jabłkiem królewskim.
+                We wnęce stanie figura Matki Bożej Gietrzwałdzkiej Królowej Polski.
                 <span className="mt-1 block text-sm text-muted-ink">
                   Zdjęcie:{" "}
                   <a href="https://gietrzwald150.pl/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
