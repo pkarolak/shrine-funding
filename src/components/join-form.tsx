@@ -2,7 +2,15 @@
 
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { BrickWallIcon, CheckIcon, HandHeartIcon, LoaderCircleIcon, MailOpenIcon, type LucideIcon } from "lucide-react";
+import {
+  BrickWallIcon,
+  CheckIcon,
+  HandCoinsIcon,
+  HandHeartIcon,
+  LoaderCircleIcon,
+  MailOpenIcon,
+  type LucideIcon,
+} from "lucide-react";
 
 import { submitSignup } from "@/app/(zapowiedz)/dolacz/actions";
 import { Button } from "@/components/ui/button";
@@ -17,7 +25,14 @@ const fieldClass = "h-12 rounded-none bg-paper px-4 text-base md:text-base";
 export function JoinForm() {
   const [state, action, pending] = useActionState<SignupState, FormData>(submitSignup, { status: "idle" });
   const [values, setValues] = useState({ firstName: "", lastName: "", email: "", phone: "", talent: "" });
-  const [checks, setChecks] = useState({ build: false, talents: false, newsletter: false, consentData: false, consentContact: false });
+  const [checks, setChecks] = useState({
+    build: false,
+    talents: false,
+    newsletter: false,
+    financial: false,
+    consentData: false,
+    consentContact: false,
+  });
   const [tasks, setTasks] = useState<string[]>([]);
   const [clientErrors, setClientErrors] = useState<Partial<Record<SignupField, string>> | null>(null);
   const startedAt = useRef(0);
@@ -175,6 +190,15 @@ export function JoinForm() {
           onChange={check("newsletter")}
           title="Chcę dostawać wieści o postępach"
           description="Krótki e-mail mniej więcej raz w miesiącu: co już zrobione, ile zebraliśmy i gdzie przyda się pomoc. Wypiszesz się jednym kliknięciem."
+        />
+
+        <HelpOption
+          name="financial"
+          icon={HandCoinsIcon}
+          checked={checks.financial}
+          onChange={check("financial")}
+          title="Pomogę finansowo"
+          description="Wesprzesz budowę datkiem. Gdy ruszymy ze zbiórką, prześlemy numer konta parafii i napiszemy, jak wpłacić."
         />
 
         {errors.help && <FieldError id="help-error">{errors.help}</FieldError>}

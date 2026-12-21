@@ -20,6 +20,7 @@ const COLUMNS = [
   ["talents", "Giełda talentów"],
   ["talent", "Talent"],
   ["newsletter", "Wieści o postępach"],
+  ["financial", "Pomoc finansowa"],
   ["consentData", "Zgoda na przetwarzanie danych"],
   ["consentContact", "Zgoda na kontakt"],
   ["consentVersion", "Wersja klauzuli"],
@@ -89,6 +90,7 @@ function sendConfirmation(data) {
   if (data.build) ways.push("pomoc przy budowie kapliczki");
   if (data.talents) ways.push("udział w giełdzie talentów");
   if (data.newsletter) ways.push("wieści o postępach prac");
+  if (data.financial) ways.push("pomoc finansowa");
   MailApp.sendEmail({
     to: data.email,
     name: "Kapliczka Matki Bożej Gietrzwałdzkiej – Parafia Morasko",

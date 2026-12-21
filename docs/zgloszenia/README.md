@@ -35,8 +35,8 @@ Po zmianie zmiennych zrób ponowne wdrożenie (Redeploy). Lokalnie te same zmien
 ## 3. Dostęp dla proboszcza i koordynatorów
 
 Udostępnij arkusz (**Udostępnij**) konkretnym osobom z rolą „Edytujący” albo „Przeglądający”. Nie włączaj
-dostępu „Każdy, kto ma link”. Kolumny Budowa, Giełda talentów i Wieści mają wartość TAK, więc łatwo
-filtrować (**Dane → Utwórz filtr**).
+dostępu „Każdy, kto ma link”. Kolumny Budowa, Giełda talentów, Wieści i Pomoc finansowa mają wartość TAK,
+więc łatwo filtrować (**Dane → Utwórz filtr**).
 
 ## 4. Ochrona danych
 

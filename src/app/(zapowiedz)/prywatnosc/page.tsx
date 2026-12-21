@@ -33,8 +33,8 @@ const sections: { title: string; body: React.ReactNode }[] = [
       <>
         Przetwarzamy imię, nazwisko, adres e-mail, numer telefonu (jeśli go podasz) oraz informacje o zadeklarowanej
         pomocy. Używamy ich wyłącznie, żeby zorganizować budowę kapliczki Matki Bożej Gietrzwałdzkiej przy cmentarzu
-        parafialnym na Morasku: skontaktować się z Tobą w sprawie prac, przygotować giełdę talentów i, jeśli się na to
-        zapiszesz, wysyłać wieści o postępach.
+        parafialnym na Morasku: skontaktować się z Tobą w sprawie prac, przygotować giełdę talentów, przekazać informacje
+        o wpłacie, jeśli zadeklarujesz pomoc finansową, i, jeśli się na to zapiszesz, wysyłać wieści o postępach.
       </>
     ),
   },

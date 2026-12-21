@@ -6,7 +6,7 @@ export const controller = {
 };
 
 /* bump whenever the consent wording or the privacy notice changes; stored with every submission */
-export const consentVersion = "2026-12-21";
+export const consentVersion = "2026-12-21.2";
 
 export const consents = {
   data: "Wyrażam zgodę na przetwarzanie moich danych osobowych podanych w formularzu przez Parafię pw. Ścięcia św. Jana Chrzciciela w Poznaniu w celu organizacji budowy kapliczki Matki Bożej Gietrzwałdzkiej i obsługi mojego zgłoszenia.",
@@ -38,6 +38,7 @@ export type Signup = {
   talents: boolean;
   talent: string;
   newsletter: boolean;
+  financial: boolean;
   consentData: boolean;
   consentContact: boolean;
 };
@@ -58,6 +59,7 @@ export function parseSignup(form: FormData): { data: Signup } | { errors: Partia
     talents: form.get("talents") === "on",
     talent: text(form.get("talent"), 300),
     newsletter: form.get("newsletter") === "on",
+    financial: form.get("financial") === "on",
     consentData: form.get("consentData") === "on",
     consentContact: form.get("consentContact") === "on",
   };
@@ -69,7 +71,8 @@ export function parseSignup(form: FormData): { data: Signup } | { errors: Partia
   if (!data.lastName) errors.lastName = "Podaj nazwisko.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.email = "Podaj poprawny adres e-mail.";
   if (data.phone && !/^\+?[\d\s-]{9,16}$/.test(data.phone)) errors.phone = "Podaj numer w formacie np. 600 123 456.";
-  if (!data.build && !data.talents && !data.newsletter) errors.help = "Zaznacz przynajmniej jedną formę pomocy.";
+  if (!data.build && !data.talents && !data.newsletter && !data.financial)
+    errors.help = "Zaznacz przynajmniej jedną formę pomocy.";
   if (!data.consentData) errors.consentData = "Ta zgoda jest potrzebna, żebyśmy mogli zapisać zgłoszenie.";
   if (!data.consentContact) errors.consentContact = "Ta zgoda jest potrzebna, żebyśmy mogli się z Tobą skontaktować.";
 
