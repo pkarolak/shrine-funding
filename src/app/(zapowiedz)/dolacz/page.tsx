@@ -24,14 +24,10 @@ export default function JoinPage() {
             </h1>
             <div className="mt-5 max-w-[34rem] space-y-4 text-lg text-ink-soft">
               <p>
-                <strong className="font-semibold text-ink">Na wzniesieniu przy cmentarzu, ul. Morasko,</strong> stanie
-                ceglana kapliczka z krzyżem i figurą Matki Bożej Gietrzwałdzkiej.
+                Z okazji 150-lecia objawień w Gietrzwałdzie chcemy w maju 2027 roku postawić kapliczkę Matki Bożej przy
+                cmentarzu na Morasku.
               </p>
-              <p>
-                Chcemy postawić ją razem i poświęcić{" "}
-                <strong className="font-semibold text-ink">9 maja 2027 roku</strong>. Zostaw kontakt, a odezwiemy się,
-                gdy ruszymy.
-              </p>
+              <p>Zostaw kontakt, jeżeli chcesz włączyć się w to dzieło albo śledzić jego postępy.</p>
             </div>
             <a href="#zgloszenie" className={cn(buttonVariants({ size: "xl" }), "group/button mt-8")}>
               Zgłoś się do pomocy
