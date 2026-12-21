@@ -45,3 +45,4 @@ next-env.d.ts
 /.taste-skill/
 skills-lock.json
 .scratch/
+!.env.example
