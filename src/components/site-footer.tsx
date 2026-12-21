@@ -40,7 +40,7 @@ export function SiteFooter() {
                 ({c.license}){i < photoCredits.length - 1 ? ", " : ". "}
               </span>
             ))}
-            Obraz Matki Bożej Gietrzwałdzkiej z bazyliki w Gietrzwałdzie. Zdjęcie figury Matki Bożej Królowej Polski:{" "}
+            Zdjęcie figury Matki Bożej Królowej Polski:{" "}
             <a href="https://gietrzwald150.pl/" target="_blank" rel="noreferrer" className="underline-offset-2 hover:text-ink hover:underline">
               gietrzwald150.pl
             </a>

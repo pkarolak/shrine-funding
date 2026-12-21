@@ -254,14 +254,16 @@ export default function HomePage() {
       <section className="stars py-16 [--vault-shade:0.15] sm:py-24 lg:py-32">
         <div className="container-page">
           <div className="plaque mx-auto grid max-w-6xl items-center gap-10 bg-paper p-6 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[16rem] overflow-hidden shadow-[0_24px_50px_-20px_rgb(5_10_30/0.5)] sm:max-w-xs lg:col-span-5 lg:max-w-none">
-              <Image
-                src="/images/matka-boza-gietrzwaldzka.webp"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 30vw, 80vw"
-                className="object-cover object-[62%_28%]"
-              />
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-[16rem] overflow-hidden bg-[radial-gradient(ellipse_at_50%_38%,var(--color-paper-light)_10%,var(--color-sand)_70%,var(--color-clay-light)_130%)] shadow-[0_24px_50px_-20px_rgb(5_10_30/0.5)] sm:max-w-xs lg:col-span-5 lg:max-w-none">
+              <div className="absolute inset-x-[14%] top-[7%] bottom-[6%]">
+                <Image
+                  src="/images/figura-krolowa-polski.webp"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 16vw, 45vw"
+                  className="object-contain object-bottom drop-shadow-[0_18px_20px_rgb(42_35_33/0.35)]"
+                />
+              </div>
             </div>
             <div className="lg:col-span-7">
               <p className="eyebrow">Jubileusz 150-lecia · lato 2027</p>
