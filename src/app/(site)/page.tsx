@@ -167,7 +167,7 @@ export default function HomePage() {
           <div className="lg:col-span-6 lg:col-start-7">
             <SectionTitle eyebrow="Co chcemy postawić" title="Przydrożna kapliczka" accent="z figurą Maryi" />
             <p className="mt-6 max-w-xl text-lg text-ink-soft">
-              Ceglany słup z krzyżem i przeszkloną wnęką stanie{" "}
+              Ceglany postument zwieńczony krzyżem, z przeszkloną wnęką na figurę Matki Bożej, stanie{" "}
               <strong className="font-semibold text-ink">na wzniesieniu przy cmentarzu parafialnym przy ul. Morasko</strong>,
               żeby Matka Boża roztaczała opiekę nad całą parafią.
             </p>

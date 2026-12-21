@@ -245,9 +245,9 @@ export const posts: Post[] = [
     date: "2026-11-22",
     milestone: "Pierwsze szkice",
     excerpt:
-      "Rada parafialna wybrała wzór: murowany słup z przeszkloną wnęką i krzyżem, a w środku figura Matki Bożej Gietrzwałdzkiej Królowej Polski.",
+      "Rada parafialna wybrała wzór: ceglany postument zwieńczony krzyżem, z przeszkloną wnęką na figurę Matki Bożej Gietrzwałdzkiej Królowej Polski.",
     body: [
-      "Rada parafialna obejrzała propozycje i wybrała wzór kapliczki: smukły słup z czerwonej cegły na granitowym cokole, z dwuspadowym daszkiem i krzyżem na szczycie.",
+      "Rada parafialna obejrzała propozycje i wybrała wzór kapliczki: postument z czerwonej cegły na granitowym cokole, z dwuspadowym daszkiem, zwieńczony krzyżem.",
       "W ostrołukowej, przeszklonej wnęce stanie figura Matki Bożej Gietrzwałdzkiej Królowej Polski: Maryja na tronie, w koronie, z berłem i jabłkiem królewskim. Pod wnęką zawiśnie tablica na pamiątkę 150-lecia objawień.",
       "Kapliczka stanie przy cmentarzu parafialnym przy ulicy Morasko, na wzniesieniu, żeby Matka Boża roztaczała swoją opiekę nad terenem całej parafii. Przed nią chcemy postawić ławkę i posadzić róże, żeby można było przystanąć na dziesiątek różańca.",
     ],

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const facts = [
   { label: "Gdzie", text: "Na wzniesieniu przy cmentarzu parafialnym, ul. Morasko, żeby Matka Boża roztaczała opiekę nad całą parafią." },
-  { label: "Co", text: "Ceglany słup z krzyżem i przeszkloną wnęką, a w niej figura Matki Bożej Gietrzwałdzkiej Królowej Polski." },
+  { label: "Co", text: "Ceglany postument zwieńczony krzyżem, z przeszkloną wnęką na figurę Matki Bożej Gietrzwałdzkiej Królowej Polski." },
   { label: "Kiedy", text: "Poświęcenie 9 maja 2027 roku, w jubileusz 150-lecia objawień w Gietrzwałdzie." },
 ];
 
