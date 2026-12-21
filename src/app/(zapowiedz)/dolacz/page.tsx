@@ -20,11 +20,12 @@ export default function JoinPage() {
           <div className="animate-enter lg:col-span-7">
             <p className="eyebrow">150 lat objawień w Gietrzwałdzie</p>
             <h1 className="mt-4 text-[2.5rem] leading-[1.04] font-normal text-ink sm:text-[3.25rem]">
-              Zbudujmy razem kapliczkę <span className="script script-inline text-clay">na Morasku</span>
+              Zbudujmy kapliczkę <span className="script script-inline text-clay">na Morasku</span>
             </h1>
             <div className="mt-5 max-w-[34rem] space-y-4 text-lg text-ink-soft">
               <p>
-                Z okazji 150-lecia objawień w Gietrzwałdzie chcemy w maju 2027 roku postawić kapliczkę Matki Bożej przy
+                Z okazji <strong className="font-semibold text-clay">150-lecia objawień w Gietrzwałdzie</strong> chcemy w
+                maju 2027 roku postawić <strong className="font-semibold text-clay">kapliczkę Matki Bożej</strong> przy
                 cmentarzu na Morasku.
               </p>
               <p>Zostaw kontakt, jeżeli chcesz włączyć się w to dzieło albo śledzić jego postępy.</p>
