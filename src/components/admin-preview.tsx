@@ -17,10 +17,10 @@ const seededQueue: SubmittedTalent[] = [
 ];
 
 const income = [
-  { label: "Przelewy na konto parafii", amount: 6_300 },
-  { label: "Zrzutka internetowa", amount: 4_850 },
-  { label: "Talenty", amount: 4_290 },
-  { label: "Taca (niedziele 8.11 i 6.12)", amount: 3_200 },
+  { label: "Przelewy na konto parafii", amount: 1_090 },
+  { label: "Zrzutka internetowa", amount: 600 },
+  { label: "Talenty", amount: 710 },
+  { label: "Taca (niedziele 8.11 i 6.12)", amount: 600 },
 ];
 
 export function AdminPreview() {
@@ -105,7 +105,7 @@ export function AdminPreview() {
                 <span className="text-muted-ink">Temat:</span> Grudzień przy kapliczce: {Math.round((campaign.raised / campaign.goal) * 100)}% celu i dziewięć talentów
               </p>
               <p>
-                <span className="text-muted-ink">Do:</span> 236 subskrybentów
+                <span className="text-muted-ink">Do:</span> 58 subskrybentów
               </p>
             </div>
             <div className="space-y-4 p-6">
@@ -125,7 +125,7 @@ export function AdminPreview() {
               <span className="inline-block rounded-none bg-clay px-5 py-3 text-sm text-white">Wesprzyj kapliczkę</span>
             </div>
           </div>
-          <Button size="xl" onClick={() => toast.success("Wysłano do 236 osób (symulacja)")}>
+          <Button size="xl" onClick={() => toast.success("Wysłano do 58 osób (symulacja)")}>
             <MailIcon /> Wyślij newsletter
           </Button>
         </TabsContent>

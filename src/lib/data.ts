@@ -6,8 +6,8 @@ export const parish = {
 
 export const campaign = {
   goal: 45_000,
-  raised: 18_640,
-  donors: 163,
+  raised: 3_000,
+  donors: 42,
   jubileeStart: "2027-06-27T00:00:00+02:00",
   jubileeEnd: "2027-09-16T00:00:00+02:00",
 };
@@ -65,7 +65,7 @@ export const talents: Talent[] = [
     suggested: 80,
     unit: "za trawnik do 500 m²",
     form: "wielokrotnie",
-    raised: 560,
+    raised: 160,
     summary:
       "Mam własną kosiarkę i nożyce. Przyjadę w sobotę przed południem, skoszę i zgrabię.",
     description: [
@@ -82,7 +82,7 @@ export const talents: Talent[] = [
     suggested: 60,
     unit: "za 60 minut",
     form: "wielokrotnie",
-    raised: 1_170,
+    raised: 180,
     summary:
       "Nauczycielka z 15-letnim stażem. Przygotowanie do egzaminu ósmoklasisty i matury podstawowej.",
     description: [
@@ -100,7 +100,7 @@ export const talents: Talent[] = [
     unit: "za blachę",
     form: "limit miejsc",
     spots: 6,
-    raised: 380,
+    raised: 120,
     summary:
       "Drożdżowe z kruszonką według przepisu mojej mamy. Do odbioru po Mszy o 10:30.",
     description: [
@@ -117,7 +117,7 @@ export const talents: Talent[] = [
     suggested: 50,
     unit: "za 45 minut",
     form: "wielokrotnie",
-    raised: 240,
+    raised: 50,
     summary:
       "Gram w scholi od 10 lat. Nauczę akordów i kilku pieśni na ognisko i do kościoła.",
     description: [
@@ -134,7 +134,7 @@ export const talents: Talent[] = [
     suggested: 100,
     unit: "za wizytę do 2 godzin",
     form: "wielokrotnie",
-    raised: 950,
+    raised: 100,
     summary:
       "Kapiący kran, karnisz, półka, regulacja drzwi. Emeryt z pełną skrzynką narzędzi.",
     description: [
@@ -152,7 +152,7 @@ export const talents: Talent[] = [
     unit: "za różaniec",
     form: "limit miejsc",
     spots: 20,
-    raised: 660,
+    raised: 70,
     summary:
       "Różańce z drewnianych i szklanych paciorków, z medalikiem Matki Bożej Gietrzwałdzkiej.",
     description: [
@@ -169,7 +169,7 @@ export const talents: Talent[] = [
     suggested: 30,
     unit: "za kurs",
     form: "wielokrotnie",
-    raised: 190,
+    raised: 30,
     summary:
       "Dla seniorów i osób bez samochodu. Poczekamy pod przychodnią i odwieziemy do domu.",
     description: [
@@ -186,7 +186,7 @@ export const talents: Talent[] = [
     suggested: 40,
     unit: "za dobę",
     form: "wielokrotnie",
-    raised: 140,
+    raised: 0,
     summary: "Spacery, karmienie, dużo uwagi. Mam ogrodzony ogród.",
     description: [
       "Kocham psy i mam doświadczenie z dużymi rasami.",
@@ -226,14 +226,14 @@ export type Post = {
 
 export const posts: Post[] = [
   {
-    slug: "talenty-przyniosly-ponad-4-tysiace",
-    title: "Talenty przyniosły już ponad 4 tysiące złotych",
+    slug: "talenty-przyniosly-ponad-700-zl",
+    title: "Talenty przyniosły już ponad 700 złotych",
     date: "2026-12-06",
     excerpt:
       "Drożdżowe pani Haliny, korepetycje i wizyty złotej rączki: w miesiąc talenty parafian dały prawie jedną czwartą zebranej kwoty.",
     body: [
-      "Kiedy ogłaszaliśmy giełdę talentów, nie wiedzieliśmy, czy ktoś się zgłosi. Dziś w katalogu jest dziewięć ofert, a talenty przyniosły na kapliczkę 4\u00a0290\u00a0zł.",
-      "Pani Halina upiekła już kilkanaście blach drożdżowego, pan Zbigniew odwiedził z narzędziami ośmiu sąsiadów, a Koło Różańcowe przygotowało pierwsze różańce z medalikiem Matki Bożej Gietrzwałdzkiej.",
+      "Kiedy ogłaszaliśmy giełdę talentów, nie wiedzieliśmy, czy ktoś się zgłosi. Dziś w katalogu jest dziewięć ofert, a talenty przyniosły na kapliczkę 710\u00a0zł.",
+      "Pani Halina upiekła już trzy blachy drożdżowego, pan Zbigniew pomógł pierwszemu sąsiadowi, a Koło Różańcowe przygotowało pierwszy różaniec z medalikiem Matki Bożej Gietrzwałdzkiej.",
       "Dziękujemy wszystkim, którzy dzielą się czasem i umiejętnościami. Jeśli masz pomysł na własny talent, zgłoś go przez stronę.",
     ],
     image: "/images/swiece-wotywne.webp",
