@@ -1,8 +1,8 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { CheckIcon, LoaderCircleIcon } from "lucide-react";
+import { BrickWallIcon, CheckIcon, HandHeartIcon, LoaderCircleIcon, MailOpenIcon, type LucideIcon } from "lucide-react";
 
 import { submitSignup } from "@/app/(zapowiedz)/dolacz/actions";
 import { Button } from "@/components/ui/button";
@@ -112,64 +112,70 @@ export function JoinForm() {
         <legend className="eyebrow">Jak chcesz pomóc?</legend>
         <p className="text-ink-soft">Zaznacz jedną lub kilka możliwości.</p>
 
-        <HelpOption name="build" field checked={checks.build} onChange={check("build")} title="Pomogę przy budowie kapliczki">
-          Kopanie i wylewanie fundamentów, murowanie postumentu z cegły, podłączenie elektryki. Prace zaplanujemy na wiosnę
-          2027, przed poświęceniem 9 maja.
-          {checks.build && (
-            <span className="mt-4 block">
-              <span className="block text-[0.9375rem] font-medium text-ink">W czym możesz pomóc? (opcjonalnie)</span>
-              <span className="mt-3 flex flex-wrap gap-2">
-                {buildTasks.map((t) => {
-                  const on = tasks.includes(t.id);
-                  return (
-                    <label
-                      key={t.id}
-                      className={cn(
-                        "inline-flex h-11 cursor-pointer items-center gap-2 border px-4 text-[0.9375rem] transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-                        on ? "border-ink bg-ink text-paper" : "border-line-strong bg-paper hover:border-ink/50",
-                      )}
-                    >
-                      <input
-                        type="checkbox"
-                        name="buildTask"
-                        value={t.id}
-                        checked={on}
-                        onChange={(e) => setTasks((s) => (e.target.checked ? [...s, t.id] : s.filter((x) => x !== t.id)))}
-                        className="sr-only"
-                      />
-                      {on && <CheckIcon aria-hidden="true" className="size-4" />}
-                      {t.label}
-                    </label>
-                  );
-                })}
-              </span>
-              {tasks.includes("elektryka") && (
-                <span className="mt-3 block text-sm text-muted-ink">
-                  Instalację podłączą osoby z uprawnieniami elektrycznymi. Jeśli je masz, napisz o tym, gdy się odezwiemy.
-                </span>
-              )}
+        <HelpOption
+          name="build"
+          field
+          icon={BrickWallIcon}
+          checked={checks.build}
+          onChange={check("build")}
+          title="Pomogę przy budowie kapliczki"
+          description="Kopanie i wylewanie fundamentów, murowanie postumentu z cegły, podłączenie elektryki. Prace zaplanujemy na wiosnę 2027, przed poświęceniem 9 maja."
+        >
+          <span className="block text-[0.9375rem] font-medium text-ink">W czym możesz pomóc? (opcjonalnie)</span>
+          <span className="mt-3 flex flex-wrap gap-2">
+            {buildTasks.map((t) => {
+              const on = tasks.includes(t.id);
+              return (
+                <label
+                  key={t.id}
+                  className={cn(
+                    "inline-flex h-11 cursor-pointer items-center gap-2 border px-4 text-[0.9375rem] transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+                    on ? "border-royal bg-royal text-paper" : "border-line-strong bg-paper hover:border-royal/50",
+                  )}
+                >
+                  <input
+                    type="checkbox"
+                    name="buildTask"
+                    value={t.id}
+                    checked={on}
+                    onChange={(e) => setTasks((s) => (e.target.checked ? [...s, t.id] : s.filter((x) => x !== t.id)))}
+                    className="sr-only"
+                  />
+                  {on && <CheckIcon aria-hidden="true" className="size-4" />}
+                  {t.label}
+                </label>
+              );
+            })}
+          </span>
+          {tasks.includes("elektryka") && (
+            <span className="mt-3 block text-sm text-muted-ink">
+              Instalację podłączą osoby z uprawnieniami elektrycznymi. Jeśli je masz, napisz o tym, gdy się odezwiemy.
             </span>
           )}
         </HelpOption>
 
-        <HelpOption name="talents" checked={checks.talents} onChange={check("talents")} title="Dołączę do giełdy talentów">
-          Zaoferuj sąsiadom to, co umiesz: koszenie trawnika, korepetycje, ciasto na niedzielę albo drobne naprawy. Kto
-          skorzysta z Twojej pomocy, w zamian wpłaci datek na kapliczkę. Gdy giełda ruszy, odezwiemy się, żeby razem opisać
-          Twoją ofertę.
-          {checks.talents && (
-            <span className="mt-4 block">
-              <label htmlFor="talent" className="block text-[0.9375rem] font-medium text-ink">
-                Jaki talent chcesz zaoferować? (opcjonalnie)
-              </label>
-              <Input id="talent" name="talent" maxLength={300} placeholder="np. korepetycje z angielskiego, pieczenie ciast" value={values.talent} onChange={set("talent")} className={cn(fieldClass, "mt-2")} />
-            </span>
-          )}
+        <HelpOption
+          name="talents"
+          icon={HandHeartIcon}
+          checked={checks.talents}
+          onChange={check("talents")}
+          title="Dołączę do giełdy talentów"
+          description="Zaoferuj sąsiadom to, co umiesz: koszenie trawnika, korepetycje, ciasto na niedzielę albo drobne naprawy. Kto skorzysta z Twojej pomocy, w zamian wpłaci datek na kapliczkę. Gdy giełda ruszy, odezwiemy się, żeby razem opisać Twoją ofertę."
+        >
+          <label htmlFor="talent" className="block text-[0.9375rem] font-medium text-ink">
+            Jaki talent chcesz zaoferować? (opcjonalnie)
+          </label>
+          <Input id="talent" name="talent" maxLength={300} placeholder="np. korepetycje z angielskiego, pieczenie ciast" value={values.talent} onChange={set("talent")} className={cn(fieldClass, "mt-2")} />
         </HelpOption>
 
-        <HelpOption name="newsletter" checked={checks.newsletter} onChange={check("newsletter")} title="Chcę dostawać wieści o postępach">
-          Krótki e-mail mniej więcej raz w miesiącu: co już zrobione, ile zebraliśmy i gdzie przyda się pomoc. Wypiszesz się
-          jednym kliknięciem.
-        </HelpOption>
+        <HelpOption
+          name="newsletter"
+          icon={MailOpenIcon}
+          checked={checks.newsletter}
+          onChange={check("newsletter")}
+          title="Chcę dostawać wieści o postępach"
+          description="Krótki e-mail mniej więcej raz w miesiącu: co już zrobione, ile zebraliśmy i gdzie przyda się pomoc. Wypiszesz się jednym kliknięciem."
+        />
 
         {errors.help && <FieldError id="help-error">{errors.help}</FieldError>}
       </fieldset>
@@ -230,32 +236,63 @@ function FieldError({ id, children }: { id: string; children: React.ReactNode })
 
 function HelpOption({
   name,
+  icon: Icon,
   title,
+  description,
   checked,
   onChange,
   field,
   children,
 }: {
   name: string;
+  icon: LucideIcon;
   title: string;
+  description: string;
   checked: boolean;
   onChange: (v: boolean) => void;
   field?: boolean;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
+  const id = useId();
   return (
-    <div className={cn("border p-5 transition-colors sm:p-6", checked ? "border-royal bg-paper" : "border-line bg-paper/50")}>
-      <label className="flex cursor-pointer items-start gap-4 text-lg font-medium text-ink">
+    <div
+      className={cn(
+        "relative border bg-paper transition-[border-color,box-shadow] duration-200",
+        checked
+          ? "border-royal shadow-[inset_0_0_0_1px_var(--color-royal),0_18px_40px_-28px_rgb(10_16_36/0.55)]"
+          : "border-line hover:border-line-strong",
+      )}
+    >
+      <span aria-hidden="true" className={cn("absolute inset-y-0 left-0 w-1 transition-colors", checked ? "bg-gilt" : "bg-transparent")} />
+      <label className="relative block cursor-pointer p-5 sm:flex sm:items-start sm:gap-5 sm:p-6">
         <Checkbox
           name={name}
+          aria-labelledby={`${id}-title`}
+          aria-describedby={`${id}-desc`}
           data-field={field ? "help" : undefined}
           checked={checked}
           onCheckedChange={(v) => onChange(v === true)}
-          className="mt-1 size-5"
+          className="absolute! top-5 right-5 size-5 sm:top-7 sm:right-6"
         />
-        {title}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "grid size-12 shrink-0 place-items-center rounded-full border transition-colors duration-200 sm:size-14",
+            checked ? "border-royal bg-royal text-gilt" : "border-gilt/50 bg-sand/70 text-clay",
+          )}
+        >
+          <Icon strokeWidth={1.5} className="size-6 sm:size-7" />
+        </span>
+        <span className="mt-4 block min-w-0 flex-1 sm:mt-0 sm:pr-9">
+          <span id={`${id}-title`} className="block pt-0.5 text-lg leading-snug font-medium text-ink">
+            {title}
+          </span>
+          <span id={`${id}-desc`} className="mt-1.5 block text-ink-soft">
+            {description}
+          </span>
+        </span>
       </label>
-      <div className="mt-1.5 pl-9 text-ink-soft">{children}</div>
+      {checked && children && <div className="border-t border-line/70 px-5 pt-4 pb-5 sm:pr-6 sm:pl-[6.25rem]">{children}</div>}
     </div>
   );
 }
