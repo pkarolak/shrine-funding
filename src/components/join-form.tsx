@@ -199,7 +199,7 @@ export function JoinForm() {
           checked={checks.financial}
           onChange={check("financial")}
           title="Pomogę finansowo"
-          description="Wesprzesz budowę datkiem. Gdy ruszymy ze zbiórką, prześlemy numer konta parafii i napiszemy, jak wpłacić."
+          description="Wpłaty można już dokonać na konto parafii z dopiskiem „Na Kapliczkę Matki Bożej”."
         />
 
         {errors.help && <FieldError id="help-error">{errors.help}</FieldError>}

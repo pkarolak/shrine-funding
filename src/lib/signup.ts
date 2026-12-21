@@ -6,7 +6,7 @@ export const controller = {
 };
 
 /* bump whenever the consent wording or the privacy notice changes; stored with every submission */
-export const consentVersion = "2026-12-21.3";
+export const consentVersion = "2026-12-21.4";
 
 export const consents = {
   data: "Wyrażam zgodę na przetwarzanie moich danych osobowych podanych w formularzu przez Parafię pw. Ścięcia św. Jana Chrzciciela w Poznaniu w celu organizacji budowy kapliczki Matki Bożej Gietrzwałdzkiej i obsługi mojego zgłoszenia.",
