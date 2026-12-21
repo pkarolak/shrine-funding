@@ -62,7 +62,7 @@ export default function JoinPage() {
             <div className="lg:sticky lg:top-10">
               <p className="eyebrow">Zgłoszenie</p>
               <h2 className="mt-4 text-[2.25rem] leading-[1.1] font-normal text-ink sm:text-[3rem]">
-                Jak chcesz <span className="script script-inline text-clay">pomóc?</span>
+                Czy chcesz nam <span className="script script-inline text-clay">pomóc?</span>
               </h2>
               <p className="mt-5 text-ink-soft">
                 Zgłoszenie do niczego nie zobowiązuje. Koordynatorzy zaplanują prace i odezwą się mailem albo
