@@ -17,10 +17,10 @@ const seededQueue: SubmittedTalent[] = [
 ];
 
 const income = [
-  { label: "Przelewy na konto parafii", amount: 1_090 },
-  { label: "Zrzutka internetowa", amount: 600 },
-  { label: "Talenty", amount: 710 },
-  { label: "Taca (niedziele 8.11 i 6.12)", amount: 600 },
+  { label: "Przelewy na konto parafii", amount: 3_000 },
+  { label: "Zrzutka internetowa", amount: 0 },
+  { label: "Talenty", amount: 0 },
+  { label: "Taca (niedziele 8.11 i 6.12)", amount: 0 },
 ];
 
 export function AdminPreview() {

@@ -94,10 +94,12 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
               <div className="mt-8">
                 <TalentContact talent={talent} />
               </div>
-              <p className="mt-5 rounded-2xl bg-ink/[0.04] px-4 py-3 text-sm text-muted-ink">
-                Ten talent przyniósł już <strong className="font-medium text-ink">{formatPLN(talent.raised)}</strong> na
-                kapliczkę.
-              </p>
+              {talent.raised > 0 && (
+                <p className="mt-5 rounded-2xl bg-ink/[0.04] px-4 py-3 text-sm text-muted-ink">
+                  Ten talent przyniósł już <strong className="font-medium text-ink">{formatPLN(talent.raised)}</strong> na
+                  kapliczkę.
+                </p>
+              )}
             </aside>
           </div>
         </div>

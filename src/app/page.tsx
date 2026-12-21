@@ -101,15 +101,15 @@ export default function HomePage() {
 
           <div className="relative isolate mx-auto aspect-[4/5] w-full max-w-md outline outline-offset-[0.9rem] outline-gilt/70 lg:col-span-5 lg:col-start-8 lg:mr-[0.9rem] lg:ml-auto lg:h-[min(calc(100svh-14rem),38rem)] lg:w-auto lg:max-w-none">
             <div aria-hidden="true" className="stars absolute -top-10 -right-[50vw] -bottom-10 left-[30%] -z-10 bg-royal [--vault-shade:0.25]" />
-            <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_38%,var(--color-paper-light)_10%,var(--color-sand)_70%,var(--color-clay-light)_130%)] shadow-[0_30px_60px_-24px_rgb(10_16_36/0.7)]">
-              <div className="absolute inset-x-[14%] top-[7%] bottom-[6%]">
+            <div className="absolute inset-0 overflow-hidden bg-paper shadow-[0_30px_60px_-24px_rgb(10_16_36/0.7)]">
+              <div className="absolute inset-x-[10%] inset-y-[6%]">
                 <Image
-                  src="/images/figura-krolowa-polski.webp"
-                  alt="Figura Matki Bożej Gietrzwałdzkiej Królowej Polski: Maryja na tronie, w koronie, z berłem i jabłkiem królewskim"
+                  src="/images/ryciny/figura.webp"
+                  alt="Rycina: figura Matki Bożej Gietrzwałdzkiej Królowej Polski, Maryja na tronie, w koronie, z berłem i jabłkiem królewskim"
                   fill
                   priority
                   sizes="(min-width: 1024px) 18vw, 50vw"
-                  className="animate-develop object-contain object-bottom drop-shadow-[0_18px_20px_rgb(42_35_33/0.35)]"
+                  className="animate-develop object-contain"
                 />
               </div>
             </div>
@@ -254,17 +254,14 @@ export default function HomePage() {
       <section className="stars py-16 [--vault-shade:0.15] sm:py-24 lg:py-32">
         <div className="container-page">
           <div className="plaque mx-auto grid max-w-6xl items-center gap-10 bg-paper p-6 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[16rem] overflow-hidden bg-[radial-gradient(ellipse_at_50%_38%,var(--color-paper-light)_10%,var(--color-sand)_70%,var(--color-clay-light)_130%)] shadow-[0_24px_50px_-20px_rgb(5_10_30/0.5)] sm:max-w-xs lg:col-span-5 lg:max-w-none">
-              <div className="absolute inset-x-[14%] top-[7%] bottom-[6%]">
-                <Image
-                  src="/images/figura-krolowa-polski.webp"
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 16vw, 45vw"
-                  className="object-contain object-bottom drop-shadow-[0_18px_20px_rgb(42_35_33/0.35)]"
-                />
-              </div>
-            </div>
+            <Image
+              src="/images/ryciny/figura.webp"
+              alt=""
+              width={539}
+              height={1118}
+              sizes="(min-width: 1024px) 18rem, 12rem"
+              className="mx-auto h-auto w-48 sm:w-56 lg:col-span-5 lg:w-64"
+            />
             <div className="lg:col-span-7">
               <p className="eyebrow">Poświęcenie · 9 maja 2027</p>
               <h2 className="mt-5 text-[2.25rem] leading-[1.12] font-normal text-ink sm:text-[3rem]">
