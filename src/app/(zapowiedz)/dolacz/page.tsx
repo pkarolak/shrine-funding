@@ -12,12 +12,6 @@ export const metadata: Metadata = {
     "Na 150-lecie objawień w Gietrzwałdzie parafia na Morasku stawia kapliczkę z figurą Matki Bożej. Zgłoś się do pomocy przy budowie, do giełdy talentów albo zapisz się na wieści.",
 };
 
-const facts = [
-  { label: "Gdzie", text: "Na wzniesieniu przy cmentarzu parafialnym, ul. Morasko." },
-  { label: "Co", text: "Ceglany postument zwieńczony krzyżem, z przeszkloną wnęką na figurę Matki Bożej Gietrzwałdzkiej Królowej Polski." },
-  { label: "Kiedy", text: "Poświęcenie 9 maja 2027 roku." },
-];
-
 export default function JoinPage() {
   return (
     <>
@@ -28,18 +22,18 @@ export default function JoinPage() {
             <h1 className="mt-4 text-[2.5rem] leading-[1.04] font-normal text-ink sm:text-[3.25rem]">
               Zbudujmy razem kapliczkę <span className="script script-inline text-clay">na Morasku</span>
             </h1>
-            <p className="mt-5 max-w-[34rem] text-lg text-ink-soft">
-              Chcemy postawić ją wspólnie: własnymi rękami, talentami i modlitwą. Zostaw kontakt i zadeklaruj, jak
-              chcesz pomóc, a odezwiemy się, gdy ruszymy.
-            </p>
-            <dl className="mt-7 grid max-w-[34rem] gap-3 border-t border-line pt-6 text-ink">
-              {facts.map((f) => (
-                <div key={f.label} className="grid grid-cols-[4.5rem_1fr] gap-3">
-                  <dt className="eyebrow pt-1">{f.label}</dt>
-                  <dd>{f.text}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-5 max-w-[34rem] space-y-4 text-lg text-ink-soft">
+              <p>
+                <strong className="font-semibold text-ink">Na wzniesieniu przy cmentarzu parafialnym przy ul. Morasko</strong>{" "}
+                stanie ceglany postument zwieńczony krzyżem, a w jego przeszklonej wnęce figura Matki Bożej
+                Gietrzwałdzkiej Królowej Polski.
+              </p>
+              <p>
+                Chcemy postawić kapliczkę wspólnie, własnymi rękami, talentami i modlitwą, i poświęcić ją{" "}
+                <strong className="font-semibold text-ink">9 maja 2027 roku</strong>. Zostaw kontakt i zadeklaruj, jak
+                chcesz pomóc, a odezwiemy się, gdy ruszymy.
+              </p>
+            </div>
             <a href="#zgloszenie" className={cn(buttonVariants({ size: "xl" }), "group/button mt-8")}>
               Zgłoś się do pomocy
               <ArrowDownIcon aria-hidden="true" className="transition-transform duration-300 group-hover/button:translate-y-0.5" />
