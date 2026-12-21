@@ -17,7 +17,7 @@ export default function JoinPage() {
     <>
       <section className="overflow-hidden border-b border-line/70 pt-8 pb-12 sm:pt-12 lg:py-12">
         <div className="container-page grid items-center gap-10 lg:grid-cols-12 lg:gap-0">
-          <div className="animate-enter lg:col-span-7">
+          <div className="animate-enter lg:col-span-6">
             <p className="eyebrow">150 lat objawień w Gietrzwałdzie</p>
             <h1 className="mt-4 text-[2.5rem] leading-[1.04] font-normal text-ink sm:text-[3.25rem]">
               Zbudujmy kapliczkę <span className="script script-inline text-clay">na Morasku</span>
@@ -36,16 +36,16 @@ export default function JoinPage() {
             </a>
           </div>
 
-          <div className="relative isolate mx-auto aspect-[3/4] w-full max-w-[18rem] outline outline-offset-[0.75rem] outline-gilt/70 sm:max-w-xs lg:col-span-4 lg:col-start-9 lg:mr-[0.75rem] lg:ml-auto lg:w-full">
-            <div aria-hidden="true" className="stars absolute -top-12 -right-[50vw] -bottom-12 left-[30%] -z-10 bg-royal [--vault-shade:0.25]" />
+          <div className="relative isolate mx-auto aspect-[3/4] w-full max-w-sm outline outline-offset-[0.9rem] outline-gilt/70 sm:max-w-md lg:col-span-6 lg:mr-[0.9rem] lg:ml-auto lg:max-w-none">
+            <div aria-hidden="true" className="stars absolute -top-14 -right-[50vw] -bottom-14 left-[18%] -z-10 bg-royal [--vault-shade:0.25]" />
             <div className="absolute inset-0 overflow-hidden bg-paper shadow-[0_30px_60px_-24px_rgb(10_16_36/0.7)]">
               <Image
                 src="/images/ryciny/kapliczka-figura.webp"
                 alt="Rycina: murowana kapliczka z krzyżem na szczycie i figurą Matki Bożej Królowej Polski we wnęce"
                 fill
                 priority
-                sizes="(min-width: 1024px) 22vw, 18rem"
-                className="animate-develop object-contain p-[6%] mix-blend-multiply"
+                sizes="(min-width: 1024px) 42vw, (min-width: 640px) 28rem, 24rem"
+                className="animate-develop object-contain p-[4%] mix-blend-multiply"
               />
             </div>
           </div>
