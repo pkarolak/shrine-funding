@@ -101,15 +101,17 @@ export default function HomePage() {
 
           <div className="relative isolate mx-auto aspect-[4/5] w-full max-w-md outline outline-offset-[0.9rem] outline-gilt/70 lg:col-span-5 lg:col-start-8 lg:mr-[0.9rem] lg:ml-auto lg:h-[min(calc(100svh-14rem),38rem)] lg:w-auto lg:max-w-none">
             <div aria-hidden="true" className="stars absolute -top-10 -right-[50vw] -bottom-10 left-[30%] -z-10 bg-royal [--vault-shade:0.25]" />
-            <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-24px_rgb(10_16_36/0.7)]">
-              <Image
-                src="/images/matka-boza-gietrzwaldzka.webp"
-                alt="Obraz Matki Bożej Gietrzwałdzkiej z Dzieciątkiem Jezus na złotym tle"
-                fill
-                priority
-                sizes="(min-width: 1024px) 34vw, 90vw"
-                className="animate-develop object-cover object-[60%_30%]"
-              />
+            <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_38%,var(--color-paper-light)_10%,var(--color-sand)_70%,var(--color-clay-light)_130%)] shadow-[0_30px_60px_-24px_rgb(10_16_36/0.7)]">
+              <div className="absolute inset-x-[14%] top-[7%] bottom-[6%]">
+                <Image
+                  src="/images/figura-krolowa-polski.webp"
+                  alt="Figura Matki Bożej Gietrzwałdzkiej Królowej Polski: Maryja na tronie, w koronie, z berłem i jabłkiem królewskim"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 18vw, 50vw"
+                  className="animate-develop object-contain object-bottom drop-shadow-[0_18px_20px_rgb(42_35_33/0.35)]"
+                />
+              </div>
             </div>
           </div>
         </div>
