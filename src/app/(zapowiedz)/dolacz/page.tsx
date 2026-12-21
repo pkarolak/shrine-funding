@@ -16,7 +16,7 @@ export default function JoinPage() {
   return (
     <>
       <section className="overflow-hidden border-b border-line/70 pt-8 pb-12 sm:pt-12 lg:py-12">
-        <div className="container-page grid items-center gap-10 lg:grid-cols-12 lg:gap-0">
+        <div className="container-page grid items-center gap-16 lg:grid-cols-12 lg:gap-0">
           <div className="animate-enter lg:col-span-6">
             <p className="eyebrow">150 lat objawień w Gietrzwałdzie</p>
             <h1 className="mt-4 text-[2.5rem] leading-[1.04] font-normal text-ink sm:text-[3.25rem]">
@@ -30,14 +30,14 @@ export default function JoinPage() {
               </p>
               <p>Zostaw kontakt, jeżeli chcesz włączyć się w to dzieło albo śledzić jego postępy.</p>
             </div>
-            <a href="#zgloszenie" className={cn(buttonVariants({ size: "xl" }), "group/button mt-8")}>
+            <a href="#zgloszenie" className={cn(buttonVariants({ size: "xl" }), "group/button mt-8 w-full sm:w-auto")}>
               Zgłoś się do pomocy
               <ArrowDownIcon aria-hidden="true" className="transition-transform duration-300 group-hover/button:translate-y-0.5" />
             </a>
           </div>
 
-          <div className="relative isolate mx-auto aspect-[3/4] w-full max-w-sm outline outline-offset-[0.9rem] outline-gilt/70 sm:max-w-md lg:col-span-6 lg:mr-[0.9rem] lg:ml-auto lg:max-w-none">
-            <div aria-hidden="true" className="stars absolute -top-14 -right-[50vw] -bottom-14 left-[18%] -z-10 bg-royal [--vault-shade:0.25]" />
+          <div className="relative isolate mx-auto aspect-[3/4] w-[calc(100%-2rem)] max-w-xs outline outline-offset-[0.9rem] outline-gilt/70 sm:max-w-md lg:col-span-6 lg:mr-[0.9rem] lg:ml-auto lg:w-full lg:max-w-none">
+            <div aria-hidden="true" className="stars absolute -top-7 -right-[50vw] -bottom-7 left-[18%] lg:-top-14 lg:-bottom-14 -z-10 bg-royal [--vault-shade:0.25]" />
             <div className="absolute inset-0 overflow-hidden bg-paper shadow-[0_30px_60px_-24px_rgb(10_16_36/0.7)]">
               <Image
                 src="/images/ryciny/kapliczka-figura.webp"
