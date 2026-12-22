@@ -81,7 +81,7 @@ const html = `<!doctype html>
   .cta { display: flex; gap: 4mm; align-items: stretch; margin-top: 6mm; padding-top: 4mm; border-top: 0.25mm solid #b8955a; }
   .qr { flex: none; width: 17mm; }
   .qr svg { display: block; width: 17mm; height: 17mm; }
-  .info { display: flex; flex-direction: column; justify-content: space-between; }
+  .info { display: flex; flex-direction: column; justify-content: center; gap: 1.8mm; }
   .label { font-size: 6.4pt; line-height: 1.25; color: #8a6a2e; }
   .value { margin-top: 0.4mm; font: 600 8.8pt/1.15 Inter, sans-serif; letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
 </style>
