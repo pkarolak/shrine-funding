@@ -14,9 +14,9 @@ export const campaign = {
 
 export const bank = {
   recipient: "Parafia Rzymskokatolicka pw. Ścięcia św. Jana Chrzciciela",
-  address: "Poznań-Morasko",
-  account: "00 0000 0000 0000 0000 0000 0000",
-  title: "Darowizna na kapliczkę MB Gietrzwałdzkiej",
+  address: "ul. Sióstr Misjonarek 8, 61-680 Poznań",
+  account: "22 1020 4027 0000 1902 1266 5271",
+  title: "Na Kapliczkę Matki Bożej",
 };
 
 export const fundraiserUrl = "https://zrzutka.pl/";

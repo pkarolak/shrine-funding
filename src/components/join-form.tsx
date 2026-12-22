@@ -13,11 +13,13 @@ import {
 } from "lucide-react";
 
 import { submitSignup } from "@/app/(zapowiedz)/dolacz/actions";
+import { CopyRow } from "@/components/transfer-details";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { bank } from "@/lib/data";
 import { buildTasks, consents, parseSignup, type SignupField, type SignupState } from "@/lib/signup";
 import { cn } from "@/lib/utils";
 
@@ -191,7 +193,10 @@ export function JoinForm() {
           onChange={check("financial")}
           title="Pomogę finansowo"
           description="Wpłaty można już dokonać na konto parafii z dopiskiem „Na Kapliczkę Matki Bożej”."
-        />
+        >
+          <CopyRow label="Numer konta parafii" value={bank.account.replace(/\s/g, "")} display={bank.account} />
+          <CopyRow label="Tytuł przelewu" value={bank.title} />
+        </HelpOption>
 
         <HelpOption
           name="newsletter"

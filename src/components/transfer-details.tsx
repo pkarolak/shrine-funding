@@ -14,7 +14,7 @@ export function zbpPayload(amount: number, title: string) {
   return `|PL|${account}|${grosze}|${"Parafia Morasko".slice(0, 20)}|${title.slice(0, 32)}|||`;
 }
 
-function CopyRow({ label, value, display }: { label: string; value: string; display?: string }) {
+export function CopyRow({ label, value, display }: { label: string; value: string; display?: string }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value);
@@ -70,9 +70,6 @@ export function TransferDetails({ amount, title }: { amount: number; title: stri
           Zeskanuj w aplikacji banku — dane wypełnią się same
         </p>
       </div>
-      <p className="text-sm text-muted-ink sm:col-span-2">
-        Numer konta w wersji pokazowej jest fikcyjny. Docelowo podamy rachunek parafii przeznaczony na kapliczkę.
-      </p>
     </div>
   );
 }
