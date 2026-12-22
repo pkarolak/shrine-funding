@@ -11,11 +11,20 @@ ani klucza, więc nikt nie dopisze wierszy z pominięciem formularza.
 3. **Ustawienia projektu** (ikona zębatki) → **Właściwości skryptu** → dodaj:
    - `SECRET` – długi losowy ciąg, np. wynik `openssl rand -hex 32`,
    - `SEND_CONFIRMATION` – `tak`, jeśli zgłaszający ma dostać e-mail z podziękowaniem (wysyłany z konta parafii;
-     limit dla zwykłego konta Gmail to 100 wiadomości dziennie).
+     limit dla zwykłego konta Gmail to 100 wiadomości dziennie),
+   - `REPLY_TO` – `kontakt@kapliczkamorasko.pl` (odpowiedzi na potwierdzenia trafiają tam, a nie na Gmail parafii),
+   - `NOTIFY_EMAILS` – adresy koordynatorów po przecinku (dzienne podsumowanie nowych zgłoszeń).
 4. **Wdróż → Nowe wdrożenie → Aplikacja internetowa**:
    - Wykonaj jako: **Ja** (konto parafii),
    - Kto ma dostęp: **Każdy**.
    Zatwierdź uprawnienia i skopiuj adres aplikacji (kończy się na `/exec`).
+5. **Wyzwalacze** (ikona budzika) → **Dodaj wyzwalacz** → funkcja `dailyDigest`, źródło: według czasu,
+   codziennie, 19:00–20:00. Przy pierwszym uruchomieniu zatwierdź uprawnienia.
+6. Test: w edytorze wybierz funkcję `testSignup` → **Uruchom**. W arkuszu pojawi się wiersz „Test Testowy”,
+   a na `REPLY_TO` przyjdzie potwierdzenie z numerem konta. Usuń ten wiersz.
+
+Jeśli usuwacie wiersze (np. na prośbę o usunięcie danych), podsumowanie może pominąć zgłoszenia z tego dnia.
+W razie wątpliwości ustaw `DIGEST_ROW` na numer ostatniego wiersza, który już omówiliście.
 
 Przy pierwszym zgłoszeniu skrypt sam utworzy zakładkę „Zgłoszenia” z nagłówkami.
 
