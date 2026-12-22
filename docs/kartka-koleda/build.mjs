@@ -78,13 +78,12 @@ const html = `<!doctype html>
   .date strong { font-weight: 600; }
   .etching { display: block; width: 50mm; height: 88mm; object-fit: contain; object-position: center bottom; }
 
-  .cta { padding-top: 4mm; border-top: 0.25mm solid #b8955a; }
-  .row { display: grid; grid-template-columns: 14mm 1fr; column-gap: 4mm; align-items: center; }
-  .row + .row { margin-top: 4mm; }
-  .qr svg { display: block; width: 14mm; height: 14mm; }
-  .label { font-size: 6.5pt; line-height: 1.3; color: #8a6a2e; }
-  .value { margin-top: 0.8mm; font: 600 9pt/1.2 Inter, sans-serif; letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
-  .value + .label { margin-top: 0.8mm; }
+  .cta { display: flex; gap: 4mm; align-items: stretch; margin-top: 6mm; padding-top: 4mm; border-top: 0.25mm solid #b8955a; }
+  .qr { flex: none; width: 17mm; }
+  .qr svg { display: block; width: 17mm; height: 17mm; }
+  .info { display: flex; flex-direction: column; justify-content: space-between; }
+  .label { font-size: 6.4pt; line-height: 1.25; color: #8a6a2e; }
+  .value { margin-top: 0.4mm; font: 600 8.8pt/1.15 Inter, sans-serif; letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -101,13 +100,10 @@ const html = `<!doctype html>
     </section>
 
     <section class="cta">
-      <div class="row">
-        <div class="qr">${qr}</div>
+      <div class="qr">${qr}</div>
+      <div class="info">
         <div><p class="label">Zgłoś się do pomocy</p><p class="value">${shownUrl}</p></div>
-      </div>
-      <div class="row">
-        <span></span>
-        <div><p class="label">Wpłaty na konto parafii</p><p class="value">${account}</p><p class="label">z dopiskiem „${transferTitle}”</p></div>
+        <div><p class="label">Konto parafii, tytuł: „${transferTitle}”</p><p class="value">${account}</p></div>
       </div>
     </section>
   </main>
