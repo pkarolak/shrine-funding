@@ -6,6 +6,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import QRCode from "qrcode";
+import sharp from "sharp";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../..");
@@ -22,6 +23,9 @@ const qr = await QRCode.toString(url, {
   margin: 0,
   color: { dark: "#1a2036", light: "#0000" },
 });
+
+const etching = await sharp(join(root, "public/images/ryciny/kapliczka-figura.webp")).trim().png().toBuffer();
+const etchingSrc = `data:image/png;base64,${etching.toString("base64")}`;
 
 const mark = `<svg viewBox="16 4 88 108" aria-hidden="true">
   <g fill="#b8955a" fill-rule="evenodd">
@@ -65,22 +69,19 @@ const html = `<!doctype html>
   .logo b { display: block; font: 500 8.5pt/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; }
   .logo small { display: block; margin-top: 0.8mm; font-size: 5pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8a6a2e; }
 
-  .hero { flex: 1; display: grid; grid-template-columns: 1fr 50mm; gap: 0; align-items: center; margin-right: -3mm; }
-  h1 { font: 400 19pt/1.02 "Inter Tight", sans-serif; letter-spacing: -0.035em; }
-  h1 .script { display: block; font-size: 19.5pt; line-height: 1.05; letter-spacing: 0; white-space: nowrap; }
-  .lead { margin-top: 4mm; font-size: 8pt; line-height: 1.45; color: #383d52; }
+  .hero { flex: 1; display: grid; grid-template-columns: 1fr 55mm; gap: 2mm; align-items: center; margin-right: -2mm; }
+  h1 { font: 400 17pt/1.04 "Inter Tight", sans-serif; letter-spacing: -0.035em; }
+  h1 .script { display: block; font-size: 17pt; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
+  .lead { margin-top: 4mm; font-size: 7.6pt; line-height: 1.45; }
   .lead strong { font-weight: 600; color: #8a6a2e; }
-  .date { margin-top: 3mm; font-size: 8pt; }
+  .date { margin-top: 3mm; font-size: 7.6pt; }
   .date strong { font-weight: 600; }
-  .etching { width: 50mm; height: 84mm; object-fit: contain; }
+  .etching { display: block; width: 55mm; height: 98mm; object-fit: contain; object-position: center bottom; }
 
-  .cta { display: grid; grid-template-columns: 20mm 1fr; gap: 4mm; align-items: center; padding-top: 4mm; border-top: 0.25mm solid #b8955a; }
-  .qr svg { display: block; width: 20mm; height: 20mm; }
-  .k { font-size: 5.6pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8a6a2e; }
-  .url { margin-top: 1mm; font: 500 10.5pt/1.1 "Inter Tight", sans-serif; letter-spacing: -0.01em; color: #1b2d5c; }
-  .k.pay { margin-top: 3mm; }
-  .acc { margin-top: 1mm; font-size: 7.6pt; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-  .title { margin-top: 0.6mm; font-size: 6.6pt; color: #383d52; }
+  .cta { display: grid; grid-template-columns: 18mm 1fr; gap: 4mm; align-items: center; padding-top: 3.5mm; border-top: 0.25mm solid #b8955a; font-size: 7.4pt; line-height: 1.4; }
+  .qr svg { display: block; width: 18mm; height: 18mm; }
+  .cta strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cta p + p { margin-top: 1.8mm; }
 </style>
 </head>
 <body>
@@ -90,20 +91,17 @@ const html = `<!doctype html>
     <section class="hero">
       <div>
         <h1>Zbudujmy kapliczkę <span class="script">na Morasku</span></h1>
-        <p class="lead">Na <strong>150-lecie objawień w Gietrzwałdzie</strong> stawiamy <strong>kapliczkę Matki Bożej</strong> przy cmentarzu na Morasku.</p>
-        <p class="date">Poświęcenie: <strong>9 maja 2027</strong></p>
+        <p class="lead">Na <strong>150-lecie objawień w Gietrzwałdzie</strong> stawiamy <strong>kapliczkę Matki Bożej</strong> przy cmentarzu na&nbsp;Morasku.</p>
+        <p class="date">Poświęcenie:<br><strong>9 maja 2027</strong></p>
       </div>
-      <img class="etching" src="${asset("public/images/ryciny/kapliczka-figura.webp")}" alt="">
+      <img class="etching" src="${etchingSrc}" alt="">
     </section>
 
     <section class="cta">
       <div class="qr">${qr}</div>
       <div>
-        <p class="k">Zgłoś się do pomocy</p>
-        <p class="url">${shownUrl}</p>
-        <p class="k pay">Wpłaty na konto parafii</p>
-        <p class="acc">${account}</p>
-        <p class="title">z dopiskiem „${transferTitle}”</p>
+        <p>Zgłoś się do pomocy:<br><strong>${shownUrl}</strong></p>
+        <p>Wpłaty na konto parafii:<br><strong>${account}</strong><br>z dopiskiem „${transferTitle}”</p>
       </div>
     </section>
   </main>
