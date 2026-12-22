@@ -1,8 +1,8 @@
 // Kartka A6 na kolędę: node docs/kartka-koleda/build.mjs
-// Składa kartka-a6.html (z kodem QR), drukuje ją przez Chrome do kartka-a6.pdf
-// i przycina stronę do dokładnego A6 (a6-box.swift, wymaga macOS z Xcode CLT).
+// Składa kartka-a6.html (z kodem QR), drukuje ją przez Chrome, przycina stronę do dokładnego A6
+// (a6-box.swift, wymaga macOS z Xcode CLT) i konwertuje do PDF/X-3 w CMYK FOGRA39 (Ghostscript: brew install ghostscript).
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import QRCode from "qrcode";
@@ -24,8 +24,14 @@ const qr = await QRCode.toString(url, {
   color: { dark: "#1a2036", light: "#0000" },
 });
 
-const etching = await sharp(join(root, "public/images/ryciny/kapliczka-figura.webp")).trim().png().toBuffer();
-const etchingSrc = `data:image/png;base64,${etching.toString("base64")}`;
+// a single-channel JPEG passes through Chrome as DeviceGray, which Ghostscript maps to the black plate only
+const etching = await sharp(join(root, "public/images/ryciny/kapliczka-figura.webp"))
+  .trim()
+  .flatten({ background: "#fff" })
+  .toColourspace("b-w")
+  .jpeg({ quality: 95, chromaSubsampling: "4:4:4" })
+  .toBuffer();
+const etchingSrc = `data:image/jpeg;base64,${etching.toString("base64")}`;
 
 const mark = `<svg viewBox="16 4 88 108" aria-hidden="true">
   <g fill="#b8955a" fill-rule="evenodd">
@@ -65,25 +71,25 @@ const html = `<!doctype html>
   .script { font-family: Poltawski, serif; font-style: italic; font-weight: 400; color: #8a6a2e; }
 
   .logo { display: flex; align-items: center; gap: 2mm; }
-  .logo svg { width: 8mm; height: auto; }
-  .logo b { display: block; font: 500 8.5pt/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; }
-  .logo small { display: block; margin-top: 0.8mm; font-size: 5pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8a6a2e; }
+  .logo svg { width: 9mm; height: auto; }
+  .logo b { display: block; font: 500 9.6pt/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; }
+  .logo small { display: block; margin-top: 0.9mm; font-size: 6pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8a6a2e; }
 
-  .hero { flex: 1; display: grid; grid-template-columns: 1fr 55mm; gap: 2mm; align-items: center; margin-right: -2mm; }
-  h1 { font: 400 17pt/1.04 "Inter Tight", sans-serif; letter-spacing: -0.035em; }
-  h1 .script { display: block; font-size: 17pt; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
-  .lead { margin-top: 4mm; font-size: 7.6pt; line-height: 1.45; }
+  .hero { flex: 1; display: grid; grid-template-columns: 1fr 47mm; gap: 2mm; align-items: center; margin-right: -2mm; }
+  h1 { font: 400 19pt/1.04 "Inter Tight", sans-serif; letter-spacing: -0.035em; }
+  h1 .script { display: block; font-size: 19pt; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
+  .lead { margin-top: 4mm; font-size: 9pt; line-height: 1.45; }
   .lead strong { font-weight: 600; color: #8a6a2e; }
-  .date { margin-top: 3mm; font-size: 7.6pt; }
+  .date { margin-top: 3mm; font-size: 9pt; line-height: 1.35; }
   .date strong { font-weight: 600; }
-  .etching { display: block; width: 50mm; height: 88mm; object-fit: contain; object-position: center bottom; }
+  .etching { display: block; width: 47mm; height: 83mm; object-fit: contain; object-position: center bottom; }
 
   .cta { display: flex; gap: 4mm; align-items: stretch; margin-top: 6mm; padding-top: 4mm; border-top: 0.25mm solid #b8955a; }
-  .qr { flex: none; width: 17mm; }
-  .qr svg { display: block; width: 17mm; height: 17mm; }
+  .qr { flex: none; width: 19mm; }
+  .qr svg { display: block; width: 19mm; height: 19mm; }
   .info { display: flex; flex-direction: column; justify-content: center; gap: 1.8mm; }
-  .label { font-size: 6.4pt; line-height: 1.25; color: #8a6a2e; }
-  .value { margin-top: 0.4mm; font: 600 8.8pt/1.15 Inter, sans-serif; letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
+  .label { font-size: 7.4pt; line-height: 1.25; color: #8a6a2e; }
+  .value { margin-top: 0.4mm; font: 600 9.8pt/1.15 Inter, sans-serif; letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -110,9 +116,39 @@ const html = `<!doctype html>
 </body>
 </html>`;
 
+const cache = join(here, ".cache");
+mkdirSync(cache, { recursive: true });
 const htmlPath = join(here, "kartka-a6.html");
+const rgbPath = join(cache, "kartka-a6-rgb.pdf");
 const pdfPath = join(here, "kartka-a6.pdf");
 writeFileSync(htmlPath, html);
+
+// FOGRA39 (ISO 12647-2 coated paper), the default condition for Polish print shops
+const iccPath = join(cache, "Coated_Fogra39L_VIGC_300.icc");
+if (!existsSync(iccPath)) {
+  const res = await fetch("https://www.color.org/registry/profiles/Coated_Fogra39L_VIGC_300.icc");
+  if (!res.ok) throw new Error(`ICC download failed: ${res.status}`);
+  writeFileSync(iccPath, Buffer.from(await res.arrayBuffer()));
+}
+const pdfxPath = join(cache, "pdfx.ps");
+const psString = (s) => `(${s.replace(/[()\\]/g, "\\$&")})`;
+writeFileSync(
+  pdfxPath,
+  `%!
+[ /GTS_PDFXVersion (PDF/X-3:2002) /Title (Kapliczka na Morasku - kartka A6) /Trapped /False /DOCINFO pdfmark
+[/_objdef {icc_PDFX} /type /stream /OBJ pdfmark
+[{icc_PDFX} << /N 4 >> /PUT pdfmark
+[{icc_PDFX} ${psString(iccPath)} (r) file /PUT pdfmark
+[/_objdef {OutputIntent_PDFX} /type /dict /OBJ pdfmark
+[{OutputIntent_PDFX} <<
+  /Type /OutputIntent /S /GTS_PDFX
+  /OutputCondition (Offset printing, coated paper, ISO 12647-2:2004)
+  /OutputConditionIdentifier (FOGRA39) /RegistryName (http://www.color.org)
+  /DestOutputProfile {icc_PDFX}
+>> /PUT pdfmark
+[{Catalog} << /OutputIntents [ {OutputIntent_PDFX} ] >> /PUT pdfmark
+`,
+);
 
 const chrome = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 execFileSync(chrome, [
@@ -121,8 +157,49 @@ execFileSync(chrome, [
   "--allow-file-access-from-files",
   "--no-pdf-header-footer",
   "--virtual-time-budget=8000",
-  `--print-to-pdf=${pdfPath}`,
+  `--print-to-pdf=${rgbPath}`,
   pathToFileURL(htmlPath).href,
 ]);
-execFileSync("swift", [join(here, "a6-box.swift"), pdfPath]);
+execFileSync("swift", [join(here, "a6-box.swift"), rgbPath]);
+execFileSync(process.env.GS ?? "gs", [
+  "-dBATCH",
+  "-dNOPAUSE",
+  "-dQUIET",
+  "-dNOSAFER",
+  "-sDEVICE=pdfwrite",
+  "-dPDFX=3",
+  "-dCompatibilityLevel=1.4",
+  "-sColorConversionStrategy=CMYK",
+  "-sProcessColorModel=DeviceCMYK",
+  `-sOutputICCProfile=${iccPath}`,
+  "-dOverrideICC=true",
+  "-dRenderIntent=1",
+  "-dAutoFilterColorImages=false",
+  "-dAutoFilterGrayImages=false",
+  "-sColorImageFilter=FlateEncode",
+  "-sGrayImageFilter=FlateEncode",
+  "-dDownsampleColorImages=false",
+  "-dDownsampleGrayImages=false",
+  "-dCompressPages=false",
+  `-sOutputFile=${pdfPath}`,
+  pdfxPath,
+  rgbPath,
+]);
+
+// Replace the profile's conversions of the brand colours with print-tuned values: text and QR on black only
+// (one plate keeps small type sharp), gold with full yellow and less black so it doesn't turn muddy.
+// Keys are Ghostscript's FOGRA39 output for the RGB colours above; values are padded to the same byte length,
+// so the uncompressed content streams keep their /Length and xref offsets.
+const inks = [
+  ["0.761 0.604 0.2 0.788", "0 0 0 1"], // #1a2036 text, QR
+  ["0.149 0.373 0.788 0.482", "0.3 0.45 1 0.3"], // #8a6a2e gold text
+  ["0.149 0.318 0.647 0.227", "0.2 0.35 0.7 0.1"], // #b8955a rule, crown
+];
+let pdf = readFileSync(pdfPath, "latin1");
+for (const [from, to] of inks) {
+  const pattern = new RegExp(`(^|[\\s\\]])${from.replaceAll(".", "\\.")} (k|K)\\b`, "gm");
+  if (!pattern.test(pdf)) throw new Error(`colour ${from} not found; did the ICC profile change?`);
+  pdf = pdf.replace(pattern, (_, pre, op) => `${pre}${to.padEnd(from.length)} ${op}`);
+}
+writeFileSync(pdfPath, pdf, "latin1");
 console.log(pdfPath);
