@@ -76,12 +76,14 @@ const html = `<!doctype html>
   .lead strong { font-weight: 600; color: #8a6a2e; }
   .date { margin-top: 3mm; font-size: 7.6pt; }
   .date strong { font-weight: 600; }
-  .etching { display: block; width: 55mm; height: 98mm; object-fit: contain; object-position: center bottom; }
+  .etching { display: block; width: 50mm; height: 88mm; object-fit: contain; object-position: center bottom; }
 
-  .cta { display: grid; grid-template-columns: 18mm 1fr; gap: 4mm; align-items: center; padding-top: 3.5mm; border-top: 0.25mm solid #b8955a; font-size: 7.4pt; line-height: 1.4; }
-  .qr svg { display: block; width: 18mm; height: 18mm; }
-  .cta strong { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .cta p + p { margin-top: 1.8mm; }
+  .cta { display: grid; grid-template-columns: 15mm 1fr; gap: 4.5mm; align-items: center; padding-top: 4mm; border-top: 0.25mm solid #b8955a; }
+  .qr svg { display: block; width: 15mm; height: 15mm; }
+  .row + .row { margin-top: 2.2mm; padding-top: 2.2mm; border-top: 0.2mm solid #e6dccb; }
+  .label { font-size: 6.4pt; line-height: 1.3; color: #8a6a2e; }
+  .note { margin-top: 0.6mm; }
+  .value { margin-top: 0.5mm; font: 600 8.8pt/1.15 Inter, sans-serif; letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -100,8 +102,8 @@ const html = `<!doctype html>
     <section class="cta">
       <div class="qr">${qr}</div>
       <div>
-        <p>Zgłoś się do pomocy:<br><strong>${shownUrl}</strong></p>
-        <p>Wpłaty na konto parafii:<br><strong>${account}</strong><br>z dopiskiem „${transferTitle}”</p>
+        <div class="row"><p class="label">Zgłoś się do pomocy</p><p class="value">${shownUrl}</p></div>
+        <div class="row"><p class="label">Wpłaty na konto parafii</p><p class="value">${account}</p><p class="label note">z dopiskiem „${transferTitle}”</p></div>
       </div>
     </section>
   </main>
