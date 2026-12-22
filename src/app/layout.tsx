@@ -3,6 +3,7 @@ import { Inter, Inter_Tight } from "next/font/google";
 import localFont from "next/font/local";
 
 import { Toaster } from "@/components/ui/sonner";
+import { baseOpenGraph, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,12 +26,14 @@ const poltawski = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Kapliczka Matki Bożej Gietrzwałdzkiej na Morasku",
     template: "%s · Kapliczka Gietrzwałdzka na Morasku",
   },
   description:
     "Na 150-lecie objawień w Gietrzwałdzie parafia na Morasku stawia przydrożną kapliczkę z figurą Matki Bożej. Wpłać datek albo podziel się talentem.",
+  openGraph: baseOpenGraph,
 };
 
 export const viewport: Viewport = {

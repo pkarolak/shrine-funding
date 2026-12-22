@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-/* SITE_MODE=zapowiedz publishes only the sign-up landing page; anything else serves the full site */
+import { isLaunchMode } from "@/lib/site";
+
 const launchPages = ["/dolacz", "/prywatnosc"];
 
 /* short address printed on the parish leaflet (QR code) */
@@ -9,7 +10,7 @@ const leafletPath = "/pomoc";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname === leafletPath) return NextResponse.rewrite(new URL("/dolacz", request.url));
-  if (process.env.SITE_MODE !== "zapowiedz") return NextResponse.next();
+  if (!isLaunchMode()) return NextResponse.next();
 
   if (pathname === "/") return NextResponse.rewrite(new URL("/dolacz", request.url));
   if (launchPages.includes(pathname)) return NextResponse.next();

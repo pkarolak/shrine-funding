@@ -4,12 +4,21 @@ import { ArrowDownIcon } from "lucide-react";
 
 import { JoinForm } from "@/components/join-form";
 import { buttonVariants } from "@/components/ui/button";
+import { baseOpenGraph, isLaunchMode } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Dołącz do budowy kapliczki",
   description:
     "Na 150-lecie objawień w Gietrzwałdzie parafia na Morasku stawia kapliczkę z figurą Matki Bożej. Zgłoś się do pomocy przy budowie, do giełdy talentów albo zapisz się na wieści.",
+  alternates: { canonical: isLaunchMode() ? "/" : "/dolacz" },
+  openGraph: {
+    ...baseOpenGraph,
+    title: "Zbudujmy kapliczkę na Morasku",
+    description: "Na 150-lecie objawień w Gietrzwałdzie stawiamy kapliczkę Matki Bożej przy cmentarzu na Morasku. Zgłoś się do pomocy.",
+    // Next.js drops a parent opengraph-image when this page sets openGraph without images
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Rycina kapliczki z figurą Matki Bożej i napis „Zbudujmy kapliczkę na Morasku”", type: "image/png" }],
+  },
 };
 
 export default function JoinPage() {
