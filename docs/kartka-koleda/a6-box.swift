@@ -1,21 +1,24 @@
-// Chrome rounds the page to 298.08 × 420 pt; trim it symmetrically to exact A6 (105 × 148 mm).
+// Chrome rounds the page to 298.08 × 420 pt; redraw it centred on an exact A6 page (105 × 148 mm).
 // Usage: swift a6-box.swift file.pdf
+import CoreGraphics
 import Foundation
-import PDFKit
 
 let path = CommandLine.arguments[1]
-guard let doc = PDFDocument(url: URL(fileURLWithPath: path)) else { fatalError("cannot open \(path)") }
+let url = URL(fileURLWithPath: path)
+guard let src = CGPDFDocument(url as CFURL) else { fatalError("cannot open \(path)") }
 
-let a6 = CGSize(width: 105 / 25.4 * 72, height: 148 / 25.4 * 72)
-for i in 0..<doc.pageCount {
-  guard let page = doc.page(at: i) else { continue }
-  let box = page.bounds(for: .mediaBox)
-  let rect = CGRect(
-    x: box.minX + (box.width - a6.width) / 2,
-    y: box.minY + (box.height - a6.height) / 2,
-    width: a6.width,
-    height: a6.height
-  )
-  for kind in [PDFDisplayBox.mediaBox, .cropBox, .trimBox] { page.setBounds(rect, for: kind) }
+let data = NSMutableData()
+var a6 = CGRect(x: 0, y: 0, width: 105 / 25.4 * 72, height: 148 / 25.4 * 72)
+guard let consumer = CGDataConsumer(data: data), let ctx = CGContext(consumer: consumer, mediaBox: &a6, nil) else { fatalError("cannot create PDF") }
+
+for i in 1...src.numberOfPages {
+  guard let page = src.page(at: i) else { continue }
+  let box = page.getBoxRect(.mediaBox)
+  let info = [kCGPDFContextMediaBox: Data(bytes: &a6, count: MemoryLayout<CGRect>.size), kCGPDFContextTrimBox: Data(bytes: &a6, count: MemoryLayout<CGRect>.size)] as CFDictionary
+  ctx.beginPDFPage(info)
+  ctx.translateBy(x: -box.minX - (box.width - a6.width) / 2, y: -box.minY - (box.height - a6.height) / 2)
+  ctx.drawPDFPage(page)
+  ctx.endPDFPage()
 }
-guard doc.write(toFile: path) else { fatalError("cannot write \(path)") }
+ctx.closePDF()
+try! data.write(to: url)
