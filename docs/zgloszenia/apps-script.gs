@@ -148,9 +148,18 @@ function dailyDigest() {
   props.setProperty("DIGEST_ROW", String(end));
 }
 
-/** Manual check from the Apps Script editor: appends a test row and sends the confirmation to REPLY_TO. */
+/** Manual check from the Apps Script editor: requires SECRET, REPLY_TO and SEND_CONFIRMATION=tak; appends a test row, sends the confirmation to REPLY_TO, and throws if the post is not ok. */
 function testSignup() {
   const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty("SECRET")) {
+    throw new Error("Brak właściwości SECRET. Ustaw ją w Ustawieniach projektu, zanim uruchomisz test.");
+  }
+  if (!props.getProperty("REPLY_TO")) {
+    throw new Error("Brak właściwości REPLY_TO. Test wysyła potwierdzenie na ten adres.");
+  }
+  if (props.getProperty("SEND_CONFIRMATION") !== "tak") {
+    throw new Error("Ustaw SEND_CONFIRMATION na „tak”, inaczej test nie wyśle potwierdzenia.");
+  }
   const res = doPost({
     postData: {
       contents: JSON.stringify({
@@ -167,5 +176,9 @@ function testSignup() {
       }),
     },
   });
+  const result = JSON.parse(res.getContent());
+  if (result.ok !== true) {
+    throw new Error("Test zgłoszenia nie powiódł się: " + (result.error || res.getContent()));
+  }
   console.log(res.getContent());
 }
