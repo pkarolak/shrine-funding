@@ -87,7 +87,7 @@ function start() {
 const talent = {
   kind: "talent",
   title: "Koszenie trawnika",
-  category: "Ogród",
+  category: "Dom i ogród",
   description: "Skoszę trawnik.\nMam kosiarkę.",
   suggested: 80,
   unit: "za trawnik",

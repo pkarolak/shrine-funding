@@ -64,7 +64,7 @@ Stan zbiórki zmienia się w Treści → Zbiórka: cel, zebrana kwota, dzień i 
 Talenty przychodzą z formularza `/talenty/dodaj`. Podłączenie opisuje [instrukcja skryptu](../zgloszenia/README.md#5-giełda-talentów).
 
 1. Po zgłoszeniu przychodzi mail z treścią, kontaktem do autora, zdjęciem w załączniku i przyciskiem „Otwórz szkic w panelu”.
-2. Popraw tekst. Usuń z opisu telefon, adres i nazwisko, jeśli autor je wpisał.
+2. Popraw tekst i kategorię, zwłaszcza gdy autor wybrał „Inne”. Usuń z opisu telefon, adres i nazwisko, jeśli je wpisał.
 3. Obejrzyj zdjęcie i wgraj je do szkicu z krótkim opisem. **Plik w panelu jest publiczny od razu**, także przed
    publikacją, więc nie wgrywaj zdjęć, których nie chcesz pokazać.
 4. „Publikuj”. Oferta pojawia się na stronie, a autor dostaje jednego maila z linkiem.

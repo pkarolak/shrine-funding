@@ -2,12 +2,12 @@ import Link from "next/link";
 import {
   ArrowUpRightIcon,
   BookOpenIcon,
-  CarIcon,
   ChefHatIcon,
   FlowerIcon,
-  HammerIcon,
-  MusicIcon,
+  HandHelpingIcon,
+  PartyPopperIcon,
   ScissorsIcon,
+  SparklesIcon,
   type LucideIcon,
 } from "lucide-react";
 
@@ -16,23 +16,23 @@ import type { Talent, TalentCategory } from "@/lib/talent";
 import { cn } from "@/lib/utils";
 
 export const categoryIcons: Record<TalentCategory, LucideIcon> = {
-  Ogród: FlowerIcon,
-  Nauka: BookOpenIcon,
-  Rękodzieło: ScissorsIcon,
-  "Pomoc w domu": HammerIcon,
-  Muzyka: MusicIcon,
+  "Dom i ogród": FlowerIcon,
   Kuchnia: ChefHatIcon,
-  Transport: CarIcon,
+  "Nauka i komputer": BookOpenIcon,
+  Rękodzieło: ScissorsIcon,
+  Uroczystości: PartyPopperIcon,
+  "Pomoc na co dzień": HandHelpingIcon,
+  Inne: SparklesIcon,
 };
 
 export const categoryTints: Record<TalentCategory, string> = {
-  Ogród: "bg-[#e3e9d8] text-[#465a2f]",
-  Nauka: "bg-[#dfe4f0] text-[#1f3468]",
-  Rękodzieło: "bg-[#f1e0da] text-[#87463a]",
-  "Pomoc w domu": "bg-[#efe4cd] text-[#765521]",
-  Muzyka: "bg-[#e5e0ee] text-[#4d3d77]",
+  "Dom i ogród": "bg-[#e3e9d8] text-[#465a2f]",
   Kuchnia: "bg-[#f4e2cc] text-[#86511f]",
-  Transport: "bg-[#dfe5e7] text-[#3a4b55]",
+  "Nauka i komputer": "bg-[#dfe4f0] text-[#1f3468]",
+  Rękodzieło: "bg-[#f1e0da] text-[#87463a]",
+  Uroczystości: "bg-[#e5e0ee] text-[#4d3d77]",
+  "Pomoc na co dzień": "bg-[#efe4cd] text-[#765521]",
+  Inne: "bg-[#dfe5e7] text-[#3a4b55]",
 };
 
 export function initials(name: string) {

@@ -24,7 +24,7 @@ zatwierdzeniu przez moderatora. Zainteresowany pisze przez formularz, a po usłu
 | Pole | Zasady |
 |---|---|
 | Co oferujesz? | wymagane, 5–80 znaków |
-| Kategoria | wymagana, jedna z siedmiu obecnych |
+| Kategoria | wymagana, jedna z siedmiu szerokich z przykładami, w tym „Inne”; moderator może ją zmienić w panelu |
 | Opis | wymagany, 20–1500 znaków |
 | Sugerowany datek (zł) | wymagany, liczba całkowita 1–5000 |
 | Za co? | wymagane, do 40 znaków, np. „za godzinę” |

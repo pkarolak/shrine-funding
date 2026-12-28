@@ -9,7 +9,7 @@ const form = (fields: Record<string, string>) => {
 };
 const talent = {
   title: "Koszenie trawnika",
-  category: "Ogród",
+  category: "Dom i ogród",
   description: "Skoszę trawnik w sobotę.\r\n\r\n\r\nMam własną kosiarkę.",
   suggested: "80",
   unit: "za trawnik",

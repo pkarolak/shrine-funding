@@ -9,10 +9,11 @@ import { Cta } from "@/components/cta";
 import { Consent, Field, FieldError, fieldClass, Honeypot, textareaClass } from "@/components/form-fields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCheckedForm } from "@/components/use-checked-form";
 import { shrinkPhoto } from "@/lib/shrink-photo";
-import { parseTalent, repeatLabels, talentCategories, talentConsents } from "@/lib/talent";
+import { categoryExamples, parseTalent, repeatLabels, talentCategories, talentConsents } from "@/lib/talent";
 import { cn } from "@/lib/utils";
 
 type Photo = { blob: Blob; url: string };
@@ -67,14 +68,8 @@ export function TalentForm() {
           <Input {...input("title")} required maxLength={80} placeholder="np. Korepetycje z angielskiego" className={fieldClass} />
         </Field>
         <Field id="category" label="Kategoria" error={errors.category}>
-          <select {...input("category")} required defaultValue="" className={cn(fieldClass, "w-full border border-input outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive")}>
-            <option value="" disabled>
-              Wybierz z listy
-            </option>
-            {talentCategories.map((category) => (
-              <option key={category}>{category}</option>
-            ))}
-          </select>
+          <CategorySelect {...input("category")} />
+          <p className="text-sm text-muted-ink">Nic nie pasuje? Wybierz „Inne”, a moderator dobierze kategorię.</p>
         </Field>
         <Field id="description" label="Opis" error={errors.description}>
           <Textarea {...input("description")} required maxLength={1500} rows={6} placeholder="Na czym polega pomoc, kiedy masz czas, co trzeba przygotować" className={textareaClass} />
@@ -156,6 +151,26 @@ export function TalentForm() {
         )}
       </div>
     </form>
+  );
+}
+
+function CategorySelect({ name, onChange, ...trigger }: { id: string; name: string; onChange: () => void }) {
+  return (
+    <Select name={name} onValueChange={onChange}>
+      <SelectTrigger {...trigger} className={cn(fieldClass, "w-full pr-4 pl-4 data-[size=default]:h-12 [&>svg]:size-5 [&>svg]:text-ink-soft [&>svg]:transition-transform data-popup-open:[&>svg]:rotate-180")}>
+        <SelectValue placeholder="Wybierz z listy" />
+      </SelectTrigger>
+      <SelectContent alignItemWithTrigger={false} className="rounded-none border border-line-strong bg-card p-1.5 ring-0">
+        {talentCategories.map((category) => (
+          <SelectItem key={category} value={category} className="cursor-pointer rounded-none py-2.5 pr-10 pl-3 text-base">
+            <span className="flex min-w-0 flex-col whitespace-normal">
+              {category}
+              <span className="text-sm text-muted-ink">{categoryExamples[category]}</span>
+            </span>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 

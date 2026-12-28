@@ -577,7 +577,7 @@ function testTalent() {
   const data = {
     submittedAt: new Date().toISOString(),
     title: "Test – do usunięcia",
-    category: "Ogród",
+    category: "Dom i ogród",
     description: "Próbny talent ze skryptu. Usuń szkic w panelu i wiersz w arkuszu.",
     suggested: 10,
     unit: "za próbę",

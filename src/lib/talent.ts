@@ -1,8 +1,19 @@
 import type { CmsImage } from "@/lib/content";
 import { emailError, isEmail, isPhone, multiline, phoneError, text } from "@/lib/form";
 
-export const talentCategories = ["Ogród", "Nauka", "Rękodzieło", "Pomoc w domu", "Muzyka", "Kuchnia", "Transport"] as const;
+/* broad on purpose: the examples help the author choose, „Inne” catches the rest and the moderator can change it in the panel */
+export const talentCategories = ["Dom i ogród", "Kuchnia", "Nauka i komputer", "Rękodzieło", "Uroczystości", "Pomoc na co dzień", "Inne"] as const;
 export type TalentCategory = (typeof talentCategories)[number];
+
+export const categoryExamples: Record<TalentCategory, string> = {
+  "Dom i ogród": "koszenie trawnika, sprzątanie, drobne naprawy",
+  Kuchnia: "ciasta, przetwory, obiad dla gości",
+  "Nauka i komputer": "korepetycje, języki, pomoc z telefonem",
+  Rękodzieło: "szycie, haft, ozdoby, renowacja",
+  Uroczystości: "muzyka, zdjęcia, dekoracje",
+  "Pomoc na co dzień": "zakupy, podwiezienie, spacer z psem",
+  Inne: "wszystko, co nie pasuje wyżej",
+};
 
 export const repeatLabels = { once: "Jednorazowo", many: "Wielokrotnie" } as const;
 export type Repeat = keyof typeof repeatLabels;
