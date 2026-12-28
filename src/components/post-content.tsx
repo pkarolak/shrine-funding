@@ -18,7 +18,7 @@ function Figure({ photo, sizes, className }: { photo: CmsImage; sizes: string; c
 }
 
 const components: PortableTextComponents = {
-  types: { image: ({ value }) => <Figure photo={value} sizes="(min-width: 768px) 42rem, 92vw" className="py-4" /> },
+  types: { image: ({ value }) => value.asset && <Figure photo={value} sizes="(min-width: 768px) 42rem, 92vw" className="py-4" /> },
   block: {
     normal: ({ children }) => <p>{children}</p>,
     h2: ({ children }) => <h2 className="pt-5 text-[1.75rem] leading-tight font-medium text-ink">{children}</h2>,

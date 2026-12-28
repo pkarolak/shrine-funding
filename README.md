@@ -22,8 +22,7 @@ Do startu pełnej strony publicznie widać tylko landing z zapisami (`SITE_MODE=
 | `/podglad` | Wejście do pełnej strony przed startem, na hasło |
 | `/studio` | Panel parafii (Sanity) |
 
-Zdjęcia pochodzą z Wikimedia Commons (autorzy i licencje w stopce strony). Kapliczka na zdjęciach to kapliczka
-MB Swarzewskiej w Wejherowie, pokazana poglądowo.
+Zdjęcia pochodzą z Wikimedia Commons (autorzy i licencje w stopce strony).
 
 ## Uruchomienie
 
