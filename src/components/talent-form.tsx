@@ -22,6 +22,7 @@ export function TalentForm() {
   const { state, action, pending, errors, message, onSubmit, clear, input } = useCheckedForm(submitTalent, parseTalent, (form) => {
     if (photoRef.current) form.set("photo", photoRef.current.blob, "zdjecie.jpg");
   });
+  const [shrinking, setShrinking] = useState(false);
   const [consents, setConsents] = useState({ adult: false, consentData: false, consentPublish: false });
   const done = useRef<HTMLDivElement>(null);
 
@@ -107,7 +108,7 @@ export function TalentForm() {
           </div>
           {errors.repeat && <FieldError id="repeat-error">{errors.repeat}</FieldError>}
         </div>
-        <PhotoField photoRef={photoRef} error={errors.photo} onChange={() => clear("photo")} />
+        <PhotoField photoRef={photoRef} busy={shrinking} setBusy={setShrinking} error={errors.photo} onChange={() => clear("photo")} />
       </fieldset>
 
       <fieldset className="space-y-5">
@@ -144,7 +145,7 @@ export function TalentForm() {
       </fieldset>
 
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-        <Button type="submit" size="xl" disabled={pending}>
+        <Button type="submit" size="xl" disabled={pending || shrinking}>
           {pending && <LoaderCircleIcon aria-hidden="true" className="animate-spin" />}
           {pending ? "Wysyłamy…" : "Zgłoś talent"}
         </Button>
@@ -159,9 +160,8 @@ export function TalentForm() {
 }
 
 /* the input has no name: only the shrunk copy is sent */
-function PhotoField({ photoRef, error, onChange }: { photoRef: React.RefObject<Photo | null>; error?: string; onChange: () => void }) {
+function PhotoField({ photoRef, busy, setBusy, error, onChange }: { photoRef: React.RefObject<Photo | null>; busy: boolean; setBusy: (busy: boolean) => void; error?: string; onChange: () => void }) {
   const [preview, setPreview] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
   const [unreadable, setUnreadable] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
 

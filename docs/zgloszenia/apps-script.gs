@@ -175,12 +175,17 @@ function addInquiry(data) {
   return { ok: true };
 }
 
-/** Sanity reports every publication and repeats failed calls; the author hears about the first one only. */
+/** Sanity reports every publication and repeats failed calls; the author hears about the first one only.
+    The mail goes out without the lock, so sign-ups never wait for Gmail. */
 function notifyPublished(data) {
-  return withLock(() => {
-    const talent = findTalent(data.code);
-    if (!talent) return { ok: true, skipped: "unknown code" };
-    if (talent.publishedAt) return { ok: true, skipped: "already notified" };
+  const talent = withLock(() => {
+    const found = findTalent(data.code);
+    if (found && !found.publishedAt) setTalentCell(data.code, "publishedAt", new Date());
+    return found;
+  });
+  if (!talent) return { ok: true, skipped: "unknown code" };
+  if (talent.publishedAt) return { ok: true, skipped: "already notified" };
+  try {
     sendMail({
       to: talent.email,
       replyTo: property("REPLY_TO"),
@@ -190,9 +195,11 @@ function notifyPublished(data) {
       outro: "Chcesz coś zmienić albo wstrzymać ofertę? Odpowiedz na tę wiadomość.",
       button: ["Zobacz swoją ofertę", SITE_URL + "/talenty/" + data.code],
     });
-    setTalentCell(data.code, "publishedAt", new Date());
-    return { ok: true };
-  });
+  } catch (err) {
+    setTalentCell(data.code, "publishedAt", "");
+    throw err;
+  }
+  return { ok: true };
 }
 
 function notifyModerators(data, photo, problems, drafted) {
@@ -294,7 +301,10 @@ function withLock(work) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    return work();
+    const result = work();
+    // the next holder of the lock must see these rows
+    SpreadsheetApp.flush();
+    return result;
   } finally {
     lock.releaseLock();
   }

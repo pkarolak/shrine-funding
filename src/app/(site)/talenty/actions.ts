@@ -5,8 +5,8 @@ import { isBot, sendToSheet } from "@/lib/sheet";
 import { controller } from "@/lib/signup";
 import { parseInquiry, parseTalent, readPhoto, talentConsentVersion, type FormState, type InquiryField, type TalentField } from "@/lib/talent";
 
-/* the script also stores the photo, creates the draft and sends e-mails */
-const TIMEOUT_MS = 30_000;
+/* the script also stores the photo, creates the draft and sends e-mails; giving up early would make people submit twice */
+const TIMEOUT_MS = 55_000;
 
 const invalid = <Field extends string>(fields: Partial<Record<Field, string>>): FormState<Field> => ({ status: "error", message: "Popraw zaznaczone pola.", fields });
 

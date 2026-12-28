@@ -14,6 +14,7 @@ function start() {
   const drafts: Record<string, unknown>[] = [];
   const files: string[] = [];
   const broken = new Set<"mail" | "sanity" | "drive">();
+  let locked = false;
   const props: Record<string, string> = {
     SECRET: "s3cret",
     NOTIFY_EMAILS: "koordynator@example.pl",
@@ -47,8 +48,9 @@ function start() {
   const context = createContext({
     console: { log() {}, warn() {}, error() {} },
     PropertiesService: { getScriptProperties: () => properties },
-    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    LockService: { getScriptLock: () => ({ waitLock: () => void (locked = true), releaseLock: () => void (locked = false) }) },
     SpreadsheetApp: {
+      flush() {},
       getActiveSpreadsheet: () => ({
         getSheetByName: (name: string) => (tabs[name] ? sheet(tabs[name]) : null),
         insertSheet: (name: string) => sheet((tabs[name] = [])),
@@ -58,6 +60,7 @@ function start() {
     GmailApp: {
       getAliases: () => [],
       sendEmail: (to: string, subject: string, body: string, options: Mail["options"]) => {
+        if (locked) throw new Error("mail sent while holding the lock");
         if (broken.has("mail")) throw new Error("quota");
         mails.push({ to, subject, body, options });
       },

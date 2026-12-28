@@ -23,7 +23,16 @@ export default defineConfig({
           .title("Treści")
           .items([
             S.documentTypeListItem("milestone").title("Kamienie milowe").icon(MilestoneIcon),
-            S.documentTypeListItem("talent").title("Talenty").icon(HandHeartIcon),
+            S.listItem()
+              .id("talent")
+              .title("Talenty")
+              .icon(HandHeartIcon)
+              .child(
+                S.documentTypeList("talent")
+                  .title("Talenty")
+                  .initialValueTemplates([])
+                  .canHandleIntent((intent, params) => intent === "edit" && params.type === "talent"),
+              ),
             S.listItem().id("campaign").title("Zbiórka").icon(ChartNoAxesColumnIcon).child(S.document().schemaType("campaign").documentId("campaign").title("Zbiórka")),
           ]),
     }),
