@@ -27,9 +27,6 @@ export function SiteFooter() {
           <p className="mt-8 text-sm text-muted-ink">
             {parish.name}, {parish.place}
           </p>
-          <Link href="/panel" className="mt-2 text-sm text-muted-ink hover:text-clay">
-            <span className="link-draw pb-0.5">Panel administratora (podgląd)</span>
-          </Link>
           <p className="mt-8 max-w-3xl text-[0.8125rem] leading-relaxed text-muted-ink">
             Zdjęcia z Wikimedia Commons:{" "}
             {photoCredits.map((c, i) => (
@@ -44,7 +41,7 @@ export function SiteFooter() {
             <a href="https://gietrzwald150.pl/" target="_blank" rel="noreferrer" className="underline-offset-2 hover:text-ink hover:underline">
               gietrzwald150.pl
             </a>
-            . Ryciny przygotowane na potrzeby wersji pokazowej.
+            . Ryciny przygotowane na potrzeby tej strony.
           </p>
         </div>
       </div>

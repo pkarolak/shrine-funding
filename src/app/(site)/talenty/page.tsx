@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Cta } from "@/components/cta";
 import { PageIntro } from "@/components/page-intro";
 import { TalentsCatalog } from "@/components/talents-catalog";
 import { formatPLN, talentCategories, talents } from "@/lib/data";
@@ -34,16 +35,18 @@ export default function TalentsPage() {
         }
         lead="Zamów u sąsiada koszenie trawnika, korepetycje albo ciasto na niedzielę i zapłać za nie datkiem na kapliczkę. To pełnoprawne wsparcie zbiórki, tak samo ważne jak przelew."
       >
-        <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6 border-t border-line pt-6">
-          {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse justify-end">
-              <dt className="mt-2 text-[0.8125rem] text-muted-ink">{s.label}</dt>
-              <dd className="font-heading text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-ink tabular-nums sm:text-[2.25rem]">
-                {s.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {talents.length > 0 && (
+          <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6 border-t border-line pt-6">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-2 text-[0.8125rem] text-muted-ink">{s.label}</dt>
+                <dd className="font-heading text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-ink tabular-nums sm:text-[2.25rem]">
+                  {s.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </PageIntro>
 
       <section className="border-b border-line/70">
@@ -64,7 +67,19 @@ export default function TalentsPage() {
 
       <section className="py-12 lg:py-16">
         <div className="container-page">
-          <TalentsCatalog />
+          {talents.length > 0 ? (
+            <TalentsCatalog />
+          ) : (
+            <div className="flex flex-col items-center rounded-3xl bg-card px-6 py-16 text-center ring-1 ring-line/70">
+              <h2 className="text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-ink">Giełda czeka na pierwszy talent</h2>
+              <p className="mt-3 max-w-md text-ink-soft">
+                Umiesz coś, co przyda się sąsiadom? Zaznacz w formularzu „Giełda talentów”, a koordynator się odezwie.
+              </p>
+              <Cta href="/dolacz#zgloszenie" className="mt-8">
+                Zgłoś swój talent
+              </Cta>
+            </div>
+          )}
         </div>
       </section>
     </>

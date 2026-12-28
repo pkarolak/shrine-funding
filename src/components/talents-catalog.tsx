@@ -60,7 +60,7 @@ export function TalentsCatalog() {
             </button>
           )}
         </label>
-        <Cta href="/talenty/dodaj" arrow={false} className="gap-2">
+        <Cta href="/dolacz#zgloszenie" arrow={false} className="gap-2">
           <PlusIcon aria-hidden="true" />
           Dodaj swój talent
         </Cta>
@@ -119,7 +119,7 @@ export function TalentsCatalog() {
             <Button variant="outline" size="xl" onClick={reset}>
               Wyczyść filtry
             </Button>
-            <Cta href="/talenty/dodaj">Dodaj talent</Cta>
+            <Cta href="/dolacz#zgloszenie">Dodaj talent</Cta>
           </div>
         </div>
       )}

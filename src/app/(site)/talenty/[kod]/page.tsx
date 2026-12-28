@@ -8,8 +8,9 @@ import { CategoryBadge, initials, TalentCard } from "@/components/talent-card";
 import { TalentContact } from "@/components/talent-contact";
 import { formatPLN, talents } from "@/lib/data";
 
+/* Cache Components rejects an empty list; the placeholder ends in notFound() */
 export function generateStaticParams() {
-  return talents.map((t) => ({ kod: t.code }));
+  return talents.length > 0 ? talents.map((t) => ({ kod: t.code })) : [{ kod: "brak-talentow" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/talenty/[kod]">): Promise<Metadata> {

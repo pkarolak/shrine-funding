@@ -1,25 +1,36 @@
-import { campaign, formatPLN } from "@/lib/data";
+import { getCampaign } from "@/lib/content";
+import { formatPLN } from "@/lib/data";
+import { milestoneDate, progress } from "@/lib/milestone";
 import { cn } from "@/lib/utils";
 
-export function CampaignProgress({ className, compact, tone = "ink" }: { className?: string; compact?: boolean; tone?: "ink" | "paper" }) {
-  const pct = Math.min(100, (campaign.raised / campaign.goal) * 100);
-  const paper = tone === "paper";
+export async function CampaignProgress({ className, compact }: { className?: string; compact?: boolean }) {
+  const campaign = await getCampaign();
+  if (!campaign) return null;
+  const { percent, missing } = progress(campaign);
   return (
     <div className={className}>
-      <p className={cn("font-serif leading-[1.2] font-normal [font-variant-numeric:lining-nums]", compact ? "text-[1.75rem] sm:text-[2.125rem]" : "text-[1.875rem] sm:text-[2.375rem]", paper ? "text-paper" : "text-ink")}>
-        Brakuje nam jeszcze <span className="font-semibold whitespace-nowrap text-royal">{formatPLN(campaign.goal - campaign.raised)}</span>
+      <p className={cn("font-serif leading-[1.2] font-normal text-ink [font-variant-numeric:lining-nums]", compact ? "text-[1.75rem] sm:text-[2.125rem]" : "text-[1.875rem] sm:text-[2.375rem]")}>
+        {missing > 0 ? (
+          <>
+            Brakuje nam jeszcze <span className="font-semibold whitespace-nowrap text-royal">{formatPLN(missing)}</span>
+          </>
+        ) : (
+          "Mamy już całą kwotę. Bóg zapłać!"
+        )}
       </p>
-      <p className={cn("mt-1 text-[0.9375rem]", paper ? "text-paper/70" : "text-muted-ink")}>z całej kwoty {formatPLN(campaign.goal)}</p>
+      <p className="mt-1 text-[0.9375rem] text-muted-ink">
+        z całej kwoty {formatPLN(campaign.goal)}, stan na {milestoneDate({ date: campaign.asOf, approximate: false })}
+      </p>
       <div
-        className={cn("relative mt-5 h-px", paper ? "bg-paper/30" : "bg-ink/25")}
+        className="relative mt-5 h-px bg-ink/25"
         role="progressbar"
         aria-valuemin={0}
-        aria-valuemax={campaign.goal}
-        aria-valuenow={campaign.raised}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(percent)}
         aria-label={`Zebrano ${formatPLN(campaign.raised)} z ${formatPLN(campaign.goal)}`}
       >
-        <div className="absolute inset-y-[-1.5px] left-0 bg-gilt" style={{ width: `${pct}%` }} />
-        <div className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-gilt" style={{ left: `${pct}%` }} />
+        <div className="absolute inset-y-[-1.5px] left-0 bg-gilt" style={{ width: `${percent}%` }} />
+        <div className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-gilt" style={{ left: `${percent}%` }} />
       </div>
     </div>
   );

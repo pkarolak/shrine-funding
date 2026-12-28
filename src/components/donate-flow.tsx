@@ -2,14 +2,11 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { SmartphoneIcon } from "lucide-react";
 
-import { Cta } from "@/components/cta";
 import { TransferDetails } from "@/components/transfer-details";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { bank, formatPLN, fundraiserUrl, talents } from "@/lib/data";
+import { bank, formatPLN, talents } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const presets = [50, 100, 200, 500];
@@ -81,45 +78,11 @@ export function DonateFlow() {
 
       <div>
         <h2 className="font-medium text-[1.75rem] leading-tight text-ink">
-          <span className="figure text-clay">2.</span> Wybierz sposób wpłaty
+          <span className="figure text-clay">2.</span> Zrób przelew albo zeskanuj kod
         </h2>
-        <Tabs defaultValue="przelew" className="mt-5">
-          <TabsList className="grid w-full grid-cols-3 rounded-none bg-sand p-1 group-data-horizontal/tabs:h-auto">
-            <TabsTrigger value="przelew" className="h-11 rounded-none text-[0.9375rem]">
-              Przelew / QR
-            </TabsTrigger>
-            <TabsTrigger value="zrzutka" className="h-11 rounded-none text-[0.9375rem]">
-              Zrzutka
-            </TabsTrigger>
-            <TabsTrigger value="blik" className="h-11 rounded-none text-[0.9375rem]">
-              BLIK
-            </TabsTrigger>
-          </TabsList>
-          <TabsContent value="przelew" className="mt-4 rounded-sm border border-line bg-card p-5 sm:p-6">
-            <TransferDetails amount={amount} title={title} />
-          </TabsContent>
-          <TabsContent value="zrzutka" className="mt-4 rounded-sm border border-line bg-card p-6">
-            <p className="text-ink-soft">
-              Wolisz zapłacić kartą lub szybkim przelewem? Prowadzimy też zbiórkę w serwisie zrzutkowym. Wpłaty stamtąd
-              doliczamy do paska postępu.
-            </p>
-            <Cta href={fundraiserUrl} external className="mt-6">
-              Przejdź do zrzutki
-            </Cta>
-          </TabsContent>
-          <TabsContent value="blik" className="mt-4 rounded-sm border border-dashed border-line-strong bg-card p-6">
-            <div className="flex items-start gap-4">
-              <SmartphoneIcon className="mt-1 size-6 shrink-0 text-muted-ink" strokeWidth={1.5} />
-              <div>
-                <p className="font-medium text-ink">Płatność BLIK wkrótce</p>
-                <p className="mt-1 text-muted-ink">
-                  W kolejnym etapie dodamy szybkie płatności BLIK i kartą bezpośrednio na tej stronie. Do tego czasu
-                  zapraszamy do przelewu lub zrzutki.
-                </p>
-              </div>
-            </div>
-          </TabsContent>
-        </Tabs>
+        <div className="mt-5 rounded-sm border border-line bg-card p-5 sm:p-6">
+          <TransferDetails amount={amount} title={title} />
+        </div>
       </div>
     </div>
   );

@@ -5,13 +5,13 @@ import sitemap from "./sitemap";
 afterEach(() => vi.unstubAllEnvs());
 
 describe("sitemap", () => {
-  it("lists only the landing and the privacy notice in launch mode", () => {
+  it("lists only the landing and the privacy notice in launch mode", async () => {
     vi.stubEnv("SITE_MODE", "zapowiedz");
-    expect(sitemap().map((e) => e.url)).toEqual(["https://kapliczkamorasko.pl", "https://kapliczkamorasko.pl/prywatnosc"]);
+    expect((await sitemap()).map((e) => e.url)).toEqual(["https://kapliczkamorasko.pl", "https://kapliczkamorasko.pl/prywatnosc"]);
   });
 
-  it("lists the public pages of the full site", () => {
+  it("lists the public pages of the full site", async () => {
     vi.stubEnv("SITE_MODE", "");
-    expect(sitemap().map((e) => e.url)).toContain("https://kapliczkamorasko.pl/wplac");
+    expect((await sitemap()).map((e) => e.url)).toContain("https://kapliczkamorasko.pl/wplac");
   });
 });

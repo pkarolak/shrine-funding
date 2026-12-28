@@ -4,12 +4,13 @@ import { Etching } from "@/components/brand";
 import { CampaignProgress } from "@/components/campaign-progress";
 import { Cta } from "@/components/cta";
 import { Milestones } from "@/components/milestones";
-import { ProgressSignup } from "@/components/newsletter-form";
+import { ProgressSignup } from "@/components/progress-signup";
 import { PinnedChapters, type Chapter } from "@/components/pinned-chapters";
-import { PostCard } from "@/components/post-card";
+import { NoPosts, PostCard } from "@/components/post-card";
 import { QuoteDay } from "@/components/quote-day";
 import { TalentsCarousel } from "@/components/talents-carousel";
-import { budget, formatPLN, posts } from "@/lib/data";
+import { getCampaign, getPosts } from "@/lib/content";
+import { formatPLN, talents } from "@/lib/data";
 
 const chapters: Chapter[] = [
   {
@@ -47,7 +48,7 @@ const ways = [
     text: "Zamów u parafianina koszenie trawnika, korepetycje albo ciasto i zapłać za usługę datkiem na kapliczkę. A jeśli sam umiesz coś, co przyda się sąsiadom, dodaj swój talent do giełdy.",
     actions: [
       { href: "/talenty", label: "Przeglądaj talenty" },
-      { href: "/talenty/dodaj", label: "Dodaj swój talent" },
+      { href: "/dolacz#zgloszenie", label: "Zgłoś swój talent" },
     ],
   },
 ];
@@ -69,7 +70,9 @@ function SectionTitle({ eyebrow, title, accent, className }: { eyebrow: string; 
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [campaign, posts] = await Promise.all([getCampaign(), getPosts()]);
+  const budget = campaign?.budget ?? [];
   const total = budget.reduce((s, b) => s + b.amount, 0);
   return (
     <>
@@ -132,12 +135,14 @@ export default function HomePage() {
               </p>
             </div>
             <Cta href="/talenty" className="shrink-0 self-start lg:self-auto">
-              Przeglądaj wszystkie
+              {talents.length > 0 ? "Przeglądaj wszystkie" : "Jak to działa"}
             </Cta>
           </div>
-          <div className="mt-10">
-            <TalentsCarousel />
-          </div>
+          {talents.length > 0 && (
+            <div className="mt-10">
+              <TalentsCarousel />
+            </div>
+          )}
         </div>
       </section>
 
@@ -190,18 +195,20 @@ export default function HomePage() {
                 </span>
               </figcaption>
             </figure>
-            <dl className="mt-10 max-w-xl">
-              {budget.map((b) => (
-                <div key={b.label} className="flex items-baseline justify-between gap-6 border-t border-ink/20 py-3.5">
-                  <dt className="text-ink-soft">{b.label}</dt>
-                  <dd className="text-ink tabular-nums">{formatPLN(b.amount)}</dd>
+            {budget.length > 0 && (
+              <dl className="mt-10 max-w-xl">
+                {budget.map((b) => (
+                  <div key={b.label} className="flex items-baseline justify-between gap-6 border-t border-ink/20 py-3.5">
+                    <dt className="text-ink-soft">{b.label}</dt>
+                    <dd className="text-ink tabular-nums">{formatPLN(b.amount)}</dd>
+                  </div>
+                ))}
+                <div className="flex items-baseline justify-between gap-6 border-t border-ink/50 pt-4">
+                  <dt className="eyebrow">Razem</dt>
+                  <dd className="text-[2rem] leading-none font-medium text-ink tabular-nums">{formatPLN(total)}</dd>
                 </div>
-              ))}
-              <div className="flex items-baseline justify-between gap-6 border-t border-ink/50 pt-4">
-                <dt className="eyebrow">Razem</dt>
-                <dd className="text-[2rem] leading-none font-medium text-ink tabular-nums">{formatPLN(total)}</dd>
-              </div>
-            </dl>
+              </dl>
+            )}
           </div>
         </div>
       </section>
@@ -236,16 +243,22 @@ export default function HomePage() {
         <div className="container-page">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionTitle eyebrow="Postępy" title="Wieści" accent="o kapliczce" />
-            <Cta href="/postepy" variant="outline" className="shrink-0 self-start lg:self-auto">
-              Wszystkie wpisy
-            </Cta>
+            {posts.length > 0 && (
+              <Cta href="/postepy" variant="outline" className="shrink-0 self-start lg:self-auto">
+                Wszystkie wpisy
+              </Cta>
+            )}
           </div>
           <Milestones className="mt-14 lg:mt-20" />
-          <div className="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 lg:gap-x-10">
-            {posts.slice(0, 3).map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
-          </div>
+          {posts.length > 0 ? (
+            <div className="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 lg:gap-x-10">
+              {posts.slice(0, 3).map((p) => (
+                <PostCard key={p.slug} post={p} />
+              ))}
+            </div>
+          ) : (
+            <NoPosts className="mt-10" />
+          )}
           <ProgressSignup className="mt-24 lg:mt-32" />
         </div>
       </section>

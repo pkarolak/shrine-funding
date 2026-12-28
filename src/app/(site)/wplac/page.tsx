@@ -20,7 +20,7 @@ export default function DonatePage() {
             Dołóż się do kapliczki <span className="script script-inline text-clay">w minutę</span>
           </>
         }
-        lead="Wybierz kwotę i wygodny sposób. Darowizny na cele kultu religijnego można odliczyć od dochodu."
+        lead="Wybierz kwotę i zrób przelew albo zeskanuj kod QR w aplikacji banku. Darowizny na cele kultu religijnego można odliczyć od dochodu."
       />
       <section className="py-14 lg:py-20">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-0">
@@ -30,8 +30,8 @@ export default function DonatePage() {
             </Suspense>
           </div>
           <aside className="h-fit rounded-sm border border-line bg-card p-6 lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9">
-            <CampaignProgress />
-            <p className="mt-6 border-t border-line pt-5 font-serif text-[1.5rem] leading-snug font-medium text-ink">
+            <CampaignProgress className="mb-6 border-b border-line pb-6" />
+            <p className="font-serif text-[1.5rem] leading-snug font-medium text-ink">
               Bóg zapłać! Wszystkich darczyńców polecamy Matce Bożej w comiesięcznej Mszy Świętej.
             </p>
           </aside>

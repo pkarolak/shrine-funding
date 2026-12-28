@@ -1,22 +1,33 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeftIcon } from "lucide-react";
 
 import { Cta } from "@/components/cta";
-import { ProgressSignup } from "@/components/newsletter-form";
-import { formatDate, posts } from "@/lib/data";
+import { CmsPhoto, PostBody, PostGallery } from "@/components/post-content";
+import { ProgressSignup } from "@/components/progress-signup";
+import { getPost, getPosts } from "@/lib/content";
+import { milestoneDate } from "@/lib/milestone";
+import { baseOpenGraph } from "@/lib/site";
+import { photoUrl } from "@/sanity/image";
 
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+/* Cache Components rejects an empty list; the placeholder ends in notFound() */
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  return posts.length > 0 ? posts.map((p) => ({ slug: p.slug })) : [{ slug: "brak-wpisow" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/postepy/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const post = posts.find((p) => p.slug === slug);
-  return { title: post?.title ?? "Wpis", description: post?.excerpt };
+  const post = await getPost(slug);
+  if (!post) return { title: "Wpis" };
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: `/postepy/${slug}` },
+    openGraph: { ...baseOpenGraph, title: post.title, description: post.excerpt, images: [{ url: photoUrl(post.cover, 1200, 630), width: 1200, height: 630, alt: post.cover.alt }] },
+  };
 }
 
 export default function PostPage({ params }: PageProps<"/postepy/[slug]">) {
@@ -29,7 +40,7 @@ export default function PostPage({ params }: PageProps<"/postepy/[slug]">) {
 
 async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = posts.find((p) => p.slug === slug);
+  const post = await getPost(slug);
   if (!post) notFound();
 
   return (
@@ -41,21 +52,17 @@ async function PostDetails({ params }: { params: Promise<{ slug: string }> }) {
         </Link>
         <header className="mx-auto mt-10 max-w-3xl animate-enter">
           <p className="eyebrow">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.milestone && ` · ${post.milestone}`}
+            <time dateTime={post.date}>{milestoneDate(post)}</time>
           </p>
           <h1 className="mt-6 font-normal text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
             {post.title}
           </h1>
         </header>
-        <div className="archival relative mx-auto mt-12 aspect-[16/9] max-w-5xl">
-          <Image src={post.image} alt={post.imageAlt} fill priority sizes="(min-width: 1024px) 64rem, 92vw" className="object-cover" />
+        <div className="relative mx-auto mt-12 aspect-[16/9] max-w-5xl overflow-hidden bg-sand">
+          <CmsPhoto photo={post.cover} fill preload sizes="(min-width: 1024px) 64rem, 92vw" className="object-cover" />
         </div>
-        <div className="mx-auto mt-12 max-w-2xl space-y-5 text-[1.1875rem] leading-[1.7] text-ink-soft">
-          {post.body.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
+        <PostBody body={post.body} />
+        <PostGallery photos={post.gallery} />
         <div className="mx-auto mt-16 max-w-2xl border-t border-line pt-10">
           <p className="font-medium text-[1.75rem] leading-tight text-ink">Pomóż nam dojść do kolejnego kroku</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
