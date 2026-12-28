@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { Cta } from "@/components/cta";
 import { PageIntro } from "@/components/page-intro";
 import { TalentsCatalog } from "@/components/talents-catalog";
-import { formatPLN, talentCategories, talents } from "@/lib/data";
+import { getTalents } from "@/lib/content";
+import { formatPLN } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Giełda talentów",
@@ -16,13 +17,9 @@ const steps = [
   { title: "Wpłać datek", text: "Po wykonanej usłudze wpłać datek na kapliczkę. W tytule wpisz kod talentu." },
 ];
 
-export default function TalentsPage() {
+export default async function TalentsPage() {
+  const talents = await getTalents();
   const raised = talents.reduce((s, t) => s + t.raised, 0);
-  const stats = [
-    { value: formatPLN(raised), label: "zebrane dzięki talentom" },
-    { value: String(talents.length), label: "talentów w katalogu" },
-    { value: String(talentCategories.length), label: "kategorii" },
-  ];
 
   return (
     <>
@@ -35,17 +32,10 @@ export default function TalentsPage() {
         }
         lead="Zamów u sąsiada koszenie trawnika, korepetycje albo ciasto na niedzielę i zapłać za nie datkiem na kapliczkę. To pełnoprawne wsparcie zbiórki, tak samo ważne jak przelew."
       >
-        {talents.length > 0 && (
-          <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6 border-t border-line pt-6">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse justify-end">
-                <dt className="mt-2 text-[0.8125rem] text-muted-ink">{s.label}</dt>
-                <dd className="font-heading text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-ink tabular-nums sm:text-[2.25rem]">
-                  {s.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        {raised > 0 && (
+          <p className="mt-8 border-t border-line pt-6 text-lg text-ink">
+            Dzięki talentom zebraliśmy już <strong className="font-semibold tabular-nums">{formatPLN(raised)}</strong>.
+          </p>
         )}
       </PageIntro>
 
@@ -68,14 +58,14 @@ export default function TalentsPage() {
       <section className="py-12 lg:py-16">
         <div className="container-page">
           {talents.length > 0 ? (
-            <TalentsCatalog />
+            <TalentsCatalog talents={talents} />
           ) : (
             <div className="flex flex-col items-center rounded-3xl bg-card px-6 py-16 text-center ring-1 ring-line/70">
               <h2 className="text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-ink">Giełda czeka na pierwszy talent</h2>
               <p className="mt-3 max-w-md text-ink-soft">
-                Umiesz coś, co przyda się sąsiadom? Zaznacz w formularzu „Giełda talentów”, a koordynator się odezwie.
+                Umiesz coś, co przyda się sąsiadom? Wypełnij krótki formularz, a po sprawdzeniu Twoja oferta pojawi się tutaj.
               </p>
-              <Cta href="/dolacz#zgloszenie" className="mt-8">
+              <Cta href="/talenty/dodaj" className="mt-8">
                 Zgłoś swój talent
               </Cta>
             </div>

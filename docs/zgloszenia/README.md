@@ -1,4 +1,4 @@
-# Zgłoszenia z landingu → arkusz Google
+# Zgłoszenia, talenty i zapytania → arkusz Google
 
 Formularz na `/dolacz` wysyła zgłoszenie do server action Next.js, a ta przekazuje je z serwera do
 skryptu Google Apps Script podpiętego do arkusza zgłoszeń. Przeglądarka nie zna ani adresu skryptu,
@@ -16,7 +16,8 @@ ani klucza, więc nikt nie dopisze wierszy z pominięciem formularza.
    - `FROM_EMAIL` – `kontakt@kapliczkamorasko.pl`, adres nadawcy (najpierw dodaj go w Gmailu, patrz niżej; bez tego
      wiadomości wychodzą z adresu Gmail i łatwo trafiają do spamu),
    - `REPLY_TO` – `kontakt@kapliczkamorasko.pl` (odpowiedzi na potwierdzenia trafiają tam, a nie na Gmail projektu),
-   - `NOTIFY_EMAILS` – adresy koordynatorów po przecinku (dzienne podsumowanie nowych zgłoszeń),
+   - `NOTIFY_EMAILS` – adresy koordynatorów po przecinku (dzienne podsumowanie, talenty do sprawdzenia, zapytania),
+   - `SANITY_PROJECT_ID` i `SANITY_TOKEN` – potrzebne dla giełdy talentów, patrz punkt 5,
    - `DIGEST_ROW` – ustawia automatycznie `dailyDigest`; ręcznie zmieniasz tylko w razie potrzeby (patrz uwaga poniżej).
 4. **Wdróż → Nowe wdrożenie → Aplikacja internetowa**:
    - Wykonaj jako: **Ja** (obok widać adres zalogowanego konta; ma to być konto projektu),
@@ -74,6 +75,27 @@ więc łatwo filtrować (**Dane → Utwórz filtr**).
 - Dane należy usunąć po zakończeniu prac, najpóźniej 31 grudnia 2027 r. (tak mówi klauzula).
 - Formularz odrzuca boty ukrytym polem i minimalnym czasem wypełnienia. Jeśli spam się pojawi, można dodać
   Cloudflare Turnstile.
+
+## 5. Giełda talentów
+
+Ten sam skrypt przyjmuje talenty i zapytania. Najpierw podłącz panel według `docs/panel/README.md`. Potem:
+
+1. Sanity → API → Tokens → **Add API token**: nazwa „Skrypt Google”, rola **Editor**. Skopiuj token, pokazuje się tylko raz.
+2. Apps Script → Właściwości skryptu: `SANITY_PROJECT_ID` = identyfikator projektu, `SANITY_TOKEN` = token.
+   Tokenu nie dodawaj na Vercelu i nikomu nie wysyłaj: pozwala zmieniać treści w panelu.
+3. Wklej nową zawartość `apps-script.gs`, uruchom `testTalent` i zatwierdź nowe uprawnienia (Dysk i połączenia z zewnętrzną
+   usługą). Na `NOTIFY_EMAILS` przyjdzie mail z linkiem do szkicu „Test”. Usuń szkic w panelu i wiersz w zakładce „Talenty”.
+4. **Wdróż → Zarządzaj wdrożeniami → edytuj → Wersja: nowa**.
+5. W webhooku Sanity ustaw filtr `_type in ["milestone", "campaign", "talent"]` i projekcję `{_type, code, paused}`.
+
+Skrypt tworzy zakładki „Talenty” i „Zapytania” oraz prywatny folder „Kapliczka – zdjęcia talentów” na Dysku. Folderu nie
+udostępniaj linkiem. Zakładki „Talenty” nie zmieniaj ręcznie poza poprawą kontaktu do autora: po kodzie skrypt szuka adresata zapytań.
+
+Każdy talent to 1 mail dla każdego koordynatora i 1 dla autora, a każde zapytanie to 1 dla autora i 1 dla każdego
+koordynatora. Wszystko mieści się w limicie 100 odbiorców dziennie. Po jego wyczerpaniu zgłoszenia nadal zapisują się
+w arkuszu i trafiają do dziennego podsumowania.
+
+Prośba o usunięcie danych autora: skasuj talent w panelu, wiersz w „Talenty”, jego zapytania i zdjęcie z Dysku.
 
 ## Zmiana skryptu
 

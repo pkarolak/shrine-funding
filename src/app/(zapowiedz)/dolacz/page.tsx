@@ -76,7 +76,7 @@ export default function JoinPage() {
             </div>
           </div>
           <div className="lg:col-span-8">
-            <JoinForm />
+            <JoinForm talentForm={!isLaunchMode()} />
           </div>
         </div>
       </section>

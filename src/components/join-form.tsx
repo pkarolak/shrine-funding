@@ -13,19 +13,18 @@ import {
 } from "lucide-react";
 
 import { submitSignup } from "@/app/(zapowiedz)/dolacz/actions";
+import { Consent, Field, FieldError, fieldClass, Honeypot, textareaClass } from "@/components/form-fields";
 import { CopyRow } from "@/components/transfer-details";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { bank } from "@/lib/data";
 import { buildTasks, consents, parseSignup, type SignupField, type SignupState } from "@/lib/signup";
 import { cn } from "@/lib/utils";
 
-const fieldClass = "h-12 rounded-none bg-paper px-4 text-base md:text-base";
-
-export function JoinForm() {
+/* `talentForm`: the exchange is public, so talents go straight to their own form */
+export function JoinForm({ talentForm = false }: { talentForm?: boolean }) {
   const [state, action, pending] = useActionState<SignupState, FormData>(submitSignup, { status: "idle" });
   const [values, setValues] = useState({ firstName: "", lastName: "", email: "", phone: "", talent: "", message: "" });
   const [checks, setChecks] = useState({
@@ -101,12 +100,7 @@ export function JoinForm() {
 
   return (
     <form action={action} onSubmit={onSubmit} noValidate className="space-y-10 border border-line bg-card p-6 sm:p-10">
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label>
-          Strona internetowa
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
+      <Honeypot />
 
       <fieldset className="space-y-5">
         <legend className="eyebrow">Twoje dane</legend>
@@ -172,19 +166,29 @@ export function JoinForm() {
           )}
         </HelpOption>
 
-        <HelpOption
-          name="talents"
-          icon={HandHeartIcon}
-          checked={checks.talents}
-          onChange={check("talents")}
-          title="Dołączę do giełdy talentów"
-          description="Zaoferuj sąsiadom to, co umiesz: koszenie trawnika, korepetycje, ciasto na niedzielę albo drobne naprawy. Kto skorzysta z Twojej pomocy, w zamian wpłaci datek na kapliczkę. Gdy giełda ruszy, odezwiemy się, żeby razem opisać Twoją ofertę."
-        >
-          <label htmlFor="talent" className="block text-[0.9375rem] font-medium text-ink">
-            Jaki talent chcesz zaoferować? (opcjonalnie)
-          </label>
-          <Input id="talent" name="talent" maxLength={300} placeholder="np. korepetycje z angielskiego, pieczenie ciast" value={values.talent} onChange={set("talent")} className={cn(fieldClass, "mt-2")} />
-        </HelpOption>
+        {talentForm ? (
+          <p className="border border-line bg-paper p-5 text-ink-soft sm:p-6">
+            Umiesz coś, co przyda się sąsiadom?{" "}
+            <Link href="/talenty/dodaj" className="text-clay underline underline-offset-2 hover:text-ink">
+              Dodaj swój talent do giełdy
+            </Link>
+            . To osobny, krótki formularz.
+          </p>
+        ) : (
+          <HelpOption
+            name="talents"
+            icon={HandHeartIcon}
+            checked={checks.talents}
+            onChange={check("talents")}
+            title="Dołączę do giełdy talentów"
+            description="Zaoferuj sąsiadom to, co umiesz: koszenie trawnika, korepetycje, ciasto na niedzielę albo drobne naprawy. Kto skorzysta z Twojej pomocy, w zamian wpłaci datek na kapliczkę. Gdy giełda ruszy, odezwiemy się, żeby razem opisać Twoją ofertę."
+          >
+            <label htmlFor="talent" className="block text-[0.9375rem] font-medium text-ink">
+              Jaki talent chcesz zaoferować? (opcjonalnie)
+            </label>
+            <Input id="talent" name="talent" maxLength={300} placeholder="np. korepetycje z angielskiego, pieczenie ciast" value={values.talent} onChange={set("talent")} className={cn(fieldClass, "mt-2")} />
+          </HelpOption>
+        )}
 
         <HelpOption
           name="financial"
@@ -219,7 +223,7 @@ export function JoinForm() {
           placeholder="Np. kiedy możesz pomóc albo o co chcesz zapytać"
           value={values.message}
           onChange={set("message")}
-          className="min-h-28 rounded-none bg-paper px-4 py-3 text-base md:text-base"
+          className={textareaClass}
         />
       </Field>
 
@@ -253,27 +257,6 @@ export function JoinForm() {
         )}
       </div>
     </form>
-  );
-}
-
-function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: React.ReactNode }) {
-  return (
-    <div className="space-y-2">
-      <Label htmlFor={id} className="text-base">
-        {label}
-        {optional && <span className="font-normal text-muted-ink">(opcjonalnie)</span>}
-      </Label>
-      {children}
-      {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
-    </div>
-  );
-}
-
-function FieldError({ id, children }: { id: string; children: React.ReactNode }) {
-  return (
-    <p id={id} className="text-sm text-destructive">
-      {children}
-    </p>
   );
 }
 
@@ -336,32 +319,6 @@ function HelpOption({
         </span>
       </label>
       {checked && children && <div className="border-t border-line/70 px-5 pt-4 pb-5 sm:pr-6 sm:pl-[6.25rem]">{children}</div>}
-    </div>
-  );
-}
-
-function Consent({ name, checked, onChange, error, children }: { name: string; checked: boolean; onChange: (v: boolean) => void; error?: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="flex cursor-pointer items-start gap-3 text-[0.9375rem] leading-snug text-ink-soft">
-        <Checkbox
-          name={name}
-          data-field={name}
-          checked={checked}
-          onCheckedChange={(v) => onChange(v === true)}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${name}-error` : undefined}
-          className="mt-0.5 size-5"
-        />
-        <span>
-          {children} <span className="text-destructive">*</span>
-        </span>
-      </label>
-      {error && (
-        <div className="mt-1.5 pl-8">
-          <FieldError id={`${name}-error`}>{error}</FieldError>
-        </div>
-      )}
     </div>
   );
 }

@@ -2,15 +2,8 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 import { milestoneDate } from "@/lib/milestone";
 
+import { photoAlt } from "./photo-alt";
 import { requiredWhenDone } from "./rules";
-
-const alt = defineField({
-  name: "alt",
-  title: "Co widać na zdjęciu",
-  type: "string",
-  description: "Jedno zdanie dla osób niewidomych, np. „Wylany fundament pod kapliczkę przy bramie cmentarza”.",
-  validation: (rule) => rule.required().error("Opisz krótko, co widać na zdjęciu."),
-});
 
 const caption = defineField({ name: "caption", title: "Podpis pod zdjęciem", type: "string" });
 
@@ -71,7 +64,7 @@ export const milestone = defineType({
       type: "image",
       description: "Najlepiej poziome. Zapytaj o zgodę osoby, które na nim widać.",
       options: { hotspot: true },
-      fields: [alt],
+      fields: [photoAlt],
       validation: (rule) => rule.custom(requiredWhenDone("Dodaj zdjęcie główne.")),
     }),
     defineField({
@@ -123,7 +116,7 @@ export const milestone = defineType({
             ],
           },
         }),
-        defineArrayMember({ type: "image", title: "Zdjęcie", options: { hotspot: true }, fields: [alt, caption] }),
+        defineArrayMember({ type: "image", title: "Zdjęcie", options: { hotspot: true }, fields: [photoAlt, caption] }),
       ],
       validation: (rule) => rule.custom(requiredWhenDone("Dodaj treść wpisu.")),
     }),
@@ -133,7 +126,7 @@ export const milestone = defineType({
       type: "array",
       description: "Pozostałe zdjęcia z tego etapu.",
       options: { layout: "grid" },
-      of: [defineArrayMember({ type: "image", options: { hotspot: true }, fields: [alt, caption] })],
+      of: [defineArrayMember({ type: "image", options: { hotspot: true }, fields: [photoAlt, caption] })],
     }),
   ],
   orderings: [{ name: "date", title: "Data", by: [{ field: "date", direction: "desc" }] }],

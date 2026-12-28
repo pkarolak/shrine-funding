@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 
 import { TalentCard } from "@/components/talent-card";
-import { talents, type Talent } from "@/lib/data";
+import { talentCount, type Talent } from "@/lib/talent";
 
 const COUNT = 5;
 
@@ -18,7 +18,7 @@ function pickRandom(list: Talent[], n: number) {
   return copy.slice(0, n);
 }
 
-export function TalentsCarousel() {
+export function TalentsCarousel({ talents }: { talents: Talent[] }) {
   const track = useRef<HTMLDivElement>(null);
   // the server render uses a stable order; shuffling after mount avoids a hydration mismatch
   const [items, setItems] = useState(() => talents.slice(0, COUNT));
@@ -27,7 +27,7 @@ export function TalentsCarousel() {
   useEffect(() => {
     const id = requestAnimationFrame(() => setItems(pickRandom(talents, COUNT)));
     return () => cancelAnimationFrame(id);
-  }, []);
+  }, [talents]);
 
   const updateEdges = () => {
     const el = track.current;
@@ -70,7 +70,7 @@ export function TalentsCarousel() {
                 {talents.length}
               </span>
               <span className="mt-2 block font-heading text-[1.375rem] leading-tight font-semibold tracking-[-0.02em]">
-                talentów czeka w giełdzie
+                {talentCount(talents.length).replace(/^\d+ /, "")} w giełdzie
               </span>
               <span className="mt-2 block text-[0.9375rem] text-paper/70">Przeglądaj wszystkie</span>
             </span>

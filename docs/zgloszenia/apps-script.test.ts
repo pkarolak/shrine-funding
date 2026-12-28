@@ -78,7 +78,7 @@ function start() {
     JSON.parse((context.doPost as (e: object) => { getContent(): string })({ postData: { contents: JSON.stringify({ secret: "s3cret", ...data }) } }).getContent());
   /* a tab as objects keyed by the Polish headers */
   const tab = (name: string) => (tabs[name] ?? []).slice(1).map((row) => Object.fromEntries((tabs[name][0] as string[]).map((header, i) => [header, row[i]])));
-  return { post, tab, tabs, mails, drafts, files, broken, props, digest: () => (context.dailyDigest as () => void)() };
+  return { post, tab, tabs, mails, drafts, files, broken, props, digest: () => (context.dailyDigest as () => void)(), testTalent: () => (context.testTalent as () => void)() };
 }
 
 const talent = {
@@ -237,5 +237,14 @@ describe("daily summary", () => {
     expect(google.mails[0].body).toMatch(/Jan Nowak – wieści[\s\S]*TAL-001 Koszenie trawnika – Anna Kowalska \(do sprawdzenia\)[\s\S]*TAL-001 Koszenie trawnika – Piotr/);
     google.digest();
     expect(google.mails).toHaveLength(1);
+  });
+});
+
+describe("testTalent", () => {
+  it("adds a draft, or explains what is missing", () => {
+    google.testTalent();
+    expect(google.drafts).toHaveLength(1);
+    delete google.props.SANITY_TOKEN;
+    expect(google.testTalent).toThrow(/SANITY_TOKEN/);
   });
 });

@@ -559,3 +559,31 @@ function testSignup() {
   }
   console.log(res.getContent());
 }
+
+/** Manual check from the Apps Script editor: adds a test talent; also asks for the Drive and external service permissions. */
+function testTalent() {
+  if (!property("NOTIFY_EMAILS")) throw new Error("Brak właściwości NOTIFY_EMAILS. Na te adresy przychodzą talenty do sprawdzenia.");
+  photoFolder();
+  const data = {
+    submittedAt: new Date().toISOString(),
+    title: "Test – do usunięcia",
+    category: "Ogród",
+    description: "Próbny talent ze skryptu. Usuń szkic w panelu i wiersz w arkuszu.",
+    suggested: 10,
+    unit: "za próbę",
+    repeat: "once",
+    area: "Morasko",
+    firstName: "Test",
+    lastName: "Testowy",
+    email: property("REPLY_TO") || property("NOTIFY_EMAILS").split(",")[0].trim(),
+    adult: true,
+    consentData: true,
+    consentPublish: true,
+    consentVersion: "test",
+  };
+  addTalent(data);
+  if (findTalent(data.code).draft !== "TAK") {
+    throw new Error("Wiersz " + data.code + " jest w arkuszu, ale szkic nie powstał. Sprawdź SANITY_PROJECT_ID i SANITY_TOKEN; szczegóły są w dzienniku wykonania.");
+  }
+  console.log("Gotowe: " + data.code);
+}

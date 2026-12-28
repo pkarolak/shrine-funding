@@ -1,96 +1,94 @@
 "use client";
 
 import { useState } from "react";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, LoaderCircleIcon } from "lucide-react";
 
+import { submitInquiry } from "@/app/(site)/talenty/actions";
 import { Cta } from "@/components/cta";
+import { Consent, Field, Honeypot, textareaClass, fieldClass } from "@/components/form-fields";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import type { Talent } from "@/lib/data";
+import { useCheckedForm } from "@/components/use-checked-form";
+import { parseInquiry, talentConsents, type Talent } from "@/lib/talent";
 
-export function TalentContact({ talent }: { talent: Talent }) {
+type Props = { talent: Pick<Talent, "code" | "title" | "author" | "suggested"> };
+
+export function TalentContact({ talent }: Props) {
   const [open, setOpen] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState<string | null>(null);
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (name.trim().length < 2 || contact.trim().length < 5) {
-      setError("Podaj imię oraz telefon lub e-mail, aby autor mógł odpowiedzieć.");
-      return;
-    }
-    setError(null);
-    setSent(true);
-  };
-
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(o) => {
-        setOpen(o);
-        if (!o) setSent(false);
-      }}
-    >
-      <DialogTrigger render={<Button size="xl" className="w-full" />}>
-        Chcę skorzystać
-      </DialogTrigger>
-      <DialogContent className="bg-card sm:max-w-md">
-        {sent ? (
-          <div className="space-y-4 py-2">
-            <span className="flex size-11 items-center justify-center rounded-full bg-clay text-white"><CheckIcon className="size-5" /></span>
-            <DialogTitle className="font-medium text-[1.75rem] text-ink">Wiadomość przekazana</DialogTitle>
-            <DialogDescription className="text-base">
-              {talent.author} otrzyma Twoją wiadomość e-mailem i skontaktuje się, żeby ustalić termin. Po wykonaniu
-              usługi wpłać datek z kodem <strong>{talent.code}</strong> w tytule.
-            </DialogDescription>
-            <p className="text-sm text-muted-ink">(W wersji pokazowej nic nie zostało wysłane.)</p>
-            <Cta href={`/wplac?kod=${talent.code}&kwota=${talent.suggested}`} className="w-full">
-              Zobacz dane do wpłaty
-            </Cta>
-          </div>
-        ) : (
-          <form onSubmit={submit} noValidate className="space-y-4">
-            <DialogHeader>
-              <DialogTitle className="font-medium text-[1.75rem] text-ink">Napisz do autora</DialogTitle>
-              <DialogDescription className="text-base">
-                Twoje dane trafią tylko do autora talentu „{talent.title}”.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="space-y-2">
-              <Label htmlFor="c-name">Imię</Label>
-              <Input id="c-name" value={name} onChange={(e) => setName(e.target.value)} className="h-11 text-base" />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="c-contact">Telefon lub e-mail</Label>
-              <Input id="c-contact" value={contact} onChange={(e) => setContact(e.target.value)} className="h-11 text-base" />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="c-msg">Wiadomość</Label>
-              <Textarea
-                id="c-msg"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Dzień dobry, chętnie skorzystam w najbliższą sobotę…"
-                className="min-h-24 text-base"
-              />
-            </div>
-            {error && (
-              <p role="alert" className="text-sm text-destructive">
-                {error}
-              </p>
-            )}
-            <Button type="submit" size="xl" className="w-full">
-              Wyślij wiadomość
-            </Button>
-          </form>
-        )}
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button size="xl" className="w-full" />}>Chcę skorzystać</DialogTrigger>
+      <DialogContent className="max-h-[92svh] overflow-y-auto bg-card sm:max-w-lg">
+        <InquiryForm talent={talent} />
       </DialogContent>
     </Dialog>
+  );
+}
+
+function InquiryForm({ talent }: Props) {
+  const { state, action, pending, errors, message, onSubmit, clear, input } = useCheckedForm(submitInquiry.bind(null, talent.code), parseInquiry);
+  const [agreed, setAgreed] = useState(false);
+
+  if (state.status === "success") {
+    return (
+      <div role="status" className="space-y-4 py-2">
+        <span className="flex size-11 items-center justify-center rounded-full bg-royal text-paper">
+          <CheckIcon className="size-5" />
+        </span>
+        <DialogTitle className="text-[1.75rem] font-medium text-ink">Wiadomość wysłana</DialogTitle>
+        <DialogDescription className="text-base">
+          {talent.author} odpowie na Twój e-mail, żeby ustalić termin. Po wykonaniu usługi wpłać datek z kodem <strong>{talent.code}</strong> w tytule.
+        </DialogDescription>
+        <Cta href={`/wplac?kod=${talent.code}&kwota=${talent.suggested}`} className="w-full">
+          Zobacz dane do wpłaty
+        </Cta>
+      </div>
+    );
+  }
+
+  return (
+    <form action={action} onSubmit={onSubmit} noValidate className="space-y-5">
+      <Honeypot />
+      <DialogHeader>
+        <DialogTitle className="text-[1.75rem] font-medium text-ink">Napisz do autora</DialogTitle>
+        <DialogDescription className="text-base">
+          Wiadomość o talencie „{talent.title}” dostanie {talent.author} i koordynator giełdy w parafii.
+        </DialogDescription>
+      </DialogHeader>
+      <Field id="name" label="Imię" error={errors.name}>
+        <Input {...input("name")} autoComplete="given-name" required maxLength={60} className={fieldClass} />
+      </Field>
+      <Field id="email" label="E-mail" error={errors.email}>
+        <Input {...input("email")} type="email" inputMode="email" autoComplete="email" required maxLength={120} className={fieldClass} />
+      </Field>
+      <Field id="phone" label="Telefon" optional error={errors.phone}>
+        <Input {...input("phone")} type="tel" inputMode="tel" autoComplete="tel" maxLength={20} className={fieldClass} />
+      </Field>
+      <Field id="message" label="Wiadomość" error={errors.message}>
+        <Textarea {...input("message")} required maxLength={1000} rows={4} placeholder="Czego potrzebujesz i kiedy? Np. w najbliższą sobotę przed południem" className={textareaClass} />
+      </Field>
+      <Consent
+        name="consentShare"
+        checked={agreed}
+        error={errors.consentShare}
+        onChange={(value) => {
+          setAgreed(value);
+          clear("consentShare");
+        }}
+      >
+        {talentConsents.share}
+      </Consent>
+      {message && (
+        <p role="alert" className="text-[0.9375rem] text-destructive">
+          {message}
+        </p>
+      )}
+      <Button type="submit" size="xl" disabled={pending} className="w-full">
+        {pending && <LoaderCircleIcon aria-hidden="true" className="animate-spin" />}
+        {pending ? "Wysyłamy…" : "Wyślij wiadomość"}
+      </Button>
+    </form>
   );
 }

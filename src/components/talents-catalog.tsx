@@ -6,12 +6,12 @@ import { LayoutGridIcon, PlusIcon, SearchIcon, SearchXIcon, XIcon } from "lucide
 import { categoryIcons, TalentCard } from "@/components/talent-card";
 import { Cta } from "@/components/cta";
 import { Button } from "@/components/ui/button";
-import { talentCategories, talents, type TalentCategory } from "@/lib/data";
+import { talentCategories, talentCount, type Talent, type TalentCategory } from "@/lib/talent";
 import { cn } from "@/lib/utils";
 
 type Filter = TalentCategory | "Wszystkie";
 
-export function TalentsCatalog() {
+export function TalentsCatalog({ talents }: { talents: Talent[] }) {
   const [category, setCategory] = useState<Filter>("Wszystkie");
   const [query, setQuery] = useState("");
 
@@ -20,9 +20,9 @@ export function TalentsCatalog() {
     return talents.filter(
       (t) =>
         (category === "Wszystkie" || t.category === category) &&
-        (!q || `${t.title} ${t.summary} ${t.area} ${t.author}`.toLowerCase().includes(q)),
+        (!q || `${t.title} ${t.description} ${t.area} ${t.author}`.toLowerCase().includes(q)),
     );
-  }, [category, query]);
+  }, [talents, category, query]);
 
   const chips: { value: Filter; count: number }[] = [
     { value: "Wszystkie", count: talents.length },
@@ -60,7 +60,7 @@ export function TalentsCatalog() {
             </button>
           )}
         </label>
-        <Cta href="/dolacz#zgloszenie" arrow={false} className="gap-2">
+        <Cta href="/talenty/dodaj" arrow={false} className="gap-2">
           <PlusIcon aria-hidden="true" />
           Dodaj swój talent
         </Cta>
@@ -97,7 +97,7 @@ export function TalentsCatalog() {
       </div>
 
       <p className="mt-8 text-[0.875rem] text-muted-ink" aria-live="polite">
-        {filtered.length === talents.length ? `${talents.length} talentów` : `Znaleziono: ${filtered.length}`}
+        {filtered.length === talents.length ? talentCount(talents.length) : `Znaleziono: ${filtered.length}`}
       </p>
 
       {filtered.length ? (
@@ -119,7 +119,7 @@ export function TalentsCatalog() {
             <Button variant="outline" size="xl" onClick={reset}>
               Wyczyść filtry
             </Button>
-            <Cta href="/dolacz#zgloszenie">Dodaj talent</Cta>
+            <Cta href="/talenty/dodaj">Dodaj talent</Cta>
           </div>
         </div>
       )}

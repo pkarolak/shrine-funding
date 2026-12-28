@@ -11,7 +11,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { formatPLN, type Talent, type TalentCategory } from "@/lib/data";
+import { formatPLN } from "@/lib/data";
+import type { Talent, TalentCategory } from "@/lib/talent";
 import { cn } from "@/lib/utils";
 
 export const categoryIcons: Record<TalentCategory, LucideIcon> = {
@@ -71,7 +72,7 @@ export function TalentCard({ talent }: { talent: Talent }) {
       </div>
       <p className="mt-6 text-[0.8125rem] font-medium text-muted-ink">{talent.category}</p>
       <h3 className="mt-1 text-[1.375rem] leading-[1.15] font-semibold text-ink">{talent.title}</h3>
-      <p className="mt-3 line-clamp-2 text-[0.9375rem] leading-relaxed text-ink-soft">{talent.summary}</p>
+      <p className="mt-3 line-clamp-2 text-[0.9375rem] leading-relaxed text-ink-soft">{talent.description}</p>
       <div className="mt-auto pt-6">
         <div className="flex items-center justify-between gap-4 border-t border-line/70 pt-5">
         <span className="flex min-w-0 items-center gap-2.5">

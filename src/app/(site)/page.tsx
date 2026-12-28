@@ -9,8 +9,8 @@ import { PinnedChapters, type Chapter } from "@/components/pinned-chapters";
 import { NoPosts, PostCard } from "@/components/post-card";
 import { QuoteDay } from "@/components/quote-day";
 import { TalentsCarousel } from "@/components/talents-carousel";
-import { getCampaign, getPosts } from "@/lib/content";
-import { formatPLN, talents } from "@/lib/data";
+import { getCampaign, getPosts, getTalents } from "@/lib/content";
+import { formatPLN } from "@/lib/data";
 
 const chapters: Chapter[] = [
   {
@@ -48,7 +48,7 @@ const ways = [
     text: "Zamów u parafianina koszenie trawnika, korepetycje albo ciasto i zapłać za usługę datkiem na kapliczkę. A jeśli sam umiesz coś, co przyda się sąsiadom, dodaj swój talent do giełdy.",
     actions: [
       { href: "/talenty", label: "Przeglądaj talenty" },
-      { href: "/dolacz#zgloszenie", label: "Zgłoś swój talent" },
+      { href: "/talenty/dodaj", label: "Zgłoś swój talent" },
     ],
   },
 ];
@@ -71,7 +71,7 @@ function SectionTitle({ eyebrow, title, accent, className }: { eyebrow: string; 
 }
 
 export default async function HomePage() {
-  const [campaign, posts] = await Promise.all([getCampaign(), getPosts()]);
+  const [campaign, posts, talents] = await Promise.all([getCampaign(), getPosts(), getTalents()]);
   const budget = campaign?.budget ?? [];
   const total = budget.reduce((s, b) => s + b.amount, 0);
   return (
@@ -140,7 +140,7 @@ export default async function HomePage() {
           </div>
           {talents.length > 0 && (
             <div className="mt-10">
-              <TalentsCarousel />
+              <TalentsCarousel talents={talents} />
             </div>
           )}
         </div>

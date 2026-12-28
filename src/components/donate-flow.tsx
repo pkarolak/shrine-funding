@@ -6,16 +6,17 @@ import { useSearchParams } from "next/navigation";
 import { TransferDetails } from "@/components/transfer-details";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { bank, formatPLN, talents } from "@/lib/data";
+import { bank, formatPLN } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const presets = [50, 100, 200, 500];
 
-export function DonateFlow() {
+/* `talents`: titles by code, for links from the talent exchange */
+export function DonateFlow({ talents }: { talents: Record<string, string> }) {
   const params = useSearchParams();
   const initialAmount = Number(params.get("kwota")) || 100;
   const code = params.get("kod");
-  const talent = talents.find((t) => t.code === code);
+  const talent = code && Object.hasOwn(talents, code) ? talents[code] : null;
   const [amount, setAmount] = useState<number>(initialAmount);
   const [custom, setCustom] = useState(presets.includes(initialAmount) ? "" : String(initialAmount));
   const title = code ? `Talent ${code} kapliczka MB Gietrz.` : bank.title;
@@ -26,7 +27,7 @@ export function DonateFlow() {
         <div className="rounded-sm border border-clay/30 bg-clay/[0.06] p-5">
           <p className="font-medium text-ink">Datek za talent {code}</p>
           <p className="mt-1 text-ink-soft">
-            {talent ? `„${talent.title}”. ` : ""}Kod w tytule przelewu pozwoli nam przypisać wpłatę do talentu.
+            {talent ? `„${talent}”. ` : ""}Kod w tytule przelewu pozwoli nam przypisać wpłatę do talentu.
           </p>
         </div>
       )}

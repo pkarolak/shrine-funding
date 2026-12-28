@@ -1,11 +1,12 @@
 import { plPLLocale } from "@sanity/locale-pl-pl";
-import { ChartNoAxesColumnIcon, MilestoneIcon } from "lucide-react";
+import { ChartNoAxesColumnIcon, HandHeartIcon, MilestoneIcon } from "lucide-react";
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 
 import { dataset, projectId } from "./env";
 import { campaign } from "./schema/campaign";
 import { milestone } from "./schema/milestone";
+import { talent } from "./schema/talent";
 
 export default defineConfig({
   name: "kapliczka",
@@ -13,7 +14,7 @@ export default defineConfig({
   basePath: "/studio",
   projectId: projectId || "missing",
   dataset,
-  schema: { types: [milestone, campaign] },
+  schema: { types: [milestone, campaign, talent] },
   plugins: [
     structureTool({
       title: "Treści",
@@ -22,15 +23,19 @@ export default defineConfig({
           .title("Treści")
           .items([
             S.documentTypeListItem("milestone").title("Kamienie milowe").icon(MilestoneIcon),
+            S.documentTypeListItem("talent").title("Talenty").icon(HandHeartIcon),
             S.listItem().id("campaign").title("Zbiórka").icon(ChartNoAxesColumnIcon).child(S.document().schemaType("campaign").documentId("campaign").title("Zbiórka")),
           ]),
     }),
     plPLLocale(),
   ],
   document: {
-    // there is one campaign: no second copy, no deleting it by accident
-    newDocumentOptions: (items) => items.filter((item) => item.templateId !== "campaign"),
-    actions: (actions, { schemaType }) =>
-      schemaType === "campaign" ? actions.filter(({ action }) => action !== "duplicate" && action !== "delete" && action !== "unpublish") : actions,
+    // one campaign only; talents come from the site form, because the author's contact is in the sheet
+    newDocumentOptions: (items) => items.filter((item) => item.templateId !== "campaign" && item.templateId !== "talent"),
+    // no second copies, and the campaign cannot be deleted by accident
+    actions: (actions, { schemaType }) => {
+      if (schemaType === "campaign") return actions.filter(({ action }) => action !== "duplicate" && action !== "delete" && action !== "unpublish");
+      return schemaType === "talent" ? actions.filter(({ action }) => action !== "duplicate") : actions;
+    },
   },
 });

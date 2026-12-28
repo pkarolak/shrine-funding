@@ -1,3 +1,5 @@
+import { emailError, isEmail, isPhone, multiline, phoneError, text } from "@/lib/form";
+
 export const controller = {
   name: "Parafia Rzymskokatolicka pw. Ścięcia św. Jana Chrzciciela w Poznaniu",
   address: "ul. Sióstr Misjonarek 8, 61-680 Poznań",
@@ -44,18 +46,6 @@ export type Signup = {
   consentContact: boolean;
 };
 
-const text = (v: FormDataEntryValue | null, max: number) =>
-  (typeof v === "string" ? v : "").replace(/\s+/g, " ").trim().slice(0, max);
-
-/* message keeps line breaks, collapses only runs of spaces */
-const multiline = (v: FormDataEntryValue | null, max: number) =>
-  (typeof v === "string" ? v : "")
-    .replace(/\r\n?/g, "\n")
-    .replace(/[^\S\n]+/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim()
-    .slice(0, max);
-
 export function parseSignup(form: FormData): { data: Signup } | { errors: Partial<Record<SignupField, string>> } {
   const data: Signup = {
     firstName: text(form.get("firstName"), 60),
@@ -80,8 +70,8 @@ export function parseSignup(form: FormData): { data: Signup } | { errors: Partia
   const errors: Partial<Record<SignupField, string>> = {};
   if (!data.firstName) errors.firstName = "Podaj imię.";
   if (!data.lastName) errors.lastName = "Podaj nazwisko.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.email = "Podaj poprawny adres e-mail.";
-  if (data.phone && !/^\+?[\d\s-]{9,16}$/.test(data.phone)) errors.phone = "Podaj numer w formacie np. 600 123 456.";
+  if (!isEmail(data.email)) errors.email = emailError;
+  if (data.phone && !isPhone(data.phone)) errors.phone = phoneError;
   if (!data.build && !data.talents && !data.newsletter && !data.financial)
     errors.help = "Zaznacz przynajmniej jedną formę pomocy.";
   if (!data.consentData) errors.consentData = "Ta zgoda jest potrzebna, żebyśmy mogli zapisać zgłoszenie.";

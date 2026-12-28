@@ -17,7 +17,8 @@ Do startu pełnej strony publicznie widać tylko landing z zapisami (`SITE_MODE=
 | `/pomoc`, `/dolacz` | Formularz zapisów (`/pomoc` jest w kodzie QR na ulotce) |
 | `/gietrzwald` | Historia objawień w siedmiu datach (tekst roboczy do weryfikacji) |
 | `/postepy`, `/postepy/[slug]` | Kamienie milowe budowy z panelu |
-| `/talenty` | Giełda talentów, na razie pusta |
+| `/talenty`, `/talenty/[kod]` | Giełda talentów i karta talentu z zapytaniem do autora |
+| `/talenty/dodaj` | Zgłoszenie talentu; publikuje moderator w panelu |
 | `/wplac` | Wybór kwoty, dane do przelewu i kod QR (standard polskich banków) |
 | `/podglad` | Wejście do pełnej strony przed startem, na hasło |
 | `/studio` | Panel parafii (Sanity) |

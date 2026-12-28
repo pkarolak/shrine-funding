@@ -1,6 +1,7 @@
 # Panel parafii (Sanity) i podgląd strony
 
-Panel działa pod adresem `https://kapliczkamorasko.pl/studio`. Dodaje się w nim kamienie milowe budowy i stan zbiórki.
+Panel działa pod adresem `https://kapliczkamorasko.pl/studio`. Dodaje się w nim kamienie milowe budowy i stan zbiórki,
+a także zatwierdza talenty.
 Dopóki Sanity nie jest podłączone, strona działa i pokazuje puste stany.
 
 ## 1. Podgląd pełnej strony przed startem
@@ -25,8 +26,8 @@ podgląd jest wyłączony. Dane na stronie są prawdziwe: numer konta należy do
    - URL: `https://kapliczkamorasko.pl/api/sanity/revalidate`
    - Dataset: `production`
    - Trigger on: Create, Update, Delete
-   - Filter: `_type in ["milestone", "campaign"]`
-   - Projection: `{_type}`
+   - Filter: `_type in ["milestone", "campaign", "talent"]`
+   - Projection: `{_type, code, paused}`
    - HTTP method: POST
    - Drafts i versions: wyłączone
    - Secret: długi losowy ciąg
@@ -58,7 +59,23 @@ Sprawdzony układ treści: co zrobiliśmy, kto pomógł, co dalej. Zanim opublik
 
 Stan zbiórki zmienia się w Treści → Zbiórka: cel, zebrana kwota, dzień i lista kosztów.
 
-## 4. Start pełnej strony
+## 4. Zatwierdzanie talentów
+
+Talenty przychodzą z formularza `/talenty/dodaj`. Podłączenie opisuje [instrukcja skryptu](../zgloszenia/README.md#5-giełda-talentów).
+
+1. Po zgłoszeniu przychodzi mail z treścią, kontaktem do autora, zdjęciem w załączniku i przyciskiem „Otwórz szkic w panelu”.
+2. Popraw tekst. Usuń z opisu telefon, adres i nazwisko, jeśli autor je wpisał.
+3. Obejrzyj zdjęcie i wgraj je do szkicu z krótkim opisem. **Plik w panelu jest publiczny od razu**, także przed
+   publikacją, więc nie wgrywaj zdjęć, których nie chcesz pokazać.
+4. „Publikuj”. Oferta pojawia się na stronie, a autor dostaje jednego maila z linkiem.
+
+- **Odrzucenie:** usuń szkic i odpowiedz na maila o zgłoszeniu. Odpowiedź trafi do autora.
+- **Przerwa:** włącz „Wstrzymaj ofertę” i opublikuj. Oferta zniknie ze strony, ale zostanie w panelu.
+- **Wpłaty:** gdy na koncie pojawi się przelew z kodem `TAL-…` w tytule, dodaj kwotę w polu „Zebrano dzięki talentowi”.
+- **Osoba bez internetu:** wypełnij za nią formularz na stronie, za jej zgodą. W panelu nie da się dodać talentu,
+  bo bez formularza nie ma dokąd wysłać zapytań.
+
+## 5. Start pełnej strony
 
 Vercel → Environment Variables → usuń `SITE_MODE` → Redeploy. Pasek podglądu zniknie. Powrót do landingu:
 dodaj `SITE_MODE=zapowiedz` i zrób Redeploy.

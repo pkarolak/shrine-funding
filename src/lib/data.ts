@@ -11,43 +11,6 @@ export const bank = {
   title: "Na Kapliczkę Matki Bożej",
 };
 
-export type TalentCategory =
-  | "Ogród"
-  | "Nauka"
-  | "Rękodzieło"
-  | "Pomoc w domu"
-  | "Muzyka"
-  | "Kuchnia"
-  | "Transport";
-
-export const talentCategories: TalentCategory[] = [
-  "Ogród",
-  "Nauka",
-  "Rękodzieło",
-  "Pomoc w domu",
-  "Muzyka",
-  "Kuchnia",
-  "Transport",
-];
-
-export type Talent = {
-  code: string;
-  title: string;
-  category: TalentCategory;
-  author: string;
-  area: string;
-  suggested: number;
-  unit: string;
-  form: "jednorazowo" | "wielokrotnie" | "limit miejsc";
-  spots?: number;
-  raised: number;
-  summary: string;
-  description: string[];
-};
-
-/* filled in with the talent exchange */
-export const talents: Talent[] = [];
-
 export const photoCredits = [
   { author: "Krzysztof Popławski", license: "CC BY 4.0 / CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Bazylika_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Gietrzwa%C5%82dzie,_2025,_KsP_007.jpg" },
   { author: "Dietmar Rabich", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche,_Innenansicht,_Opferkerzen_--_2018_--_0626.jpg" },

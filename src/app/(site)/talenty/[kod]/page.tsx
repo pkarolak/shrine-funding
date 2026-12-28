@@ -6,17 +6,21 @@ import { ArrowLeftIcon, MapPinIcon, RepeatIcon } from "lucide-react";
 
 import { CategoryBadge, initials, TalentCard } from "@/components/talent-card";
 import { TalentContact } from "@/components/talent-contact";
-import { formatPLN, talents } from "@/lib/data";
+import { CmsPhoto } from "@/components/post-content";
+import { getTalent, getTalents } from "@/lib/content";
+import { formatPLN } from "@/lib/data";
+import { repeatLabels } from "@/lib/talent";
 
 /* Cache Components rejects an empty list; the placeholder ends in notFound() */
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const talents = await getTalents();
   return talents.length > 0 ? talents.map((t) => ({ kod: t.code })) : [{ kod: "brak-talentow" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/talenty/[kod]">): Promise<Metadata> {
   const { kod } = await params;
-  const talent = talents.find((t) => t.code === kod);
-  return { title: talent?.title ?? "Talent" };
+  const talent = await getTalent(kod);
+  return { title: talent?.title ?? "Talent", description: talent?.description.replace(/\s+/g, " ").slice(0, 155) };
 }
 
 export default function TalentPage({ params }: PageProps<"/talenty/[kod]">) {
@@ -29,13 +33,13 @@ export default function TalentPage({ params }: PageProps<"/talenty/[kod]">) {
 
 async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
   const { kod } = await params;
-  const talent = talents.find((t) => t.code === kod);
+  const [talent, talents] = await Promise.all([getTalent(kod), getTalents()]);
   if (!talent) notFound();
   const related = talents.filter((t) => t.code !== talent.code && t.category === talent.category).slice(0, 3);
   const others = related.length ? related : talents.filter((t) => t.code !== talent.code).slice(0, 3);
   const facts = [
     { icon: MapPinIcon, label: "Gdzie", value: talent.area },
-    { icon: RepeatIcon, label: "Forma", value: `${talent.form}${talent.spots ? ` (${talent.spots} miejsc)` : ""}` },
+    { icon: RepeatIcon, label: "Jak często", value: repeatLabels[talent.repeat] },
   ];
 
   return (
@@ -60,11 +64,8 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
               <h1 className="mt-6 font-normal text-[2.5rem] leading-[1.04] text-ink sm:text-[3.5rem]">
                 {talent.title}
               </h1>
-              <div className="mt-8 max-w-2xl space-y-4 text-lg text-ink-soft">
-                {talent.description.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
+              {talent.photo && <CmsPhoto photo={talent.photo} sizes="(min-width: 1024px) 42rem, 92vw" preload className="mt-8 h-auto w-full max-w-2xl bg-sand" />}
+              <p className="mt-8 max-w-2xl text-lg whitespace-pre-line text-ink-soft">{talent.description}</p>
               <dl className="mt-10 grid max-w-xl gap-3 sm:grid-cols-2">
                 {facts.map((f) => (
                   <div key={f.label} className="rounded-2xl bg-card p-4 ring-1 ring-line/70">
@@ -93,7 +94,7 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
               </p>
               <p className="mt-2 text-muted-ink">{talent.unit}</p>
               <div className="mt-8">
-                <TalentContact talent={talent} />
+                <TalentContact talent={{ code: talent.code, title: talent.title, author: talent.author, suggested: talent.suggested }} />
               </div>
               {talent.raised > 0 && (
                 <p className="mt-5 rounded-2xl bg-ink/[0.04] px-4 py-3 text-sm text-muted-ink">
@@ -106,18 +107,20 @@ async function TalentDetails({ params }: { params: Promise<{ kod: string }> }) {
         </div>
       </section>
 
-      <section className="border-t border-line/70 py-20 lg:py-24">
-        <div className="container-page">
-          <h2 className="font-normal text-[2rem] leading-tight text-ink sm:text-[2.5rem]">
-            Zobacz też
-          </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((t) => (
-              <TalentCard key={t.code} talent={t} />
-            ))}
+      {others.length > 0 && (
+        <section className="border-t border-line/70 py-20 lg:py-24">
+          <div className="container-page">
+            <h2 className="font-normal text-[2rem] leading-tight text-ink sm:text-[2.5rem]">
+              Zobacz też
+            </h2>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {others.map((t) => (
+                <TalentCard key={t.code} talent={t} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }
