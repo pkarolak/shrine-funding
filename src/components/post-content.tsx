@@ -8,9 +8,9 @@ export function CmsPhoto({ photo, ...props }: { photo: CmsImage } & Omit<ImagePr
   return <Image src={photo} alt={photo.alt} projectId={projectId} dataset={dataset} {...props} />;
 }
 
-function Figure({ photo, sizes }: { photo: CmsImage; sizes: string }) {
+function Figure({ photo, sizes, className }: { photo: CmsImage; sizes: string; className?: string }) {
   return (
-    <figure>
+    <figure className={className}>
       <CmsPhoto photo={photo} sizes={sizes} className="h-auto w-full bg-sand" />
       {photo.caption && <figcaption className="mt-2 text-sm text-muted-ink">{photo.caption}</figcaption>}
     </figure>
@@ -18,7 +18,7 @@ function Figure({ photo, sizes }: { photo: CmsImage; sizes: string }) {
 }
 
 const components: PortableTextComponents = {
-  types: { image: ({ value }) => <Figure photo={value} sizes="(min-width: 768px) 42rem, 92vw" /> },
+  types: { image: ({ value }) => <Figure photo={value} sizes="(min-width: 768px) 42rem, 92vw" className="py-4" /> },
   block: {
     normal: ({ children }) => <p>{children}</p>,
     h2: ({ children }) => <h2 className="pt-5 text-[1.75rem] leading-tight font-medium text-ink">{children}</h2>,

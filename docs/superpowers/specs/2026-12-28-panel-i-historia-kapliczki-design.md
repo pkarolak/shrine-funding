@@ -47,7 +47,7 @@ Cel, zebrana kwota, „stan na dzień” oraz lista kosztów (nazwa, kwota).
 - **Oś etapów** (strona główna i `/postepy`): kamienie z włączoną osią, od najstarszego. Zrobione są wyróżnione i prowadzą
   do swojej strony, planowane to sam tytuł i data.
 - **`/postepy`:** karty zrobionych kamieni, od najnowszego.
-- **`/postepy/[slug]`:** strona zrobionego kamienia. Planowany lub nieistniejący daje 404.
+- **`/postepy/[slug]`:** strona zrobionego kamienia. Dla planowanego lub nieistniejącego pojawia się „nie znaleziono” z `noindex` (Next z Cache Components wysyła przy tym status 200).
 - **Strona główna:** trzy najnowsze wpisy, pasek zbiórki z dopiskiem „stan na …” i lista kosztów.
 - **Zdjęcia z budowy w naturalnych kolorach**, bez sepii używanej dla zdjęć archiwalnych.
 

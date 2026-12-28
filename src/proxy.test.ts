@@ -2,6 +2,8 @@ import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { createToken, PREVIEW_COOKIE } from "@/lib/preview";
+
 import { config, proxy } from "./proxy";
 
 const origin = "https://kapliczkamorasko.pl";
@@ -31,6 +33,33 @@ describe("proxy in launch mode", () => {
       expect(res.status).toBe(307);
       expect(res.headers.get("location")).toBe(`${origin}/`);
     }
+  });
+});
+
+describe("password preview in launch mode", () => {
+  beforeEach(() => {
+    vi.stubEnv("SITE_MODE", "zapowiedz");
+    vi.stubEnv("PREVIEW_PASSWORD", "dobre haslo");
+  });
+  const visit = (path: string, token: string) => proxy(new NextRequest(new URL(path, origin), { headers: { cookie: `${PREVIEW_COOKIE}=${token}` } }));
+
+  it("shows the full site, hidden from search engines", () => {
+    for (const path of ["/", "/wplac", "/postepy"]) {
+      const res = visit(path, createToken());
+      expect(passedThrough(res), path).toBe(true);
+      expect(res.headers.get("x-robots-tag")).toBe("noindex");
+    }
+  });
+  it("keeps the leaflet address on the form", () => expect(rewrittenTo(visit("/pomoc", createToken()))).toBe(`${origin}/dolacz`));
+  it("ignores a forged cookie", () => {
+    expect(rewrittenTo(visit("/", "9999999999999.abc"))).toBe(`${origin}/dolacz`);
+    expect(visit("/wplac", "9999999999999.abc").status).toBe(307);
+  });
+  it("offers the sign-in page only when a password is configured", () => {
+    expect(passedThrough(run("/podglad"))).toBe(true);
+    expect(passedThrough(run("/api/podglad"))).toBe(true);
+    vi.stubEnv("PREVIEW_PASSWORD", "");
+    expect(run("/podglad").status).toBe(307);
   });
 });
 
