@@ -20,8 +20,13 @@ describe("proxy in launch mode", () => {
     expect(passedThrough(run("/dolacz"))).toBe(true);
     expect(passedThrough(run("/prywatnosc"))).toBe(true);
   });
-  it("sends demo pages back to /", () => {
-    for (const path of ["/wplac", "/talenty", "/panel", "/postepy/startujemy-ze-zbiorka"]) {
+  it("lets the parish panel and the Sanity webhook through", () => {
+    for (const path of ["/studio", "/studio/structure/milestone", "/api/sanity/revalidate"]) {
+      expect(passedThrough(run(path)), path).toBe(true);
+    }
+  });
+  it("sends the rest of the site back to /", () => {
+    for (const path of ["/wplac", "/talenty", "/postepy/fundament", "/studiox", "/api/inne"]) {
       const res = run(path);
       expect(res.status).toBe(307);
       expect(res.headers.get("location")).toBe(`${origin}/`);
