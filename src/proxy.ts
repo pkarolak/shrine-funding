@@ -18,6 +18,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // skip Next.js internals (/_next, dev-only /__nextjs_*), well-known URIs and anything with a file extension
-  matcher: ["/((?!_next/|__next|\\.well-known/|.*\\.[\\w]+$).*)"],
+  // skip Next internals, well-known URIs, public/ images and metadata files — not app paths that merely end in a suffix
+  matcher: ["/((?!_next/static|_next/image|_next/|__next|\\.well-known/|images/|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$|opengraph-image\\.png$|icon$|icon\\.svg$).*)"],
 };

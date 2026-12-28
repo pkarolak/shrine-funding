@@ -1,7 +1,8 @@
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { proxy } from "./proxy";
+import { config, proxy } from "./proxy";
 
 const origin = "https://kapliczkamorasko.pl";
 const run = (path: string) => proxy(new NextRequest(new URL(path, origin)));
@@ -35,5 +36,20 @@ describe("proxy with the full site", () => {
   it("passes other pages through", () => {
     expect(passedThrough(run("/"))).toBe(true);
     expect(passedThrough(run("/wplac"))).toBe(true);
+  });
+});
+
+const matches = (url: string) => unstable_doesMiddlewareMatch({ config, url });
+
+describe("proxy matcher", () => {
+  it("runs on app paths, including those that end in a dotted suffix", () => {
+    for (const path of ["/", "/pomoc", "/dolacz", "/talenty/TAL-001.html", "/postepy/x.rsc"]) {
+      expect(matches(path), path).toBe(true);
+    }
+  });
+  it("skips Next internals, public images and metadata files", () => {
+    for (const path of ["/_next/static/chunks/a.js", "/images/ryciny/figura.webp", "/robots.txt", "/sitemap.xml", "/opengraph-image.png", "/favicon.ico"]) {
+      expect(matches(path), path).toBe(false);
+    }
   });
 });

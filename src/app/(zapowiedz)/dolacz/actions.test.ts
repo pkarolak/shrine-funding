@@ -49,6 +49,20 @@ describe("submitSignup", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("pretends success when the form is filled faster than the honeypot threshold, without storing anything", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await submitSignup(idle, form({ startedAt: String(Date.now()) }))).toEqual({ status: "success", firstName: "" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("tells the user to write in when the webhook request fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("fetch failed")));
+    const result = await submitSignup(idle, form());
+    expect(result.status).toBe("error");
+    expect(result.status === "error" && result.message).toContain(controller.email);
+  });
+
   it("refuses to accept sign-ups in production when the webhook is not configured", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("SIGNUP_WEBHOOK_URL", "");

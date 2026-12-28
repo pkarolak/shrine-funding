@@ -6,6 +6,7 @@ import { consentVersion, controller } from "@/lib/signup";
 export const metadata: Metadata = {
   title: "Ochrona danych osobowych",
   description: "Klauzula informacyjna dla osób zgłaszających się do pomocy przy budowie kapliczki na Morasku.",
+  alternates: { canonical: "/prywatnosc" },
 };
 
 const sections: { title: string; body: React.ReactNode }[] = [

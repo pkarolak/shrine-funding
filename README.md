@@ -21,14 +21,14 @@ przeglądarki. Specyfikację wersji docelowej opisuje
 | `/postepy` | Wpisy o postępach z etapami |
 | `/panel` | Podgląd panelu administratora: moderacja talentów, newsletter, rozliczenie zbiórki |
 
-Numer konta i link do zrzutki są fikcyjne — do podmiany w `src/lib/data.ts`.
+Numer konta to prawdziwy rachunek parafii. Link do zrzutki w `src/lib/data.ts` nadal prowadzi na stronę główną zrzutka.pl.
 
 Zdjęcia pochodzą z Wikimedia Commons (autorzy i licencje w stopce strony). Kapliczka na zdjęciach to kapliczka
 MB Swarzewskiej w Wejherowie, pokazana poglądowo.
 
 ## Uruchomienie
 
-Wymagany Node.js 20+.
+Wymagany Node.js 22.12+.
 
 ```bash
 npm install
