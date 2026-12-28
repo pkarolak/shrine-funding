@@ -1,22 +1,25 @@
 # Zgłoszenia z landingu → arkusz Google
 
 Formularz na `/dolacz` wysyła zgłoszenie do server action Next.js, a ta przekazuje je z serwera do
-skryptu Google Apps Script podpiętego do arkusza parafii. Przeglądarka nie zna ani adresu skryptu,
+skryptu Google Apps Script podpiętego do arkusza zgłoszeń. Przeglądarka nie zna ani adresu skryptu,
 ani klucza, więc nikt nie dopisze wierszy z pominięciem formularza.
 
-## 1. Arkusz i skrypt (konto Google parafii)
+## 1. Arkusz i skrypt (konto Google projektu)
 
-1. Zaloguj się na konto Google parafii (nie prywatne) i utwórz nowy arkusz, np. „Kapliczka – zgłoszenia”.
+1. Załóż osobne konto Google dla projektu, np. `kapliczkamorasko@gmail.com` (nie używaj prywatnego), i przekaż parafii dostęp
+   do niego. Zalogowany na to konto utwórz nowy arkusz, np. „Kapliczka – zgłoszenia”.
 2. W arkuszu: **Rozszerzenia → Apps Script**. Usuń przykładowy kod i wklej zawartość `apps-script.gs`.
 3. **Ustawienia projektu** (ikona zębatki) → **Właściwości skryptu** → dodaj:
    - `SECRET` – długi losowy ciąg, np. wynik `openssl rand -hex 32`,
-   - `SEND_CONFIRMATION` – `tak`, jeśli zgłaszający ma dostać e-mail z podziękowaniem (wysyłany z konta parafii;
-     limit dla zwykłego konta Gmail to 100 wiadomości dziennie),
-   - `REPLY_TO` – `kontakt@kapliczkamorasko.pl` (odpowiedzi na potwierdzenia trafiają tam, a nie na Gmail parafii),
+   - `SEND_CONFIRMATION` – `tak`, jeśli zgłaszający ma dostać e-mail z podziękowaniem
+     (limit dla zwykłego konta Gmail to 100 odbiorców dziennie),
+   - `FROM_EMAIL` – `kontakt@kapliczkamorasko.pl`, adres nadawcy (najpierw dodaj go w Gmailu, patrz niżej; bez tego
+     wiadomości wychodzą z adresu Gmail i łatwo trafiają do spamu),
+   - `REPLY_TO` – `kontakt@kapliczkamorasko.pl` (odpowiedzi na potwierdzenia trafiają tam, a nie na Gmail projektu),
    - `NOTIFY_EMAILS` – adresy koordynatorów po przecinku (dzienne podsumowanie nowych zgłoszeń),
    - `DIGEST_ROW` – ustawia automatycznie `dailyDigest`; ręcznie zmieniasz tylko w razie potrzeby (patrz uwaga poniżej).
 4. **Wdróż → Nowe wdrożenie → Aplikacja internetowa**:
-   - Wykonaj jako: **Ja** (konto parafii),
+   - Wykonaj jako: **Ja** (obok widać adres zalogowanego konta; ma to być konto projektu),
    - Kto ma dostęp: **Każdy**.
    Zatwierdź uprawnienia i skopiuj adres aplikacji (kończy się na `/exec`).
 5. **Wyzwalacze** (ikona budzika) → **Dodaj wyzwalacz** → funkcja `dailyDigest`, źródło: według czasu,
@@ -29,6 +32,19 @@ Jeśli usuwacie wiersze (np. na prośbę o usunięcie danych), podsumowanie moż
 W razie wątpliwości ustaw `DIGEST_ROW` na numer ostatniego wiersza, który już omówiliście.
 
 Przy pierwszym zgłoszeniu skrypt sam utworzy zakładkę „Zgłoszenia” z nagłówkami.
+
+### Wysyłka z adresu kontakt@
+
+1. Gmail projektu → **Ustawienia → Zobacz wszystkie ustawienia → Konta i importowanie → Wyślij pocztę jako →
+   Dodaj inny adres e-mail**: `kontakt@kapliczkamorasko.pl`.
+2. Serwer SMTP `serwer2647289.hosting-home.pl`, port `465`, SSL, nazwa użytkownika `kontakt@kapliczkamorasko.pl`,
+   hasło do skrzynki w home.pl.
+3. Potwierdź adres linkiem lub kodem, który przyjdzie na `kontakt@`.
+4. Dodaj właściwość `FROM_EMAIL`, uruchom `testSignup` (zatwierdź nowe uprawnienie do Gmaila), a potem wdróż nową
+   wersję skryptu.
+5. W DNS dodaj DMARC: TXT, host `_dmarc`, wartość `v=DMARC1; p=none; rua=mailto:kontakt@kapliczkamorasko.pl`.
+
+Po zmianie hasła do skrzynki zaktualizuj je też w Gmailu, inaczej potwierdzenia przestaną wychodzić.
 
 ## 2. Zmienne środowiskowe na Vercelu
 
